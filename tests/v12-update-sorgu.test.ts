@@ -141,7 +141,7 @@ describe("v0.12 update/sorgu metotlari (Group 57)", () => {
 
   it("grows the method catalogue to 77 (DVOs track the current registry size)", () => {
     expect(reg.methods).toHaveLength(77);
-    expect(reg.dvos).toHaveLength(222);
+    expect(reg.dvos).toHaveLength(225);
     expect(reg.enums).toHaveLength(81);
   });
 

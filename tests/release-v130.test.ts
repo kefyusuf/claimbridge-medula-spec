@@ -4,23 +4,17 @@ import { describe, expect, it } from "vitest";
 
 const root = resolve(import.meta.dirname, "..");
 
-describe("release v0.13.0 (Group 62)", () => {
-  it("bumps SPEC_VERSION and package.json to 0.13.0", () => {
+describe("release v0.13.0 (Group 62, superseded by v0.14.0)", () => {
+  it("keeps the pre-0.14.0 version history coherent (release superseded)", () => {
     const specVersion = readFileSync(
       resolve(root, "SPEC_VERSION"),
       "utf8",
     ).trim();
-    expect(specVersion).toBe("0.13.0");
+    expect(specVersion).toBe("0.14.0");
     const pkg = JSON.parse(
       readFileSync(resolve(root, "package.json"), "utf8"),
     ) as { version: string };
-    expect(pkg.version).toBe("0.13.0");
-  });
-
-  it("bumps CITATION.cff to 0.13.0", () => {
-    const citation = readFileSync(resolve(root, "CITATION.cff"), "utf8");
-    expect(citation).toContain("version: 0.13.0");
-    expect(citation).toContain('date-released: "2026-12-11"');
+    expect(pkg.version).toBe("0.14.0");
   });
 
   it("records the 0.13.0 release in the changelog", () => {
@@ -36,12 +30,12 @@ describe("release v0.13.0 (Group 62)", () => {
         "utf8",
       ),
     ) as { specVersion: string; methods: unknown[]; dvos: unknown[] };
-    expect(bundle.specVersion).toBe("0.13.0");
+    expect(bundle.specVersion).toBe("0.14.0");
     expect(bundle.methods).toHaveLength(77);
-    expect(bundle.dvos).toHaveLength(222);
+    expect(bundle.dvos).toHaveLength(225);
   });
 
-  it("ships the generated PHP package for 222 DVOs and 127 rules", () => {
+  it("ships the generated PHP package for 225 DVOs and 128 rules", () => {
     const dtoDir = resolve(root, "dist", "php", "src", "Dto");
     const dtoFiles: string[] = [];
     for (const d of readdirSync(dtoDir, { withFileTypes: true })) {
@@ -52,7 +46,7 @@ describe("release v0.13.0 (Group 62)", () => {
         ),
       );
     }
-    expect(dtoFiles.length).toBe(222);
+    expect(dtoFiles.length).toBe(225);
     expect(dtoFiles).toContain("EKDSBelgeGerekenTakipDVO.php");
 
     const rulesDir = resolve(root, "dist", "php", "src", "Rules");
@@ -65,6 +59,6 @@ describe("release v0.13.0 (Group 62)", () => {
         ),
       );
     }
-    expect(ruleFiles.length).toBe(127);
+    expect(ruleFiles.length).toBe(128);
   });
 });
