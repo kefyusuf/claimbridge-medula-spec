@@ -1746,6 +1746,21 @@ No real patient/credential data exists.
         next). v0.15.0 RELEASED. Registry: 9 services, 77 methods, 225
         DVOs, 81 enums, 7 rule files, 9 scenarios, 408/408 tests (71
         suites). -->
+   <!-- G65 + RELEASE (2026-12-11): the FATURA contract completed and four
+        faults corrected. FaturaGirisDVO 11/16 → 16/16 (+5 yeşil kart
+        referral columns; ktsHbysKodu REQUIRED, muvafakatVar OPTIONAL and
+        mandatory only for uncontracted institutions, three lengths);
+        FaturaCevapDVO draft → reviewed 4/8 → 8/8; FaturaIptalCevapDVO is
+        the guide's 3 columns — its row columns had been flattened onto the
+        response, FaturaIptalHataliKayitDVO registered; FaturaHataDVO and
+        FaturaDetayDVO registered; the v0.1 placeholder
+        FaturaHizmetDetayDVO REMOVED (no table in 3.1.1). The removal
+        exposed a tooling gap: generate never pruned a dropped DVO's class
+        and check never compared the PHP package — both fixed; the
+        generation suite no longer runs generate against the repository
+        during tests. 30 candidates left in 18 tables. v0.16.0 RELEASED.
+        Registry: 9 services, 77 methods, 227 DVOs, 81 enums, 7 rule
+        files, 9 scenarios, 429/429 tests (73 suites). -->
 5. Add codegen prototype for TypeScript types.
 
 ### v0.4

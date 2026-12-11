@@ -425,11 +425,20 @@ erDiagram
     string sonucMesaji
     string faturaTeslimNo
     decimal faturaTutari
+    string hastaBasvuruNo
+    string faturaRefNo
+    array hataliKayitlar
+    array faturaDetaylari
   }
   FaturaCevapDetayDVO {
     string aciklama
     string protokolNo
     enum taburcuKodu
+    string takipNo
+    decimal takipToplamTutar
+    array islemDetaylari
+  }
+  FaturaDetayDVO {
     string takipNo
     decimal takipToplamTutar
     array islemDetaylari
@@ -440,6 +449,11 @@ erDiagram
     string hastaBasvuruNo
     string faturaRefNo
     array hizmetDetaylari
+    string yesilKartSevkEdilenBransKodu
+    string yesilKartSevkEdilenTesisKodu
+    string yesilKartSevkEdilenTesisAdi
+    string yesilKartSevkEdilenTakipTipi
+    string yesilKartSevkEdilenAciklama
     integer trafikKazasiOdemeYuzdesi
     decimal ilaveUcret
     string ktsHbysKodu
@@ -447,23 +461,26 @@ erDiagram
     string hastaAdres
     string muvafakatVar
   }
-  FaturaHizmetDetayDVO {
-    integer islemSiraNo
-    string islemKodu
-    integer adet
-    decimal birimFiyat
+  FaturaHataDVO {
+    string takipNo
+    string hataKodu
+    string hataMesaji
+    string hizmetSunucuRefNo
   }
   FaturaIptalCevapDVO {
     string sonucKodu
     string sonucMesaji
-    string hataKodu
-    string hataMesaji
-    string faturaTeslimNo
+    array hataliKayitlar
   }
   FaturaIptalGirisDVO {
     integer saglikTesisKodu
     array faturaTeslimNo
     string ktsHbysKodu
+  }
+  FaturaIptalHataliKayitDVO {
+    string hataKodu
+    string hataMesaji
+    string faturaTeslimNo
   }
   FaturaOkuCevapDVO {
     string faturaRefNo
