@@ -6,7 +6,47 @@ Format: [Keep a Changelog](https://keepachangelog.com); versioning: SemVer
 
 ## [Unreleased]
 
-_Nothing yet — v0.14.0 scope is complete._
+_Nothing yet — v0.15.0 scope is complete._
+
+## [0.15.0] — 2026-12-11
+
+Fifteenth release: **the tracking read completed**. `TakipDVO` (Tablo
+4.1.2.b, s.165-168) is the response of `hasta-kabul-oku` and of
+`update-tedavi-tipi`; it had been registered with 7 of the guide's 28
+columns.
+
+- Recovered, in guide order: the `sonucKodu`/`sonucMesaji` pair, `takipTarihi`,
+  `kayitTarihi`, `tesisKodu`, `donorTCKimlikNo`, `tedaviTuru`,
+  `proviyonTipi`, `tedaviTipi`, `HastaBilgileri`, `faturaTeslimNo`,
+  `sevkDurumu`, the two newborn columns, `istisnaiHal`, `fatutaIptalHakki`,
+  `faturaTarihi`, `hastaTelefon`, `hastaAdres`, `kurumSevkTalepNo`,
+  `maluliyetSevkTarihi`. The output table has no required column; the result
+  pair is required, every other new column optional.
+- Three parameter names are the guide's own spellings and are kept verbatim,
+  with the regular spelling recorded in the description: `proviyonTipi` (the
+  sibling Tablo 4.1.1.a prints provizyonTipi), `fatutaIptalHakki` (the
+  column's own description says "Fatura iptal hakkı") and `HastaBilgileri`
+  (Tablo 4.1.1.b prints hastaBilgileri).
+- The table prints truncated code lists; the bindings follow the complete
+  Tablo 4.1.1.a lists and the descriptions say so: `takipTipi` prints ten
+  values (no C) against the eleven of the enum, `proviyonTipi` six against
+  sixteen. `sevkDurumu` is bound to the shared E/H list, `istisnaiHal` to
+  `istisnai-hal`.
+- `TakipOkuGirisDVO` (Tablo 4.1.2.a) recovered `yeniTedaviTipi` — optional
+  for the read, the value the treatment-type update sends. The guide prints
+  its type as "İntager"; the slip is annotated.
+- The field audit learned the two things that hid these rows: a type keyword
+  printed with a slip, and parameter names printed with a capital first
+  letter.
+
+Note for consumers of the generated PHP DTOs: recovered columns are inserted
+in guide order, so positional constructor arguments of `TakipDVO` shift —
+use named arguments or `fromArray()`.
+
+41 candidate missing columns remain in 21 tables (page map, section D);
+`FaturaCevapDVO` and `FaturaGirisDVO` are next. Registry: 9 services, 77
+methods, **225 DVOs**, 81 enums; the generated PHP package carries 225 DTO
+classes and 128 rule classes.
 
 ## [0.14.0] — 2026-12-11
 

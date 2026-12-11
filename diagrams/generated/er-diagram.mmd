@@ -1570,12 +1570,33 @@ erDiagram
     decimal toplamTutar
   }
   TakipDVO {
+    string sonucKodu
+    string sonucMesaji
     string takipNo
     string ilkTakipNo
-    enum takipTipi
-    enum takipDurumu
-    string hastaBasvuruNo
+    date takipTarihi
+    date kayitTarihi
+    integer tesisKodu
     string bransKodu
+    string donorTCKimlikNo
+    string hastaBasvuruNo
+    enum takipTipi
+    enum tedaviTuru
+    enum takipDurumu
+    enum proviyonTipi
+    object HastaBilgileri
+    enum tedaviTipi
+    string faturaTeslimNo
+    enum sevkDurumu
+    date yeniDoganDogumTarihi
+    string yeniDoganCocukSiraNo
+    enum istisnaiHal
+    integer fatutaIptalHakki
+    date faturaTarihi
+    string hastaTelefon
+    string hastaAdres
+    string kurumSevkTalepNo
+    date maluliyetSevkTarihi
     enum ekdsYontemGerekce
   }
   TakipFormuAliskanlikDVO {
@@ -1638,6 +1659,7 @@ erDiagram
   TakipOkuGirisDVO {
     integer saglikTesisKodu
     string takipNo
+    integer yeniTedaviTipi
     string ktsHbysKodu
   }
   TakipSilCevapDVO {
@@ -2083,7 +2105,12 @@ erDiagram
   TakipAraGirisDVO }o--|| evet_hayir : enumRef
   TakipBilgisiGirisDVO }o--|| grup_turu : enumRef
   TakipDVO }o--|| takip_tipi : enumRef
+  TakipDVO }o--|| tedavi_turu : enumRef
   TakipDVO }o--|| takip_durumu : enumRef
+  TakipDVO }o--|| provizyon_tipi : enumRef
+  TakipDVO }o--|| tedavi_tipi : enumRef
+  TakipDVO }o--|| evet_hayir : enumRef
+  TakipDVO }o--|| istisnai_hal : enumRef
   TakipDVO }o--|| ekds_yontem_gerekce : enumRef
   TakipFormuAliskanlikDVO }o--|| aliskanlik : enumRef
   TakipFormuDiabetEgitimiDVO }o--|| evet_hayir : enumRef

@@ -2506,12 +2506,33 @@ Domain: `hasta-kabul` · Direction: `shared` · Status: `reviewed` · Source ref
 
 | Field | Type | Required | Enum ref | Sensitive | Description |
 | --- | --- | --- | --- | --- | --- |
+| `sonucKodu` | string |  | — |  | Result code of the tracking read; 0000 means the read succeeded, any other value is an error (s.165) |
+| `sonucMesaji` | string |  | — |  | Result explanation; on error the reason is given here (s.165) |
 | `takipNo` | string |  | — |  | Tracking number identifying this treatment episode; returned for control purposes (s.165). |
 | `ilkTakipNo` | string |  | — |  | Number of the first takip when this record is a linked takip produced from another one (s.165). |
-| `takipTipi` | enum |  | takip-tipi |  | Tracking record type (s.157, Tablo 4.1.1.a; mirrored in TakipDVO context s.166). |
-| `takipDurumu` | enum |  | takip-durumu |  | Payment-inquiry state of the tracking record - 0/1 only (s.166). |
-| `hastaBasvuruNo` | string |  | — |  | Patient application number this tracking record belongs to. |
+| `takipTarihi` | date |  | — |  | Date the takip was taken, dd.MM.yyyy format (s.165) |
+| `kayitTarihi` | date |  | — |  | Date the takip was registered in the GSS system, dd.MM.yyyy format (s.165) |
+| `tesisKodu` | integer |  | — |  | Code of the healthcare facility that created the takip (s.165) |
 | `bransKodu` | string |  | — |  | Branch code of the service (s.165). Verification correction - String(4) in the guide. |
+| `donorTCKimlikNo` | string |  | — |  | T.C. identity number of the donor (s.165). Synthetic placeholders only. |
+| `hastaBasvuruNo` | string |  | — |  | Patient application number this tracking record belongs to. |
+| `takipTipi` | enum |  | takip-tipi |  | Tracking record type (s.157, Tablo 4.1.1.a). The TakipDVO table (Tablo 4.1.2.b, s.165) prints only ten of the eleven values - no C (Kurum Sevkli); the binding follows the complete Tablo 4.1.1.a list. |
+| `tedaviTuru` | enum |  | tedavi-turu |  | Treatment setting - A Ayakta Tedavi, Y Yatarak Tedavi, G Gunubirlik Tedavi (s.166) |
+| `takipDurumu` | enum |  | takip-durumu |  | Payment-inquiry state of the tracking record - 0/1 only (s.166). |
+| `proviyonTipi` | enum |  | provizyon-tipi |  | Provision type of the takip (s.166). Guide-verbatim parameter name - the table prints proviyonTipi while the guide's Tablo 4.1.1.a spells the same concept provizyonTipi. The table prints only the first six of the sixteen provizyon-tipi codes (N, I, A, T, V, M); the binding follows the complete Tablo 4.1.1.a list. |
+| `HastaBilgileri` | object |  | — |  | The patient's information registered in the GSS system (HastaBilgileriDVO, Tablo 4.1.1.c, s.162). Guide-verbatim parameter name - the table prints HastaBilgileri with a capital H, while Tablo 4.1.1.b (s.161) spells the same composite hastaBilgileri. Synthetic placeholders only. |
+| `tedaviTipi` | enum |  | tedavi-tipi |  | Treatment type - 0 Normal Sorgu, 1 Diyaliz, 2 Fiziksel tedavi ve rehabilitasyon, ... 22 Pulmoner Rehabilitasyon Tedavisi (s.166-167) |
+| `faturaTeslimNo` | string |  | — |  | Delivery number of the invoice the takip was invoiced under; returned only when the takip has been invoiced (s.167) |
+| `sevkDurumu` | enum |  | evet-hayir |  | Whether a referral was declared for the takip - E (sevk bildirimi yapilmis) or H (sevk bildirimi yapilmamis) (s.167); bound to the shared E/H list |
+| `yeniDoganDogumTarihi` | date |  | — |  | Date of birth of the newborn, when the inpatient stay is for a newborn (s.167) |
+| `yeniDoganCocukSiraNo` | string |  | — |  | Newborn child sequence number, when the inpatient stay is for a newborn (s.167) |
+| `istisnaiHal` | enum |  | istisnai-hal |  | Exceptional-case state, filled when the provision type is an exceptional case (s.167). The table prints no value list here; bound to the istisnai-hal list of Tablo 4.1.1.a (s.157-158). |
+| `fatutaIptalHakki` | integer |  | — |  | Remaining invoice-cancellation right for the takip (s.167). Guide-verbatim parameter name - the guide's parameter-name column prints fatutaIptalHakki while the column's own description reads "Fatura iptal hakkı"; the regular spelling would be faturaIptalHakki. |
+| `faturaTarihi` | date |  | — |  | Invoice date of the takip (s.167) |
+| `hastaTelefon` | string |  | — |  | Patient phone number (s.167). Synthetic placeholders only. |
+| `hastaAdres` | string |  | — |  | Patient address (s.167). Synthetic placeholders only. |
+| `kurumSevkTalepNo` | string |  | — |  | Request number printed on the "e-MALULIYET SEVK FORMU" issued by the provincial directorate / social security centre (s.167) |
+| `maluliyetSevkTarihi` | date |  | — |  | Referral date printed on the "e-MALULIYET SEVK FORMU" issued by the provincial directorate / social security centre (s.167); the table prints String without a length |
 | `ekdsYontemGerekce` | enum |  | ekds-yontem-gerekce |  | EKDS verification method justification codes; Integer[] in the guide, modeled as an array of ekds-yontem-gerekce codes (s.167, changelog s.13). |
 
 ## `TakipFormuAliskanlikDVO`
@@ -2639,6 +2660,7 @@ Domain: `hasta-kabul` · Direction: `input` · Status: `reviewed` · Source refs
 | --- | --- | --- | --- | --- | --- |
 | `saglikTesisKodu` | integer |  | — |  | Healthcare facility code assigned by GSS (s.164). |
 | `takipNo` | string |  | — |  | Tracking number to be read (s.164-165). |
+| `yeniTedaviTipi` | integer |  | — |  | New treatment type, used when the method that changes the treatment type is called (UpdateTedaviTipi, 4.1.9, which reuses this input DVO) (s.165). The guide prints the type as "İntager" and publishes no value list in this table; the values are tedaviTipi codes. |
 | `ktsHbysKodu` | string |  | — |  | Software vendor KTS code (s.165). |
 
 ## `TakipSilCevapDVO`
