@@ -11,10 +11,10 @@
       "takipNo": "SYNTHETIC_TAKIP_000001"
     }
   ],
-  "trafikKazasiOdemeYuzdesi": null,
-  "ilaveUcret": null,
+  "trafikKazasiOdemeYuzdesi": 0,
+  "ilaveUcret": 0,
   "ktsHbysKodu": "SYNTHETIC_HBYS_001",
   "hastaTelefon": "SYNTHETIC_PHONE_0000000001",
   "hastaAdres": "SYNTHETIC_ADDRESS_000001",
-  "muvafakatVar": true
+  "muvafakatVar": "E"
 }

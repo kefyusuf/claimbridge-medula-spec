@@ -4,8 +4,14 @@
  * DTO class per registry DVO, with guide provenance docblocks.
  * Deterministic: no timestamps in the output.
  */
-import { mkdirSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { resolve, sep } from "node:path";
 import type { Registry, YamlFile } from "./loadRegistry.js";
 
 const PHP_VERSION = "^8.3";
@@ -324,16 +330,19 @@ function generateDvo(entry: YamlFile): string {
   return body;
 }
 
-export function writePhp(reg: Registry, phpDir: string): void {
-  mkdirSync(resolve(phpDir, "src", "Enum"), { recursive: true });
-  mkdirSync(resolve(phpDir, "src", "Dto"), { recursive: true });
+/**
+ * The PHP package as a path -> content map — everything `writePhp` emits.
+ * Pure, so `check` can compare it with the committed package.
+ */
+export function buildPhp(reg: Registry): Map<string, string> {
+  const files = new Map<string, string>();
 
   const enums = [...reg.enums].sort((a, b) =>
     String(a.data["id"]).localeCompare(String(b.data["id"])),
   );
   for (const entry of enums) {
     const name = enumClass(String(entry.data["id"]));
-    write(resolve(phpDir, "src", "Enum", `${name}.php`), generateEnum(entry));
+    files.set(`src/Enum/${name}.php`, generateEnum(entry));
   }
 
   const dvos = [...reg.dvos].sort((a, b) =>
@@ -343,12 +352,8 @@ export function writePhp(reg: Registry, phpDir: string): void {
   );
   for (const entry of dvos) {
     const domain = pascal(String(entry.data["domain"]));
-    const dir = resolve(phpDir, "src", "Dto", domain);
-    mkdirSync(dir, { recursive: true });
-    write(
-      resolve(dir, `${pascal(String(entry.data["id"]))}.php`),
-      generateDvo(entry),
-    );
+    const name = pascal(String(entry.data["id"]));
+    files.set(`src/Dto/${domain}/${name}.php`, generateDvo(entry));
   }
 
   const enumCodes = new Map<string, string[]>();
@@ -364,10 +369,9 @@ export function writePhp(reg: Registry, phpDir: string): void {
   for (const entry of dvos) {
     if (entry.data["direction"] !== "input") continue;
     const domain = pascal(String(entry.data["domain"]));
-    const dir = resolve(phpDir, "src", "Rules", domain);
-    mkdirSync(dir, { recursive: true });
-    write(
-      resolve(dir, `${pascal(String(entry.data["id"]))}Rules.php`),
+    const name = pascal(String(entry.data["id"]));
+    files.set(
+      `src/Rules/${domain}/${name}Rules.php`,
       generateRules(entry, enumCodes),
     );
   }
@@ -385,10 +389,7 @@ export function writePhp(reg: Registry, phpDir: string): void {
       },
     },
   };
-  write(
-    resolve(phpDir, "composer.json"),
-    `${JSON.stringify(composer, null, 4)}\n`,
-  );
+  files.set("composer.json", `${JSON.stringify(composer, null, 4)}\n`);
 
   const readme = [
     "# claimbridge-medula-dto (generated)",
@@ -408,7 +409,41 @@ export function writePhp(reg: Registry, phpDir: string): void {
     "contains no real patient data.",
     "",
   ].join("\n");
-  write(resolve(phpDir, "README.md"), readme);
+  files.set("README.md", readme);
+  return files;
+}
+
+/**
+ * Writes the package and prunes what the registry no longer generates: the
+ * package mirrors the registry exactly, so a DVO that leaves the registry
+ * leaves no class behind.
+ */
+export function writePhp(reg: Registry, phpDir: string): void {
+  for (const dir of ["Enum", "Dto", "Rules"]) {
+    rmSync(resolve(phpDir, "src", dir), { recursive: true, force: true });
+  }
+  for (const [file, content] of buildPhp(reg)) {
+    write(resolve(phpDir, file), content);
+  }
+}
+
+/**
+ * Committed PHP sources the registry no longer generates — the leftover of
+ * a removed DVO, enum or input direction in an existing checkout.
+ */
+export function stalePhpFiles(
+  phpDir: string,
+  expected: Map<string, string>,
+): string[] {
+  const srcDir = resolve(phpDir, "src");
+  if (!existsSync(srcDir)) return [];
+  const stale: string[] = [];
+  for (const entry of readdirSync(srcDir, { recursive: true })) {
+    const file = String(entry).split(sep).join("/");
+    if (!file.endsWith(".php") || expected.has(`src/${file}`)) continue;
+    stale.push(`src/${file}`);
+  }
+  return stale.sort();
 }
 
 function write(path: string, content: string): void {

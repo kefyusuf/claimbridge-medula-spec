@@ -76,9 +76,6 @@ const TRACKED_MISSING_TABLES: Record<string, string> = {
   UTSKesinlestirmeKayitDVO: "4.2.5.c",
   UtsKesinlestirmeIptalGirisDVO: "4.2.6.a",
   UtsKesinlestirmeIptalCevapDVO: "4.2.6.b",
-  FaturaHataDVO: "4.3.1.d",
-  FaturaDetayDVO: "4.3.1.e",
-  FaturaIptalHataliKayitDVO: "4.3.2.c",
   ITSIslemGirisDVO: "4.3.5.a",
   ITSIslemCevapDVO: "4.3.5.b",
   TakipIlacBilgisiDVO: "4.3.5.c",
@@ -93,7 +90,6 @@ const TRACKED_MISSING_TABLES: Record<string, string> = {
 // Registry ids that deliberately differ from the guide caption because the
 // guide reuses one DVO name for different shapes in separate sections.
 const DISAMBIGUATED_IDS: Record<string, string> = {
-  FaturaHizmetDetayDVO: "HizmetDetayDVO",
   ImzaliDoktorBilgisiDVO: "DoktorBilgisiDVO",
   ImzaliRaporCevapDVO: "RaporCevapDVO",
   ImzaliTaniBilgisiDVO: "TaniBilgisiDVO",
@@ -239,9 +235,9 @@ describe("v0.13 EKDS belge gereken takip satir DVO (Group 62)", () => {
     expect(cevap).toContain("4.1.23.b");
   });
 
-  it("grows the registry counts to 77 methods and 225 DVOs", () => {
+  it("grows the registry counts to 77 methods and 227 DVOs", () => {
     expect(reg.methods).toHaveLength(77);
-    expect(reg.dvos).toHaveLength(225);
+    expect(reg.dvos).toHaveLength(227);
     expect(reg.enums).toHaveLength(81);
   });
 

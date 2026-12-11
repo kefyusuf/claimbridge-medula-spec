@@ -29,7 +29,7 @@ describe("generation (Group 6)", () => {
     expect(bundle.sources.length).toBeGreaterThanOrEqual(1);
     expect(bundle.services).toHaveLength(9);
     expect(bundle.methods).toHaveLength(77);
-    expect(bundle.dvos).toHaveLength(225);
+    expect(bundle.dvos).toHaveLength(227);
     expect(bundle.enums).toHaveLength(81);
     expect(bundle.rules).toHaveLength(7);
     expect(bundle.workflows).toHaveLength(4);
@@ -44,7 +44,7 @@ describe("generation (Group 6)", () => {
     expect(manifest.counts).toEqual({
       services: 9,
       methods: 77,
-      dvos: 225,
+      dvos: 227,
       enums: 81,
       rules: 7,
       workflows: 4,
@@ -115,19 +115,18 @@ describe("generation (Group 6)", () => {
     expect(diagrams["service-map.mmd"]).toContain("hizmet-kayit");
   });
 
-  it(
-    "generates committed outputs that pass the check command",
-    // Registry growth scaled this generate+check cycle past the default 5s.
-    { timeout: 60000 },
-    () => {
-      execSync("pnpm generate", { cwd: root, stdio: "pipe" });
-      const stdout = execSync("pnpm check", {
-        cwd: root,
-        stdio: "pipe",
-      }).toString();
-      expect(stdout).toContain("check: OK");
-    },
-  );
+  it("keeps the committed outputs fresh — the check command passes", () => {
+    // The check regenerates every output in memory (the PHP package
+    // included) and never writes, so parallel suites can read the committed
+    // outputs while it runs. An earlier version ran `pnpm generate` here
+    // against the repository itself: it rewrote the outputs under the
+    // readers and stamped a fresh generatedAt into every local test run.
+    const stdout = execSync("pnpm check", {
+      cwd: root,
+      stdio: "pipe",
+    }).toString();
+    expect(stdout).toContain("check: OK");
+  });
 
   it("detects stale generated outputs and exits non-zero", () => {
     const minPath = resolve(root, "dist", "claimbridge-medula-spec.min.json");

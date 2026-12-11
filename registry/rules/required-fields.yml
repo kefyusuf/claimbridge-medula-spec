@@ -48,12 +48,22 @@ rules:
       field: null
     condition: null
     assertion: >-
-      saglikTesisKodu, faturaTarihi, hastaBasvuruNo, faturaRefNo and
-      hizmetDetaylari are mandatory for fatura-kayit.
+      saglikTesisKodu, faturaTarihi, hastaBasvuruNo, faturaRefNo,
+      hizmetDetaylari, trafikKazasiOdemeYuzdesi, ilaveUcret and ktsHbysKodu
+      are mandatory for fatura-kayit (Tablo 4.3.1.a marks eight columns
+      "Evet", s.240); muvafakatVar is mandatory only for uncontracted
+      institutions; the sandbox must reject a request missing any mandatory
+      column with a validation error.
     severity: error
     sourceRefs:
       - id: medula-hastane-guide-2026-06-17
         sourceType: official-guide
         guideVersion: "2026-06-17"
         confidence: extracted
-    status: draft
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        fetchedAt: "2026-11-15"
+        page: 240
+        confidence: extracted
+    status: reviewed

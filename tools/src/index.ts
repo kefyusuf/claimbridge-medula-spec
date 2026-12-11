@@ -6,9 +6,10 @@
  * validation, registry reference validation, source-reference validation,
  * and the synthetic-example guard.
  *
- * `generate` writes the dist bundle, manifest, docs, and mermaid diagrams
- * (PRD 19.2). `check` validates, regenerates in memory with the committed
- * generatedAt, and fails on stale outputs (PRD 19.3).
+ * `generate` writes the dist bundle, manifest, docs, mermaid diagrams and
+ * the PHP package (PRD 19.2). `check` validates, regenerates in memory with
+ * the committed generatedAt, and fails on stale outputs (PRD 19.3) — the
+ * PHP package included.
  */
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -16,7 +17,7 @@ import { loadRegistry } from "./loadRegistry.js";
 import { validateSchemas, type ValidationIssue } from "./validateSchemas.js";
 import { validateReferences } from "./validateReferences.js";
 import { checkSyntheticExamples } from "./checkSyntheticExamples.js";
-import { writePhp } from "./generatePhp.js";
+import { buildPhp, stalePhpFiles, writePhp } from "./generatePhp.js";
 import {
   buildBundle,
   buildManifest,
@@ -101,6 +102,22 @@ function compareOutputs(
     if (!existsSync(path) || readFileSync(path, "utf8") !== text) {
       stale.push(`diagrams/generated/${name}`);
     }
+  }
+  // The PHP package is compared file by file: a changed class is stale, and
+  // so is a class the registry no longer generates — a removed DVO leaves
+  // its file behind in an existing checkout (G65).
+  const phpDir = resolve(distDir, "php");
+  const php = buildPhp(reg);
+  for (const [file, expected] of php) {
+    const path = resolve(phpDir, file);
+    if (!existsSync(path)) {
+      stale.push(`dist/php/${file} (missing)`);
+    } else if (readFileSync(path, "utf8") !== expected) {
+      stale.push(`dist/php/${file}`);
+    }
+  }
+  for (const file of stalePhpFiles(phpDir, php)) {
+    stale.push(`dist/php/${file} (no longer generated)`);
   }
   return stale;
 }

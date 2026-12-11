@@ -6,7 +6,65 @@ Format: [Keep a Changelog](https://keepachangelog.com); versioning: SemVer
 
 ## [Unreleased]
 
-_Nothing yet — v0.15.0 scope is complete._
+_Nothing yet — v0.16.0 scope is complete._
+
+## [0.16.0] — 2026-12-11
+
+Sixteenth release: **the invoice contract completed — and four faults
+corrected.** The field audit pointed at missing columns in the fatura
+tables (§4.3, s.240-246); checking those tables against the guide found
+more than missing columns.
+
+### Added
+
+- `FaturaHataDVO` (Tablo 4.3.1.d), `FaturaDetayDVO` (Tablo 4.3.1.e) and
+  `FaturaIptalHataliKayitDVO` (Tablo 4.3.2.c) — the three invoice row DVOs,
+  registered from their tables.
+- `FaturaGirisDVO` (Tablo 4.3.1.a) recovers the five green-card referral
+  columns: `yesilKartSevkEdilenBransKodu`, `yesilKartSevkEdilenTesisKodu`,
+  `yesilKartSevkEdilenTesisAdi`, `yesilKartSevkEdilenTakipTipi`,
+  `yesilKartSevkEdilenAciklama`. The guide's description column repeats the
+  previous row for the last one; annotated as a copy-paste error.
+- `FaturaCevapDVO` (Tablo 4.3.1.b) recovers `hastaBasvuruNo`,
+  `faturaRefNo`, `hataliKayitlar` and `faturaDetaylari`; it had stayed
+  `draft` with references to the 2026-06-17 edition and is now verified
+  against 3.1.1 (s.241) and `reviewed`.
+
+### Changed
+
+- **`FaturaGirisDVO` attributes corrected per the guide (s.240).**
+  `ktsHbysKodu` is **required** (it had been registered optional).
+  `muvafakatVar` is **optional** — mandatory only for uncontracted
+  institutions, as its description in the guide states (it had been
+  registered as always required). `faturaTarihi` is String(10),
+  `hastaTelefon` String(10), `hastaAdres` String(100); `muvafakatVar` has no
+  printed length. The rule `required-fatura-giris-fields` names the guide's
+  eight mandatory columns and is `reviewed`.
+- **`FaturaIptalCevapDVO` (Tablo 4.3.2.b) is the guide's three columns:**
+  `sonucKodu`, `sonucMesaji`, `hataliKayitlar`. `hataKodu`, `hataMesaji` and
+  `faturaTeslimNo` are columns of the row table (Tablo 4.3.2.c); they had
+  been flattened onto the response in v0.2. Read them from the
+  `FaturaIptalHataliKayitDVO` rows.
+- `FaturaGirisDVO.hizmetDetaylari` is described as `HizmetDetayDVO` rows
+  (Tablo 4.3.1.c), as the guide prints it.
+
+### Removed
+
+- **`FaturaHizmetDetayDVO`.** A v0.1 placeholder (`draft`, inferred fields,
+  no page references) that edition 3.1.1 never publishes: the invoice's
+  service lines are `HizmetDetayDVO`, registered since v0.2. The generated
+  class `FaturaHizmetDetayDVO` leaves the PHP package; nothing in the
+  sandbox or the Laravel client used it.
+
+Note for consumers of the generated PHP DTOs: recovered columns are inserted
+in guide order, so positional constructor arguments of `FaturaGirisDVO` and
+`FaturaCevapDVO` shift — use named arguments or `fromArray()`. In the rule
+classes `muvafakatVar` becomes `nullable` (and loses its `max:1`) and
+`ktsHbysKodu` becomes `required`.
+
+30 candidate missing columns remain in 18 tables (page map, section D).
+Registry: 9 services, 77 methods, **227 DVOs**, 81 enums; the generated PHP
+package carries 227 DTO classes and 128 rule classes.
 
 ## [0.15.0] — 2026-12-11
 

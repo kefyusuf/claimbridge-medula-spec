@@ -633,14 +633,18 @@ Domain: `rapor` · Direction: `input` · Status: `reviewed` · Source refs: medu
 
 ## `FaturaCevapDVO`
 
-Domain: `fatura-kayit` · Direction: `output` · Status: `draft` · Source refs: medula-hastane-guide-2026-06-17
+Domain: `fatura-kayit` · Direction: `output` · Status: `reviewed` · Source refs: medula-hastane-guide-2026-06-17, medula-hastane-guide-3-1-1-2026-10-19
 
 | Field | Type | Required | Enum ref | Sensitive | Description |
 | --- | --- | --- | --- | --- | --- |
-| `sonucKodu` | string |  | — |  | Result code; 0000 means success, any other value is an error. |
-| `sonucMesaji` | string |  | — |  | Human-readable result message accompanying the result code. |
-| `faturaTeslimNo` | string |  | — |  | Invoice delivery number generated on successful submission; null on failure. |
-| `faturaTutari` | decimal |  | — |  | Total invoice amount reported on successful submission. |
+| `sonucKodu` | string |  | — |  | Result code of the invoice operation; 0000 means success, any other value is an error (s.241). |
+| `sonucMesaji` | string |  | — |  | Result explanation; on error the reason is given here (s.241). |
+| `faturaTeslimNo` | string |  | — |  | Delivery number returned when the invoice was saved without error; from here on it is used in the invoice operations (s.241). |
+| `faturaTutari` | decimal |  | — |  | Invoice amount calculated by the GSS (s.241). |
+| `hastaBasvuruNo` | string |  | — |  | Patient application number, given to the patient by the institution, that the invoice belongs to (s.241). |
+| `faturaRefNo` | string |  | — |  | Invoice reference number assigned by the institution (s.241). |
+| `hataliKayitlar` | array |  | — |  | The invoice's erroneous records, FaturaHataDVO rows (Tablo 4.3.1.d, s.242). |
+| `faturaDetaylari` | array |  | — |  | The invoice's detail records, FaturaDetayDVO rows (Tablo 4.3.1.e, s.242). |
 
 ## `FaturaCevapDetayDVO`
 
@@ -655,34 +659,49 @@ Domain: `fatura-kayit` · Direction: `output` · Status: `reviewed` · Source re
 | `takipToplamTutar` | decimal |  | — |  | Total amount calculated by GSS for the takip (s.246). |
 | `islemDetaylari` | array |  | — |  | Operation detail records, expanded as the IslemDetayDVO registry entity (Tablo 4.3.1.f, s.242-243). |
 
+## `FaturaDetayDVO`
+
+Domain: `fatura-kayit` · Direction: `output` · Status: `reviewed` · Source refs: medula-hastane-guide-3-1-1-2026-10-19
+
+| Field | Type | Required | Enum ref | Sensitive | Description |
+| --- | --- | --- | --- | --- | --- |
+| `takipNo` | string |  | — |  | Tracking number the detail row belongs to (s.242). |
+| `takipToplamTutar` | decimal |  | — |  | Total amount calculated for the takip, sent by the GSS (s.242). |
+| `islemDetaylari` | array |  | — |  | The detail information of the operations, IslemDetayDVO rows (Tablo 4.3.1.f, s.242-243). |
+
 ## `FaturaGirisDVO`
 
-Domain: `fatura-kayit` · Direction: `input` · Status: `reviewed` · Source refs: medula-hastane-guide-3-1-1-2026-10-19
+Domain: `fatura-kayit` · Direction: `input` · Status: `reviewed` · Source refs: medula-hastane-guide-2026-06-17, medula-hastane-guide-3-1-1-2026-10-19
 
 | Field | Type | Required | Enum ref | Sensitive | Description |
 | --- | --- | --- | --- | --- | --- |
-| `saglikTesisKodu` | integer |  | — |  | Healthcare facility code of the invoicing institution. |
-| `faturaTarihi` | date |  | — |  | Invoice date. |
-| `hastaBasvuruNo` | string |  | — |  | Patient application number whose registered services are being invoiced. |
-| `faturaRefNo` | string |  | — |  | Institution-side invoice reference number (s.240). |
-| `hizmetDetaylari` | array |  | — |  | Service lines being invoiced (FaturaHizmetDetayDVO records). |
+| `saglikTesisKodu` | integer |  | — |  | Healthcare facility code of the invoicing institution (s.240). |
+| `faturaTarihi` | date |  | — |  | Invoice date, dd.MM.yyyy format (s.240). |
+| `hastaBasvuruNo` | string |  | — |  | Patient application number, given to the patient by the institution, whose registered services are being invoiced (s.240). |
+| `faturaRefNo` | string |  | — |  | Invoice reference number assigned by the institution (s.240). |
+| `hizmetDetaylari` | array |  | — |  | The invoice's service details, HizmetDetayDVO rows (Tablo 4.3.1.c, s.241-242). |
+| `yesilKartSevkEdilenBransKodu` | string |  | — |  | Branch code the green-card holder was referred to (s.240). |
+| `yesilKartSevkEdilenTesisKodu` | string |  | — |  | Facility code the green-card holder was referred to; the guide prints String without a length (s.240). |
+| `yesilKartSevkEdilenTesisAdi` | string |  | — |  | Facility name the green-card holder was referred to (s.240). |
+| `yesilKartSevkEdilenTakipTipi` | string |  | — |  | Tracking record type of the green-card referral; the table prints no value list (s.240). |
+| `yesilKartSevkEdilenAciklama` | string |  | — |  | Explanation of the green-card referral (s.240). The guide's description column repeats the previous row ("takip tipi") here - a copy-paste error; the parameter name is the reliable part. |
 | `trafikKazasiOdemeYuzdesi` | integer |  | — |  | Traffic-accident payment percentage; the guide marks it required - traffic invoices pay back by this percentage (s.240). |
 | `ilaveUcret` | decimal |  | — |  | Additional difference fee collected from the patient; the guide marks it required (s.240). |
-| `ktsHbysKodu` | string |  | — |  | Hospital information system (HBYS) code used by the KTS integration. |
-| `hastaTelefon` | string |  | — |  | Patient contact phone. Examples must use synthetic placeholders only. |
-| `hastaAdres` | string |  | — |  | Patient contact address. Examples must use synthetic placeholders only. |
-| `muvafakatVar` | string |  | — |  | Patient consent flag sent as E (Evet) or H (Hayir) by uncontracted institutions (s.240 and changelog s.12, edition 3.1.1). Verification correction - the v0.1 draft modeled a boolean. |
+| `ktsHbysKodu` | string |  | — |  | Hospital information system (HBYS) code used by the KTS integration (s.240). Verification correction in 0.16.0 - the guide marks the column "Evet"; it had been registered as optional. |
+| `hastaTelefon` | string |  | — |  | Patient phone number, ten digits; when filled, the patient's phone is updated (s.240). Synthetic placeholders only. |
+| `hastaAdres` | string |  | — |  | Patient address; when filled, the patient's address is updated (s.240). Synthetic placeholders only. |
+| `muvafakatVar` | string |  | — |  | Consent of the patient or their relative, sent as E (Evet - the service fee is to be paid to the uncontracted provider) or H (Hayir - the person pays the fee themselves) by uncontracted institutions (s.240 and changelog s.12, edition 3.1.1). Verification correction in 0.16.0 - the guide marks the column "Hayir" and makes it mandatory only for uncontracted institutions; it had been registered as always required. The v0.1 draft modeled a boolean. |
 
-## `FaturaHizmetDetayDVO`
+## `FaturaHataDVO`
 
-Domain: `fatura-kayit` · Direction: `shared` · Status: `draft` · Source refs: medula-hastane-guide-2026-06-17
+Domain: `fatura-kayit` · Direction: `output` · Status: `reviewed` · Source refs: medula-hastane-guide-3-1-1-2026-10-19
 
 | Field | Type | Required | Enum ref | Sensitive | Description |
 | --- | --- | --- | --- | --- | --- |
-| `islemSiraNo` | integer |  | — |  | Sequence number of the registered operation line being invoiced. |
-| `islemKodu` | string |  | — |  | Procedure code (SUT movement code) of the invoiced service line. |
-| `adet` | integer |  | — |  | Quantity of the invoiced service line. |
-| `birimFiyat` | decimal |  | — |  | Unit price of the invoiced service line. |
+| `takipNo` | string |  | — |  | Tracking number of the erroneous record (s.242). |
+| `hataKodu` | string |  | — |  | Error code; a value other than 0000 means there is an error (s.242). |
+| `hataMesaji` | string |  | — |  | Error explanation (s.242). |
+| `hizmetSunucuRefNo` | string |  | — |  | Service-provider reference number of the service line the error was given for (s.242). |
 
 ## `FaturaIptalCevapDVO`
 
@@ -692,9 +711,7 @@ Domain: `fatura-kayit` · Direction: `output` · Status: `reviewed` · Source re
 | --- | --- | --- | --- | --- | --- |
 | `sonucKodu` | string |  | — |  | Result code; 0000 means success, any other value is an error (s.243). |
 | `sonucMesaji` | string |  | — |  | Result explanation (s.243). |
-| `hataKodu` | string |  | — |  | Error code for invoices that could not be cancelled (s.244). |
-| `hataMesaji` | string |  | — |  | Error explanation for invoices that could not be cancelled (s.244). |
-| `faturaTeslimNo` | string |  | — |  | Delivery number of the invoice that could not be cancelled due to the error (s.244). |
+| `hataliKayitlar` | array |  | — |  | The delivery numbers of the invoices that could not be cancelled, FaturaIptalHataliKayitDVO rows (Tablo 4.3.2.c, s.243-244). |
 
 ## `FaturaIptalGirisDVO`
 
@@ -705,6 +722,16 @@ Domain: `fatura-kayit` · Direction: `input` · Status: `reviewed` · Source ref
 | `saglikTesisKodu` | integer |  | — |  | Healthcare facility code (s.243). |
 | `faturaTeslimNo` | array |  | — |  | Delivery numbers of the invoices to cancel, as an array (s.243). |
 | `ktsHbysKodu` | string |  | — |  | Software vendor KTS code (s.243). |
+
+## `FaturaIptalHataliKayitDVO`
+
+Domain: `fatura-kayit` · Direction: `output` · Status: `reviewed` · Source refs: medula-hastane-guide-3-1-1-2026-10-19
+
+| Field | Type | Required | Enum ref | Sensitive | Description |
+| --- | --- | --- | --- | --- | --- |
+| `hataKodu` | string |  | — |  | Error code (s.244). |
+| `hataMesaji` | string |  | — |  | Error explanation (s.244). |
+| `faturaTeslimNo` | string |  | — |  | Delivery number of the invoice that could not be cancelled because of the error (s.244). |
 
 ## `FaturaOkuCevapDVO`
 

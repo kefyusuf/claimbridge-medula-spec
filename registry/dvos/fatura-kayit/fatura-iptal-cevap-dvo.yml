@@ -9,6 +9,11 @@ sourceRefs:
     page: 243
     section: Tablo 4.3.2.b - FaturaIptalCevapDVO
     confidence: extracted
+    notes: >-
+      Completed in 0.16.0: the table has three columns. hataKodu, hataMesaji
+      and faturaTeslimNo are columns of the row table (Tablo 4.3.2.c); they
+      had been flattened onto this response in v0.2 and moved to
+      FaturaIptalHataliKayitDVO rows.
 fields:
   - name: sonucKodu
     displayName: Sonuc Kodu
@@ -48,60 +53,22 @@ fields:
     introducedIn: "0.2.0"
     deprecatedIn: null
 
-  - name: hataKodu
-    displayName: Hata Kodu
-    type: string
+  - name: hataliKayitlar
+    displayName: Hatali Kayitlar
+    type: array
     enumRef: null
     required: false
-    length: 4
-    description: Error code for invoices that could not be cancelled (s.244).
+    length: null
+    description: The delivery numbers of the invoices that could not be cancelled, FaturaIptalHataliKayitDVO rows (Tablo 4.3.2.c, s.243-244).
     sensitive: false
     syntheticOnlyRecommended: false
     sourceRefs:
       - id: medula-hastane-guide-3-1-1-2026-10-19
         sourceType: official-guide
         guideVersion: "3.1.1"
-        page: 244
+        page: 243
         confidence: extracted
     conditionalRequired: []
-    introducedIn: "0.2.0"
-    deprecatedIn: null
-
-  - name: hataMesaji
-    displayName: Hata Mesaji
-    type: string
-    enumRef: null
-    required: false
-    length: null
-    description: Error explanation for invoices that could not be cancelled (s.244).
-    sensitive: false
-    syntheticOnlyRecommended: false
-    sourceRefs:
-      - id: medula-hastane-guide-3-1-1-2026-10-19
-        sourceType: official-guide
-        guideVersion: "3.1.1"
-        page: 244
-        confidence: extracted
-    conditionalRequired: []
-    introducedIn: "0.2.0"
-    deprecatedIn: null
-
-  - name: faturaTeslimNo
-    displayName: Fatura Teslim Numarasi
-    type: string
-    enumRef: null
-    required: false
-    length: null
-    description: Delivery number of the invoice that could not be cancelled due to the error (s.244).
-    sensitive: false
-    syntheticOnlyRecommended: true
-    sourceRefs:
-      - id: medula-hastane-guide-3-1-1-2026-10-19
-        sourceType: official-guide
-        guideVersion: "3.1.1"
-        page: 244
-        confidence: extracted
-    conditionalRequired: []
-    introducedIn: "0.2.0"
+    introducedIn: "0.16.0"
     deprecatedIn: null
 status: reviewed
