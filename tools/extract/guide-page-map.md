@@ -4,19 +4,31 @@ Discovered locations of the tables used by the registry. Page numbers refer
 to the PDF text extraction of `local-guide/official-guide.pdf`
 (sha256 `87489834…`, recorded in `sources/guide-versions.yml`).
 
+Since G62 the page map is backed by two machine checks (v0.13 suite):
+
+- `sources/guide-table-index.json` — every `Tablo – x.y.z: <Name>DVO` caption
+  of the guide (261 captions, 240 distinct DVO names), built with
+  `node tools/extract/build-table-index.mjs`. Each caption must resolve to a
+  registry DVO or be tracked in `TRACKED_MISSING_TABLES`.
+- a description scan — every composite name a registry description mentions
+  must resolve to a registry DVO or be tracked in
+  `TRACKED_UNRESOLVED_COMPOSITES`.
+
 ## Hasta Kabul (section 4.1)
 
 | Table / section | Pages | Registry usage |
 |---|---|---|
 | Metot listesi (§3 Süreçler) | 149 | method names for hasta-kabul/hizmet-kayit/fatura-kayit groups |
 | Tablo 4.1.1.a ProvizyonGirisDVO | 154-159 | input DVO fields + provizyonTipi/takipTipi/tedaviTuru/tedaviTipi/sigortaliTuru/devredilenKurum/istisnaiHal code lists |
-| Tablo 4.1.1.b ProvizyonCevapDVO | 159-160 | response fields |
-| Tablo 4.1.1.c HastaBilgileriDVO | 164 | foreign-patient info composite |
-| Tablo 4.1.1.d YeniDoganBilgisiDVO | 164 | newborn info |
+| Tablo 4.1.1.b ProvizyonCevapDVO | 159-161 | response fields |
+| Tablo 4.1.1.b.1 SigortaliAdliGecmisDVO | 161 | NOT registered (tracked gap) |
+| Tablo 4.1.1.c HastaBilgileriDVO | 162-164 | NOT registered (tracked gap) |
+| Tablo 4.1.1.d YeniDoganBilgiDVO | 164 | NOT registered (tracked gap) |
 | Tablo 4.1.2.a TakipOkuGirisDVO | 164-165 | hasta-kabul-oku input |
 | Tablo 4.1.2.b TakipDVO | 165-167 | takip response incl. takipDurumu 0/1 |
 | Hasta kabul hata kodları | 167-168 | sonuc-kodu catalog sample |
 | Tablo 4.1.3.a/b TakipSilGiris/CevapDVO | 168 | hasta-kabul-iptal contract |
+| Tablo 4.1.22.c EKDSBelgeGerekenTakipDVO | 188 | registered in G62 (13 columns) |
 
 ## Hizmet Kayıt (section 4.2)
 
@@ -24,11 +36,14 @@ to the PDF text extraction of `local-guide/official-guide.pdf`
 |---|---|---|
 | Tablo 4.2.1.a HizmetKayitGirisDVO | 189-190 | input DVO (tanilar + categorized arrays) |
 | Tablo 4.2.1.b HizmetKayitCevapDVO | 190 | response DVO |
-| Tablo 4.2.1.c-… nested entry DVOs | 190-235 | v0.3 scope (per-service-line composites) |
+| Tablo 4.2.1.c-k nested entry DVOs | 190-235 | registered per-service-line composites |
+| Tablo 4.2.1.l TetkikveRadyolojiBilgisiDVO | 232 | NOT registered (tracked gap) |
 | Tablo 4.2.2.a HizmetOkuGirisDVO | 236-237 | hizmet-kaydi-oku input |
 | Tablo 4.2.2.b/c HizmetOkuCevapDVO + HizmetDVO | 237-238 | hizmet-kaydi-oku response (composite) |
 | Tablo 4.2.3.a/b HizmetIptalGiris/CevapDVO | 239 | hizmet-kaydi-iptal contract |
-| UtsKullanimKesinlestirme | 246 | UTS material confirmation (v0.3 scope) |
+| Tablo 4.2.4.a-c UTS kesinleştirme kayıt | 246-247 | NOT registered — whole method `UtsKullanimKesinlestirme` (tracked gap) |
+| Tablo 4.2.5.a-c UTS kesinleştirme sorgu | 247-248 | NOT registered — whole method `UtsKullanimKesinlestirmeSorgu` (tracked gap) |
+| Tablo 4.2.6.a/b UTS kesinleştirme iptal | 248-249 | NOT registered — whole method `UtsKullanimKesinlestirmeIptal` (tracked gap) |
 
 ## Fatura Kayıt (section 4.3)
 
@@ -36,17 +51,23 @@ to the PDF text extraction of `local-guide/official-guide.pdf`
 |---|---|---|
 | Tablo 4.3.1.a FaturaGirisDVO | 240-241 | input DVO (muvafakatVar E/H, required fees) |
 | Tablo 4.3.1.b FaturaCevapDVO | 241 | response DVO |
-| Tablo 4.3.1.c HizmetDetayDVO | 241+ | invoice service-line composite (v0.3 scope) |
+| Tablo 4.3.1.c HizmetDetayDVO | 241-242 | invoice service-line composite, registered as FaturaHizmetDetayDVO |
+| Tablo 4.3.1.d FaturaHataDVO | 242 | NOT registered (tracked gap) |
+| Tablo 4.3.1.e FaturaDetayDVO | 242 | NOT registered (tracked gap) |
+| Tablo 4.3.1.f IslemDetayDVO | 242 | invoice row composite |
 | Tablo 4.3.2.a/b FaturaIptalGiris/CevapDVO | 243-244 | fatura-iptal contract |
+| Tablo 4.3.2.c FaturaIptalHataliKayitDVO | 243 | NOT registered (tracked gap) |
 | Tablo 4.3.3.a/b/c FaturaOku* | 244-245 | fatura-oku contract |
 | 4.3.4 FaturaTutarOku | 246 | contract reuses FaturaGirisDVO/FaturaCevapDVO |
+| Tablo 4.3.5.a-d ITS ilaç işlemi | 249-250 | NOT registered — whole method `itsIlacIslem` (tracked gap) |
+| Tablo 4.3.6.a/b Majistral ilaç tutarı | 251 | NOT registered — whole method `majistralIlacTutariHesapla` (tracked gap) |
 
 ## Rapor Bilgisi Kayıt (section 4.4)
 
 | Table / section | Pages | Registry usage |
 |---|---|---|
 | 4.4.1 RaporBilgisiKaydet + Tablo 4.4.1.a RaporGirisDVO | 252-279 | registration composite (G43b) |
-| Tablo 4.4.1.b RaporCevapDVO | 253-254 | response DVO (G43a: top-level fields verified; nested report VOs 4.4.1.c-j/ee deferred to G43b) |
+| Tablo 4.4.1.b RaporCevapDVO | 253-254 | response DVO |
 | 4.4.2 TakipNoileRaporBilgisiKaydet | 279 | registration variant reusing RaporGirisDVO (G43b) |
 | Tablo 4.4.3.a/c RaporSorguDVO / RaporOkuDVO | 279-280 | rapor-bilgisi-bul / sil input (G43a) |
 | Tablo 4.4.6.a IlacRaporDuzeltDVO | 281 | ilac-rapor-duzelt input (G43a; drTescilNo description column is a guide copy-paste error) |
@@ -59,6 +80,7 @@ to the PDF text extraction of `local-guide/official-guide.pdf`
 | Tablo 4.4.1.s HakSahibiBilgisiDVO | 268-272 | beneficiary (G43b; devredilenKurum variant list 269-270, duplicate address rows) |
 | Tablo 4.4.1.t DoktorBilgisiDVO | 272 | physicians (G43b; drTescilNo length 16 vs 20 divergence) |
 | Tablo 4.4.1.ff RaporEtkinMaddeDVO / 4.4.1.gg IlacTeshisBilgiDVO | 277-278 | drug-report item tables (G43b; ICD10Kodu typed TaniBilgisiDVO[] quirk) |
+| Tablo 4.4.1.hh EvHemodiyaliziRaporBilgisiDVO / 4.4.1.ii PulmonerRaporBilgisiDVO | 278 | NOT registered (tracked gap) |
 | rapor-turu values (11) | 280, 282, 254 | registry enum rapor-turu |
 | rapor group code lists (10) | 254-258, 268-278 | isgoremezlik-rapor-turu, rapor-duzenleme-turu, olum-durumu, devam-durumu, yatis-devam-durumu, yatis-devam-is-kazasi, adli-vaka-durumu, doktor-tipi, doz-birimi, periyot-birimi |
 | G43c branch tables | 257-267, 276-277 | 4.4.1.e MeslekHastaligi, 4.4.1.f Analik, 4.4.1.g Emzirme, 4.4.1.h Ilac, 4.4.1.i Tedavi, 4.4.1.j Hastalik, 4.4.1.k RaporDVO, 4.4.1.l-p small composites, 4.4.1.ee IsgoremezlikRaporEk |
@@ -67,10 +89,9 @@ to the PDF text extraction of `local-guide/official-guide.pdf`
 | G43d code lists (5) | 273-276 | bobrek-tarafi, eswt-vucut-bolgesi, ftr-vucut-bolgesi, tup-bebek-turu, tas-lokalizasyon |
 | WSDL raporIslemleriWS | 91, 353 | production + test endpoints |
 
-**Section 4.4 status: FULLY EXTRACTED as of v0.5.0** — every table in
-§4.4 Rapor Bilgisi Kayit Metotları (pages 252-283) is registered; the only
-open rapor item is the §4.6 E-İmzalı Rapor group (separate service, v0.5+
-roadmap).
+**Section 4.4 status: every METHOD registered as of v0.5.0** — the only open
+rapor items are the two treatment-report composites on s.278 (tracked gap)
+and the §4.9 E-İmzalı Rapor branch types listed below.
 
 ## Yardimci Islemler (section 4.5)
 
@@ -82,7 +103,7 @@ roadmap).
 
 **Section 4.5 status: FULLY EXTRACTED as of G44c** — 19/19 numbered methods.
 
-## Takip Formu / Taahhüt / Ortodonti / E-İmzalı Rapor (renumbered 4.3-4.6)
+## Takip Formu / Taahhüt / Ortodonti / E-İmzali Rapor (renumbered 4.3-4.6)
 
 | Table / section | Pages | Registry usage |
 |---|---|---|
@@ -96,20 +117,90 @@ roadmap).
 | G49 scenario/rules | 286, 323, 326 | takip-ara-window-limit + taahhut annex-7 restriction / ilçe–il uyuşmazlığı rule files (SANDBOX_4001/4002) |
 | G50 result-code catalog resolution | 103, 143, 165-168 | RESOLVED: the guide has no per-method error catalog — every response table states only "0000 = success, anything else = error, reason in sonucMesaji" (s.165/168); the one documented extra code is 9000 = success-with-warning, NOT an error (s.103), with the under-18 provision branch carrying a verbatim warning message (s.143) → sonuc-kodu enum values 0000 + 9000, scenario provizyon-under18-warning |
 | G54 code-list visual pass | 154-158 | RESOLVED: the s.154-156 devredilenKurum list is numeric-only (31 codes, 1…149); the s.158 letter rows I/M/B/V close the istisnaiHal list — the earlier column-flow inference had misattributed the letter codes to devredilenKurum. istisnai-hal now 13 values (1-9 + I/M/B/V), devredilen-kurum 31 values |
-| G57 final 4.1 methods | 176-180 | getYesilKartliSevkliHasta (4.1.12) + UpdateTedaviTuru (4.1.13) + UpdateTakipTipi (4.1.14) + getMustehaklikKapsamKodu (4.1.15); 9 new DVOs (YesilKartli×3, Degistir×4, Mustehaklik×2); hastaBasvuruNo "String 4" guide anomaly annotated (s.178/179); the stale HastaKabul backlog row was already mostly extracted (ekds*/Sevk/HastaCikis*/KemikIligi* landed in v0.3+) — §4.1 is now COMPLETE at 22 methods |
+| G57 final 4.1 methods | 176-180 | RESOLVED: getYesilKartliSevkliHasta (4.1.12) + UpdateTedaviTuru (4.1.13) + UpdateTakipTipi (4.1.14) + getMustehaklikKapsamKodu (4.1.15); 9 new DVOs; hastaBasvuruNo "String 4" guide anomaly annotated (s.178/179) — the §4.1 METHOD list is complete at 22 |
+| G62 EKDS belge satır DVO + caption audit | 186-188 | RESOLVED: Tablo 4.1.22.c EKDSBelgeGerekenTakipDVO registered (13 columns, per-row sonucKodu/sonucMesaji); the "TCKimlikNo" casing against Tablo 4.1.21.c and the "4.1.23.b" caption typo (s.186) annotated. The first full caption audit (261 guide tables) replaced the stale backlog below: 24 tables were never registered, 15 of them belonging to 5 whole methods |
 
-**Guide method-catalogue status as of v0.12.0: all main sections (§4.1-4.6
-plus Takip Formu / Taahhüt / Ortodonti / E-İmzalı Rapor) are FULLY
-EXTRACTED.**
+**Guide method-catalogue status as of v0.13.0: every method of the §3
+process list (s.149) is registered — 77 methods across §4.1-4.9.** The
+guide details five further methods outside that list which are NOT
+registered yet: `UtsKullanimKesinlestirme`, `UtsKullanimKesinlestirmeSorgu`,
+`UtsKullanimKesinlestirmeIptal` (TOC 4.3.2-4.3.4, tables numbered 4.2.4-4.2.6),
+`itsIlacIslem` (4.3.5) and `majistralIlacTutariHesapla` (4.3.6).
 
-## Not yet extracted
+## Not yet extracted (triaged at G62 — v0.13.0)
 
-- Nested composites (Tablo 4.2.1.c-l, 4.3.1.c-e, 4.3.3.c) — v0.3 scope.
-- Rapor remaining uzman rapor tabloları (G43d): Tablo 4.4.1.v TeshisBilgisiDVO,
-  4.4.1.w DiyalizRaporBilgisiDVO, 4.4.1.x ESWLRaporBilgisiDVO,
-  4.4.1.y ESWTRaporBilgisiDVO, 4.4.1.z FTRRaporBilgisiDVO,
-  4.4.1.aa HOTRaporBilgisiDVO, 4.4.1.bb TupBebekRaporBilgisiDVO,
-  4.4.1.cc ESWLTasBilgisiDVO (pages 273-276).
-- E-İmzalı Rapor methods (section 4.6, pages 329-351, 12 methods) — v0.5+
-  roadmap; requires the signature workflow states.
-- Yardımcı Web Servis methods (section 4.5, pages 283-321, 20 methods).
+The rows this list carried before G62 were stale: the nested entry
+composites, the remaining uzman rapor tabloları (G43d), the E-İmzalı Rapor
+group (12 methods) and the Yardımcı Web Servis group (19 methods) had all
+been registered. The list below is kept honest by the two machine checks
+above.
+
+### A. Guide tables without a registry DVO (`TRACKED_MISSING_TABLES`, 24)
+
+**Whole methods (15 tables, 5 methods):**
+
+- UtsKullanimKesinlestirme — UtsKesinlestirmeKayitGirisDVO (4.2.4.a),
+  UTSKesinlestirmeKayitMalzemeDVO (4.2.4.b), UtsKesinlestirmeKayitCevapDVO
+  (4.2.4.c), s.246-247.
+- UtsKullanimKesinlestirmeSorgu — UtsKesinlestirmeSorguGirisDVO (4.2.5.a),
+  UtsKesinlestirmeSorguCevapDVO (4.2.5.b), UTSKesinlestirmeKayitDVO (4.2.5.c),
+  s.247-248.
+- UtsKullanimKesinlestirmeIptal — UtsKesinlestirmeIptalGirisDVO (4.2.6.a),
+  UtsKesinlestirmeIptalCevapDVO (4.2.6.b), s.248-249.
+- itsIlacIslem — ITSIslemGirisDVO (4.3.5.a), ITSIslemCevapDVO (4.3.5.b),
+  TakipIlacBilgisiDVO (4.3.5.c), ITSIlacBilgisiDVO (4.3.5.d), s.249-250.
+- majistralIlacTutariHesapla — MajistralIlacTutariSorguGirisDVO (4.3.6.a),
+  MajistralIlacTutariCevapDVO (4.3.6.b), MajistralIlacTutariBilgiDVO
+  (4.3.6.b.1), s.251.
+
+The guide numbers the UTS methods 4.3.2-4.3.4 in its table of contents but
+their tables 4.2.4-4.2.6; the service assignment (fatura-kayit per the TOC
+numbering, hizmet-kayit per the table numbering) has to be decided when they
+are extracted.
+
+**Composites of registered methods (9 tables):**
+
+- Tablo 4.1.1.b.1 SigortaliAdliGecmisDVO (s.161) — provizyon response row.
+- Tablo 4.1.1.c HastaBilgileriDVO (s.162-164) — the hastaKabul patient
+  composite (ProvizyonCevapDVO.hastaBilgileri, s.161); also referenced by
+  YesilKartliSevkliHastaCevapDVO.hastaBilgileriDVO.
+- Tablo 4.1.1.d YeniDoganBilgiDVO (s.164) — newborn composite.
+- Tablo 4.2.1.l TetkikveRadyolojiBilgisiDVO (s.232) — referenced by
+  HizmetKayitGirisDVO / HizmetDVO.tetkikveRadyolojiBilgileri.
+- Tablo 4.3.1.d FaturaHataDVO (s.242) and Tablo 4.3.1.e FaturaDetayDVO
+  (s.242) — FaturaCevapDVO rows.
+- Tablo 4.3.2.c FaturaIptalHataliKayitDVO (s.243) — FaturaIptalCevapDVO row.
+- Tablo 4.4.1.hh EvHemodiyaliziRaporBilgisiDVO and Tablo 4.4.1.ii
+  PulmonerRaporBilgisiDVO (s.278) — TedaviIslemBilgisiDVO branches.
+
+### B. Composite names in registry descriptions without a registry DVO
+(`TRACKED_UNRESOLVED_COMPOSITES`, 10)
+
+Four of them are also in list A (HastaBilgileriDVO,
+TetkikveRadyolojiBilgisiDVO, EvHemodiyaliziRaporBilgisiDVO,
+PulmonerRaporBilgisiDVO). The other six are types a response table
+names without a caption of that name:
+
+- DogumRaporDVO and ProtezRaporDVO — typed on s.253 (RaporCevapDVO); the
+  defining table still has to be located.
+- DogumOncesiCalisabilirRaporDVO — the guide truncates the type column on
+  s.253 ("DogumOncesiCalisabilirR"); the defining table still has to be
+  located.
+- AnalikIsgoremezlikRaporDVO (RaporCevapDVO.analikRapor) — the guide says
+  "AnalikIsgoremezlikRapor" and the table is registered as AnalikRaporDVO
+  (Tablo 4.4.1.f, s.259); the description needs the guide's name.
+- DoktorBilgiDVO (OnayBekleyenCevapDVO.onayiBeklenenDoktorlar) — the guide
+  says DoktorBilgisiDVO (Tablo 4.9.12.a, s.349); the description needs the
+  guide's name.
+- SutIslemBilgisiDVO — referenced on s.336 (TibbiGereklilikRaporDVO.islemler);
+  the guide never publishes its table, so it cannot be extracted.
+
+### C. Registry ids that differ from the guide caption (`DISAMBIGUATED_IDS`, 6)
+
+The guide reuses one DVO name for different shapes in separate sections;
+the registry registers the second shape under a disambiguated id:
+FaturaHizmetDetayDVO (Tablo 4.3.1.c HizmetDetayDVO), ImzaliDoktorBilgisiDVO
+(4.9.1.f DoktorBilgisiDVO), ImzaliRaporCevapDVO (4.9.1.b RaporCevapDVO),
+ImzaliTaniBilgisiDVO (4.9.1.h TaniBilgisiDVO), HastaYatisBilgisiRaporDVO
+(4.4.1.l HastaYatisBilgisiDVO) and MalzemeBilgisiRaporDVO (4.4.1.n
+MalzemeBilgisiDVO).

@@ -139,9 +139,9 @@ describe("v0.12 update/sorgu metotlari (Group 57)", () => {
     expect(kapsam?.["enumRef"]).toBeNull();
   });
 
-  it("grows the registry counts to 77 methods and 221 DVOs", () => {
+  it("grows the method catalogue to 77 (DVOs track the current registry size)", () => {
     expect(reg.methods).toHaveLength(77);
-    expect(reg.dvos).toHaveLength(221);
+    expect(reg.dvos).toHaveLength(222);
     expect(reg.enums).toHaveLength(81);
   });
 

@@ -401,9 +401,29 @@ Domain: `hasta-kabul` · Direction: `output` · Status: `reviewed` · Source ref
 
 | Field | Type | Required | Enum ref | Sensitive | Description |
 | --- | --- | --- | --- | --- | --- |
-| `ekdsBelgeGerekenTakipDVO` | array |  | — |  | Bone-marrow admissions requiring documents (EKDSBelgeGerekenTakipDVO[], Tablo 4.1.22.c); nested composite, expansion is v0.3 scope (s.187) |
+| `ekdsBelgeGerekenTakipDVO` | array |  | — |  | Admissions that require an EKDS (Elektronik Kimlik Doğrulanma Sistemi, s.14) document, as EKDSBelgeGerekenTakipDVO rows (Tablo 4.1.22.c, s.188). The guide prints this response table with the caption "Tablo – 4.1.23.b" (s.186) - a caption typo for 4.1.22.b. |
 | `sonucKodu` | string |  | — |  | Result code; 0000 means success (s.187) |
 | `sonucMesaji` | string |  | — |  | Result explanation (s.187) |
+
+## `EKDSBelgeGerekenTakipDVO`
+
+Domain: `hasta-kabul` · Direction: `output` · Status: `reviewed` · Source refs: medula-hastane-guide-3-1-1-2026-10-19
+
+| Field | Type | Required | Enum ref | Sensitive | Description |
+| --- | --- | --- | --- | --- | --- |
+| `siraNo` | integer |  | — |  | Row number of the document-required verification (s.188) |
+| `dogrulananTCKimlikNo` | string |  | — |  | T.C. identity number of the verified patient (s.188). Guide-verbatim column name - Tablo 4.1.22.c spells it with "TCKimlikNo" while the sibling verification-detail table Tablo 4.1.21.c (s.186) spells the same concept "dogrulananTckNo". |
+| `dogrulamaSaati` | string |  | — |  | Time of day the verification was made (s.188); the schema has no time type, so the guide's String stays a string |
+| `dogrulamaTarihi` | date |  | — |  | Verification date (s.188) |
+| `araciTCKimlikNo` | string |  | — |  | Intermediate person T.C. identity number (s.188). Guide-verbatim column name - Tablo 4.1.22.c spells it with "TCKimlikNo" while Tablo 4.1.21.c (s.186) writes "araciTckNo" for the same concept. |
+| `dogrulayanTCKimlikNo` | string |  | — |  | T.C. identity number of the person who performed the verification (s.188). Guide-verbatim column name with "TCKimlikNo"; Tablo 4.1.21.c (s.186) carries no counterpart column. |
+| `dogrulamaYontemi` | string |  | — |  | EKDS verification method applied (s.188); the response table publishes no value list for this column, so it is not bound to the request-side ekds-yontem-gerekce enum |
+| `brans` | string |  | — |  | Branch of the admission the verification belongs to (s.188) |
+| `takipReceteNo` | string |  | — |  | Takip or prescription number associated with the verification (s.188) |
+| `evrakID` | integer |  | — |  | Period document reference number of the facility that was queried (s.188); echoes the request's evrakID |
+| `bkdsBelgeYuklendi` | string |  | — |  | Whether the mandatory EKDS document of a physically performed verification has been uploaded (s.188). The guide publishes no code list for this column, so it stays an opaque string. Guide-verbatim column name - it carries the bkds prefix inside an EKDS method. |
+| `sonucKodu` | string |  | — |  | Per-row result code; 0000 means the row is error-free, any other value is an error (s.188) |
+| `sonucMesaji` | string |  | — |  | Per-row result explanation; on error the reason is given here (s.188) |
 
 ## `EKDSBelgeGerekenTakipSorguGirisDVO`
 

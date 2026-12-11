@@ -1712,6 +1712,16 @@ No real patient/credential data exists.
         §4.1 is now COMPLETE at 22 methods. v0.12.0 RELEASED. Registry:
         9 services, 77 methods, 221 DVOs, 81 enums, 7 rule files,
         9 scenarios, 357/357 tests (65 suites). -->
+   <!-- G62 + RELEASE (2026-12-11): EKDSBelgeGerekenTakipDVO (Tablo
+        4.1.22.c, s.188) LANDED — the last composite the registry itself
+        knew it was missing. The first full guide-table caption audit
+        (261 captions, sources/guide-table-index.json) replaced the stale
+        "fully extracted" backlog: 24 tables were never registered, 15 of
+        them in 5 whole methods outside the s.149 process list (UTS
+        kesinleştirme ×3, ITS ilaç işlemi, majistral ilaç tutarı sorgu).
+        Both gap lists are now test-tracked. v0.13.0 RELEASED. Registry:
+        9 services, 77 methods, 222 DVOs, 81 enums, 7 rule files,
+        9 scenarios, 380/380 tests (67 suites). -->
 5. Add codegen prototype for TypeScript types.
 
 ### v0.4
