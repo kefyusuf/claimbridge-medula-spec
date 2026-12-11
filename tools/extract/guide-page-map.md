@@ -55,14 +55,14 @@ Since G62 the page map is backed by two machine checks (v0.13 suite):
 
 | Table / section | Pages | Registry usage |
 |---|---|---|
-| Tablo 4.3.1.a FaturaGirisDVO | 240-241 | input DVO (muvafakatVar E/H, required fees) |
-| Tablo 4.3.1.b FaturaCevapDVO | 241 | response DVO |
-| Tablo 4.3.1.c HizmetDetayDVO | 241-242 | invoice service-line composite, registered as FaturaHizmetDetayDVO |
-| Tablo 4.3.1.d FaturaHataDVO | 242 | NOT registered (tracked gap) |
-| Tablo 4.3.1.e FaturaDetayDVO | 242 | NOT registered (tracked gap) |
-| Tablo 4.3.1.f IslemDetayDVO | 242 | invoice row composite |
-| Tablo 4.3.2.a/b FaturaIptalGiris/CevapDVO | 243-244 | fatura-iptal contract |
-| Tablo 4.3.2.c FaturaIptalHataliKayitDVO | 243 | NOT registered (tracked gap) |
+| Tablo 4.3.1.a FaturaGirisDVO | 240-241 | input DVO — completed in G65 (16 guide columns; five green-card referral columns recovered; ktsHbysKodu required, muvafakatVar optional and mandatory only for uncontracted institutions, lengths of faturaTarihi/hastaTelefon/hastaAdres) |
+| Tablo 4.3.1.b FaturaCevapDVO | 241 | response DVO — verified against 3.1.1 and promoted to reviewed in G65 (8 columns; hastaBasvuruNo, faturaRefNo, hataliKayitlar, faturaDetaylari recovered) |
+| Tablo 4.3.1.c HizmetDetayDVO | 241-242 | invoice service-line composite (takipNo, protokolNo, taburcuKodu, aciklama); the v0.1 placeholder FaturaHizmetDetayDVO was removed in G65 |
+| Tablo 4.3.1.d FaturaHataDVO | 242 | registered in G65 (4 columns — a row of hataliKayitlar) |
+| Tablo 4.3.1.e FaturaDetayDVO | 242 | registered in G65 (3 columns — a row of faturaDetaylari) |
+| Tablo 4.3.1.f IslemDetayDVO | 242-243 | invoice row composite |
+| Tablo 4.3.2.a/b FaturaIptalGiris/CevapDVO | 243-244 | fatura-iptal contract — the response completed in G65 (3 columns; hataKodu/hataMesaji/faturaTeslimNo had been flattened onto it and moved to the row table) |
+| Tablo 4.3.2.c FaturaIptalHataliKayitDVO | 243-244 | registered in G65 (3 columns — a row of hataliKayitlar) |
 | Tablo 4.3.3.a/b/c FaturaOku* | 244-245 | fatura-oku contract |
 | 4.3.4 FaturaTutarOku | 246 | contract reuses FaturaGirisDVO/FaturaCevapDVO |
 | Tablo 4.3.5.a-d ITS ilaç işlemi | 249-250 | NOT registered — whole method `itsIlacIslem` (tracked gap) |
@@ -127,6 +127,7 @@ and the §4.9 E-İmzalı Rapor branch types listed below.
 | G62 EKDS belge satır DVO + caption audit | 186-188 | RESOLVED: Tablo 4.1.22.c EKDSBelgeGerekenTakipDVO registered (13 columns, per-row sonucKodu/sonucMesaji); the "TCKimlikNo" casing against Tablo 4.1.21.c and the "4.1.23.b" caption typo (s.186) annotated. The first full caption audit (261 guide tables) replaced the stale backlog below: 24 tables were never registered, 15 of them belonging to 5 whole methods |
 | G63 hasta kabul contract completion + field audit | 154-164, 224-226 | RESOLVED for these tables: the caption audit cannot see columns missing from a REGISTERED table — the first field-level audit found 76 candidate missing columns in 31 tables. Tablo 4.1.1.a carried 16 of its 27 columns (donorTCKimlikNo, vakaTarihi, vakaIl/vakaIlce, kurumSevkTalepNo, maluliyetSevkTarihi, yatisBitisTarihi, yeniDoganBilgisi, ... recovered); HastaBilgileriDVO, SigortaliAdliGecmisDVO and YeniDoganBilgiDVO registered; ProvizyonCevapDVO verified against 3.1.1 (had stayed draft with 2026-06-17 refs) and completed with hastaBilgileri + sigortaliAdliGecmisi; Tablo 4.2.1.h MalzemeBilgisiDVO recovered bransKodu, drTescilNo, firmaTanimlayiciNo and the kdv required flag |
 | G64 TakipDVO completion | 164-168 | RESOLVED for Tablo 4.1.2.a/b: the hasta-kabul-oku response carried 7 of its 28 columns — the 21 missing ones recovered (sonucKodu/sonucMesaji pair, takipTarihi, kayitTarihi, tesisKodu, donorTCKimlikNo, tedaviTuru, proviyonTipi, tedaviTipi, HastaBilgileri, faturaTeslimNo, sevkDurumu, the two newborn columns, istisnaiHal, fatutaIptalHakki, faturaTarihi, hastaTelefon, hastaAdres, kurumSevkTalepNo, maluliyetSevkTarihi); three parameter names kept guide-verbatim (proviyonTipi, fatutaIptalHakki, HastaBilgileri) and the truncated takipTipi/provizyonTipi lists annotated. Tablo 4.1.2.a recovered yeniTedaviTipi. The field audit learned the two slips that hid these rows: the "İntager" type keyword and parameter names printed with a capital first letter |
+| G65 fatura contract completion | 240-246 | RESOLVED for Tablo 4.3.1.a-f and 4.3.2.a-c: research found four faults, not just missing columns. FaturaGirisDVO carried 11 of 16 columns (+yesilKartSevkEdilen×5) and three wrong attributes (ktsHbysKodu is Evet, muvafakatVar is Hayir — mandatory only for uncontracted institutions — and three lengths); FaturaCevapDVO had stayed draft with 4 of 8 columns (completed, reviewed); FaturaIptalCevapDVO carried three columns of its ROW table flattened onto the response — FaturaIptalHataliKayitDVO registered, the response is the guide's 3 columns; FaturaHizmetDetayDVO was a v0.1 placeholder with no table in 3.1.1 (the invoice's service lines are HizmetDetayDVO) and was removed. FaturaHataDVO and FaturaDetayDVO registered. SevkBildirGirisDVO's candidate was a wrapped-name artifact (the tool now rejoins such names) |
 
 **Guide method-catalogue status as of v0.13.0: every method of the §3
 process list (s.149) is registered — 77 methods across §4.1-4.9.** The
@@ -139,10 +140,11 @@ registered yet: `UtsKullanimKesinlestirme`, `UtsKullanimKesinlestirmeSorgu`,
 missing from a REGISTERED table.** The field-level audit (G63) found 76
 candidate missing columns in 31 tables; the admission and material tables
 were completed in G63. The column status as of v0.15.0: the hasta-kabul-oku
-tables are complete too and 41 candidate lines remain in 21 tables
-(section D).
+tables are complete too and 41 candidate lines remained in 21 tables. The
+column status as of v0.16.0: the fatura tables are complete as well and 30
+candidate lines remain in 18 tables (section D).
 
-## Not yet extracted (triaged at G62, updated at G64)
+## Not yet extracted (triaged at G62, updated at G65)
 
 The rows this list carried before G62 were stale: the nested entry
 composites, the remaining uzman rapor tabloları (G43d), the E-İmzalı Rapor
@@ -150,7 +152,7 @@ group (12 methods) and the Yardımcı Web Servis group (19 methods) had all
 been registered. The list below is kept honest by the two machine checks
 above.
 
-### A. Guide tables without a registry DVO (`TRACKED_MISSING_TABLES`, 21)
+### A. Guide tables without a registry DVO (`TRACKED_MISSING_TABLES`, 18)
 
 **Whole methods (15 tables, 5 methods):**
 
@@ -187,15 +189,15 @@ bildirim ID was reported to ÜTS with different data — cancel first), 0965
 2 July 2018). ÜTS-H215 is a ÜTS-side error. The `durum` column of Tablo
 4.2.5.c publishes E (kesinleştirilmiş) / H (kesinleştirilmemiş).
 
-**Composites of registered methods (6 tables):**
+**Composites of registered methods (3 tables):**
 
 - Tablo 4.2.1.l TetkikveRadyolojiBilgisiDVO (s.232) — referenced by
   HizmetKayitGirisDVO / HizmetDVO.tetkikveRadyolojiBilgileri.
-- Tablo 4.3.1.d FaturaHataDVO (s.242) and Tablo 4.3.1.e FaturaDetayDVO
-  (s.242) — FaturaCevapDVO rows.
-- Tablo 4.3.2.c FaturaIptalHataliKayitDVO (s.243) — FaturaIptalCevapDVO row.
 - Tablo 4.4.1.hh EvHemodiyaliziRaporBilgisiDVO and Tablo 4.4.1.ii
   PulmonerRaporBilgisiDVO (s.278) — TedaviIslemBilgisiDVO branches.
+
+The three fatura composites that were listed here (FaturaHataDVO,
+FaturaDetayDVO, FaturaIptalHataliKayitDVO) were registered in G65.
 
 ### B. Composite names in registry descriptions without a registry DVO
 (`TRACKED_UNRESOLVED_COMPOSITES`, 9)
@@ -218,33 +220,32 @@ types a response table names without a caption of that name:
 - SutIslemBilgisiDVO — referenced on s.336 (TibbiGereklilikRaporDVO.islemler);
   the guide never publishes its table, so it cannot be extracted.
 
-### C. Registry ids that differ from the guide caption (`DISAMBIGUATED_IDS`, 6)
+### C. Registry ids that differ from the guide caption (`DISAMBIGUATED_IDS`, 5)
 
 The guide reuses one DVO name for different shapes in separate sections;
 the registry registers the second shape under a disambiguated id:
-FaturaHizmetDetayDVO (Tablo 4.3.1.c HizmetDetayDVO), ImzaliDoktorBilgisiDVO
-(4.9.1.f DoktorBilgisiDVO), ImzaliRaporCevapDVO (4.9.1.b RaporCevapDVO),
-ImzaliTaniBilgisiDVO (4.9.1.h TaniBilgisiDVO), HastaYatisBilgisiRaporDVO
-(4.4.1.l HastaYatisBilgisiDVO) and MalzemeBilgisiRaporDVO (4.4.1.n
-MalzemeBilgisiDVO).
+ImzaliDoktorBilgisiDVO (4.9.1.f DoktorBilgisiDVO), ImzaliRaporCevapDVO
+(4.9.1.b RaporCevapDVO), ImzaliTaniBilgisiDVO (4.9.1.h TaniBilgisiDVO),
+HastaYatisBilgisiRaporDVO (4.4.1.l HastaYatisBilgisiDVO) and
+MalzemeBilgisiRaporDVO (4.4.1.n MalzemeBilgisiDVO).
 
-### D. Candidate missing columns in registered tables (G63 field audit, 41 left)
+This list used to carry a sixth entry, FaturaHizmetDetayDVO, "for" Tablo
+4.3.1.c — that was wrong: the table is registered as HizmetDetayDVO and the
+placeholder had no table in 3.1.1 at all. It was removed in G65.
+
+### D. Candidate missing columns in registered tables (G63 field audit, 30 left)
 
 `node tools/extract/audit-fields.mjs` compares the parameter-name column of
 every guide table with the fields of the registered DVO. The entries below
 are CANDIDATES: an entry is checked against its page by the group that
 completes that table. G63 completed Tablo 4.1.1.a, 4.1.1.b and 4.2.1.h and
-registered the three admission composites; G64 completed Tablo 4.1.2.a/b.
-A "?" suffix marks a parameter name the PDF wrapped across lines; a
-`{code-list columns}` entry marks result rows that are code values.
+registered the three admission composites; G64 completed Tablo 4.1.2.a/b;
+G65 completed the fatura tables 4.3.1.a/b and 4.3.2.b. A "?" suffix marks
+a parameter name the PDF wrapped across lines; a `{code-list columns}`
+entry marks result rows that are code values. SevkBildirGirisDVO's former
+entry was such a wrapped-name artifact — the table carries all six guide
+columns.
 
-- 4.3.1.b FaturaCevapDVO — hastaBasvuruNo, faturaRefNo, hataliKayitlar,
-  faturaDetaylari (s.241); 4.3.2.b FaturaIptalCevapDVO — hataliKayitlar
-  (s.243).
-- 4.3.1.a FaturaGirisDVO — yesilKartSevkEdilenBransKodu,
-  yesilKartSevkEdilenTesisKodu, yesilKartSevkEdilenTesisAdi,
-  yesilKartSevkEdilenTakipTipi, yesilKartSevkEdilenAciklama (s.240);
-  4.1.8.a SevkBildirGirisDVO — yesilKartSevkEdilenBrans… (s.173).
 - 4.2.1.e DisBilgisiDVO — ozelDurum, disTaahhutNo, cokluOzelDurum,
   raporTakipNo (s.194-195); 4.2.1.f.1 MajistralIlacDVO — preparatAdet
   (s.199); 4.2.1.f.1.1 MajistralHamMaddeDVO — majistralHamMadde… (s.201);
@@ -267,7 +268,9 @@ A "?" suffix marks a parameter name the PDF wrapped across lines; a
 
 Limits of the audit: it reads only the parameter-name column, so a
 registered field whose type, length or required flag differs from the guide
-(as the kdv flag did) stays invisible, and it does not run in CI. The
-reverse direction — registry fields without a guide column — is known for
-two fields: ProvizyonGirisDVO.doktorTescilNo (documented, PRD 13.4) and
-ProvizyonCevapDVO.takipler (annotated in G63).
+(as the kdv flag did) stays invisible, and it does not run in CI. G65
+checked the attributes of the §4.3 tables by hand (three wrong on
+FaturaGirisDVO alone) — the same check has not been made for the rest of
+the registry. The reverse direction — registry fields without a guide
+column — is known for two fields: ProvizyonGirisDVO.doktorTescilNo
+(documented, PRD 13.4) and ProvizyonCevapDVO.takipler (annotated in G63).

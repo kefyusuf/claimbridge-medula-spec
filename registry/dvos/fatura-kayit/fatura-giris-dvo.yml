@@ -2,6 +2,10 @@ id: FaturaGirisDVO
 domain: fatura-kayit
 direction: input
 sourceRefs:
+  - id: medula-hastane-guide-2026-06-17
+    sourceType: official-guide
+    guideVersion: "2026-06-17"
+    confidence: extracted
   - id: medula-hastane-guide-3-1-1-2026-10-19
     sourceType: official-guide
     guideVersion: "3.1.1"
@@ -9,6 +13,14 @@ sourceRefs:
     page: 240
     section: Tablo 4.3.1.a - FaturaGirisDVO
     confidence: extracted
+    notes: >-
+      Completed in 0.16.0 against edition 3.1.1 (sixteen columns). The five
+      green-card referral columns were recovered and three attributes
+      corrected: ktsHbysKodu is "Evet", muvafakatVar is "Hayir" (mandatory
+      only for uncontracted institutions) and the guide prints lengths for
+      faturaTarihi, hastaTelefon and hastaAdres. The hizmetDetaylari rows are
+      HizmetDetayDVO (Tablo 4.3.1.c); the v0.1 placeholder
+      FaturaHizmetDetayDVO had no table in this edition and was removed.
 fields:
   - name: saglikTesisKodu
     displayName: Saglik Tesisi Kodu
@@ -16,13 +28,18 @@ fields:
     enumRef: null
     required: true
     length: null
-    description: Healthcare facility code of the invoicing institution.
+    description: Healthcare facility code of the invoicing institution (s.240).
     sensitive: false
     syntheticOnlyRecommended: false
     sourceRefs:
       - id: medula-hastane-guide-2026-06-17
         sourceType: official-guide
         guideVersion: "2026-06-17"
+        confidence: extracted
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 240
         confidence: extracted
     conditionalRequired: []
     introducedIn: null
@@ -33,14 +50,19 @@ fields:
     type: date
     enumRef: null
     required: true
-    length: null
-    description: Invoice date.
+    length: 10
+    description: Invoice date, dd.MM.yyyy format (s.240).
     sensitive: false
     syntheticOnlyRecommended: false
     sourceRefs:
       - id: medula-hastane-guide-2026-06-17
         sourceType: official-guide
         guideVersion: "2026-06-17"
+        confidence: extracted
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 240
         confidence: extracted
     conditionalRequired: []
     introducedIn: null
@@ -52,13 +74,18 @@ fields:
     enumRef: null
     required: true
     length: null
-    description: Patient application number whose registered services are being invoiced.
+    description: Patient application number, given to the patient by the institution, whose registered services are being invoiced (s.240).
     sensitive: false
     syntheticOnlyRecommended: true
     sourceRefs:
       - id: medula-hastane-guide-2026-06-17
         sourceType: official-guide
         guideVersion: "2026-06-17"
+        confidence: extracted
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 240
         confidence: extracted
     conditionalRequired: []
     introducedIn: null
@@ -70,7 +97,7 @@ fields:
     enumRef: null
     required: true
     length: 20
-    description: Institution-side invoice reference number (s.240).
+    description: Invoice reference number assigned by the institution (s.240).
     sensitive: false
     syntheticOnlyRecommended: false
     sourceRefs:
@@ -89,7 +116,7 @@ fields:
     enumRef: null
     required: true
     length: null
-    description: Service lines being invoiced (FaturaHizmetDetayDVO records).
+    description: The invoice's service details, HizmetDetayDVO rows (Tablo 4.3.1.c, s.241-242).
     sensitive: false
     syntheticOnlyRecommended: false
     sourceRefs:
@@ -97,8 +124,111 @@ fields:
         sourceType: official-guide
         guideVersion: "2026-06-17"
         confidence: extracted
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 240
+        confidence: extracted
     conditionalRequired: []
     introducedIn: null
+    deprecatedIn: null
+
+  - name: yesilKartSevkEdilenBransKodu
+    displayName: Yesil Kart Sevk Edilen Brans Kodu
+    type: string
+    enumRef: null
+    required: false
+    length: null
+    description: Branch code the green-card holder was referred to (s.240).
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 240
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.16.0"
+    deprecatedIn: null
+
+  - name: yesilKartSevkEdilenTesisKodu
+    displayName: Yesil Kart Sevk Edilen Tesis Kodu
+    type: string
+    enumRef: null
+    required: false
+    length: null
+    description: Facility code the green-card holder was referred to; the guide prints String without a length (s.240).
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 240
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.16.0"
+    deprecatedIn: null
+
+  - name: yesilKartSevkEdilenTesisAdi
+    displayName: Yesil Kart Sevk Edilen Tesis Adi
+    type: string
+    enumRef: null
+    required: false
+    length: null
+    description: Facility name the green-card holder was referred to (s.240).
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 240
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.16.0"
+    deprecatedIn: null
+
+  - name: yesilKartSevkEdilenTakipTipi
+    displayName: Yesil Kart Sevk Edilen Takip Tipi
+    type: string
+    enumRef: null
+    required: false
+    length: null
+    description: Tracking record type of the green-card referral; the table prints no value list (s.240).
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 240
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.16.0"
+    deprecatedIn: null
+
+  - name: yesilKartSevkEdilenAciklama
+    displayName: Yesil Kart Sevk Edilen Aciklama
+    type: string
+    enumRef: null
+    required: false
+    length: null
+    description: >-
+      Explanation of the green-card referral (s.240). The guide's
+      description column repeats the previous row ("takip tipi") here - a
+      copy-paste error; the parameter name is the reliable part.
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 240
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.16.0"
     deprecatedIn: null
 
   - name: trafikKazasiOdemeYuzdesi
@@ -147,9 +277,9 @@ fields:
     displayName: KTS HBYS Kodu
     type: string
     enumRef: null
-    required: false
+    required: true
     length: null
-    description: Hospital information system (HBYS) code used by the KTS integration.
+    description: Hospital information system (HBYS) code used by the KTS integration (s.240). Verification correction in 0.16.0 - the guide marks the column "Evet"; it had been registered as optional.
     sensitive: false
     syntheticOnlyRecommended: false
     sourceRefs:
@@ -158,6 +288,11 @@ fields:
         guideVersion: "2026-06-17"
         confidence: inferred
         notes: Required flag assumed optional; verify against the guide field table.
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 240
+        confidence: extracted
     conditionalRequired: []
     introducedIn: null
     deprecatedIn: null
@@ -167,14 +302,19 @@ fields:
     type: string
     enumRef: null
     required: false
-    length: null
-    description: Patient contact phone. Examples must use synthetic placeholders only.
+    length: 10
+    description: Patient phone number, ten digits; when filled, the patient's phone is updated (s.240). Synthetic placeholders only.
     sensitive: true
     syntheticOnlyRecommended: true
     sourceRefs:
       - id: medula-hastane-guide-2026-06-17
         sourceType: official-guide
         guideVersion: "2026-06-17"
+        confidence: extracted
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 240
         confidence: extracted
     conditionalRequired: []
     introducedIn: null
@@ -185,14 +325,19 @@ fields:
     type: string
     enumRef: null
     required: false
-    length: null
-    description: Patient contact address. Examples must use synthetic placeholders only.
+    length: 100
+    description: Patient address; when filled, the patient's address is updated (s.240). Synthetic placeholders only.
     sensitive: true
     syntheticOnlyRecommended: true
     sourceRefs:
       - id: medula-hastane-guide-2026-06-17
         sourceType: official-guide
         guideVersion: "2026-06-17"
+        confidence: extracted
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 240
         confidence: extracted
     conditionalRequired: []
     introducedIn: null
@@ -202,12 +347,16 @@ fields:
     displayName: Muvafakat Var
     type: string
     enumRef: null
-    required: true
-    length: 1
+    required: false
+    length: null
     description: >-
-      Patient consent flag sent as E (Evet) or H (Hayir) by uncontracted
-      institutions (s.240 and changelog s.12, edition 3.1.1). Verification
-      correction - the v0.1 draft modeled a boolean.
+      Consent of the patient or their relative, sent as E (Evet - the
+      service fee is to be paid to the uncontracted provider) or H (Hayir -
+      the person pays the fee themselves) by uncontracted institutions
+      (s.240 and changelog s.12, edition 3.1.1). Verification correction in
+      0.16.0 - the guide marks the column "Hayir" and makes it mandatory
+      only for uncontracted institutions; it had been registered as always
+      required. The v0.1 draft modeled a boolean.
     sensitive: false
     syntheticOnlyRecommended: false
     sourceRefs:
@@ -216,7 +365,9 @@ fields:
         guideVersion: "3.1.1"
         page: 240
         confidence: extracted
-    conditionalRequired: []
+    conditionalRequired:
+      - condition: uncontracted institutions (sozlesmesiz SHS)
+        note: guide - "Sozlesmesiz SHSler icin zorunlu alan" (s.240)
     introducedIn: null
     deprecatedIn: null
 status: reviewed

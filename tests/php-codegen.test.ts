@@ -1,9 +1,15 @@
-import { readFileSync, readdirSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  writeFileSync,
+} from "node:fs";
 import { resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { describe, expect, it } from "vitest";
 import { loadRegistry } from "../tools/src/loadRegistry.js";
-import { writePhp } from "../tools/src/generatePhp.js";
+import { buildPhp, stalePhpFiles, writePhp } from "../tools/src/generatePhp.js";
 
 const root = resolve(import.meta.dirname, "..");
 const phpDir = resolve(root, "dist", "php");
@@ -107,5 +113,72 @@ describe("php dto codegen (Group 47)", () => {
     );
     expect(content).toContain('tryFrom((string) $data["takipTipi"])');
     expect(content).not.toContain("::from(");
+  });
+});
+
+// The first DVO removal (G65) left its class behind in an existing
+// checkout: generate never pruned, and check never looked at the package.
+describe("php package pruning (Group 65)", () => {
+  const temp = resolve(tmpdir(), `claimbridge-php-prune-${process.pid}`);
+
+  it("mirrors the registry exactly - a DVO that leaves it leaves no class", () => {
+    const reg = loadRegistry(root);
+    writePhp(reg, temp);
+    const stray = resolve(
+      temp,
+      "src",
+      "Dto",
+      "FaturaKayit",
+      "FaturaHizmetDetayDVO.php",
+    );
+    writeFileSync(stray, "<?php // stale\n", "utf8");
+    writePhp(reg, temp);
+    expect(existsSync(stray)).toBe(false);
+    expect(listPhp(resolve(temp, "src", "Dto"))).toEqual(dvoFiles());
+  });
+
+  it("builds the package as a pure path -> content map", () => {
+    const files = buildPhp(loadRegistry(root));
+    // 81 enums + 227 DTOs + 128 rule classes (input DVOs only) + composer + README.
+    expect(files.size).toBe(81 + 227 + 128 + 2);
+    expect(files.has("src/Dto/FaturaKayit/FaturaHizmetDetayDVO.php")).toBe(
+      false,
+    );
+    expect(files.has("src/Dto/FaturaKayit/FaturaHataDVO.php")).toBe(true);
+    expect(files.has("src/Rules/FaturaKayit/FaturaGirisDVORules.php")).toBe(
+      true,
+    );
+    // Output rows get no rule class.
+    expect(files.has("src/Rules/FaturaKayit/FaturaDetayDVORules.php")).toBe(
+      false,
+    );
+    expect(String(files.get("composer.json"))).toContain(
+      "kefyusuf/claimbridge-medula-dto",
+    );
+  });
+
+  it("reports committed sources the registry no longer generates", () => {
+    const files = buildPhp(loadRegistry(root));
+    expect(stalePhpFiles(temp, files)).toEqual([]);
+    const stray = resolve(
+      temp,
+      "src",
+      "Rules",
+      "FaturaKayit",
+      "FaturaHizmetDetayDVORules.php",
+    );
+    mkdirSync(resolve(stray, ".."), { recursive: true });
+    writeFileSync(stray, "<?php // stale\n", "utf8");
+    expect(stalePhpFiles(temp, files)).toEqual([
+      "src/Rules/FaturaKayit/FaturaHizmetDetayDVORules.php",
+    ]);
+  });
+
+  it("keeps the committed package free of sources the registry dropped", () => {
+    const files = buildPhp(loadRegistry(root));
+    expect(stalePhpFiles(phpDir, files)).toEqual([]);
+    for (const file of files.keys()) {
+      expect(existsSync(resolve(phpDir, file)), file).toBe(true);
+    }
   });
 });

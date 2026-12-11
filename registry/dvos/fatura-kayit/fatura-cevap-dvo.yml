@@ -6,20 +6,37 @@ sourceRefs:
     sourceType: official-guide
     guideVersion: "2026-06-17"
     confidence: extracted
+  - id: medula-hastane-guide-3-1-1-2026-10-19
+    sourceType: official-guide
+    guideVersion: "3.1.1"
+    fetchedAt: "2026-11-15"
+    page: 241
+    section: Tablo 4.3.1.b - FaturaCevapDVO
+    confidence: extracted
+    notes: >-
+      Completed in 0.16.0 against edition 3.1.1 (eight columns; it had stayed
+      draft with four). hastaBasvuruNo, faturaRefNo, hataliKayitlar and
+      faturaDetaylari recovered. The response table of FaturaKayit and
+      FaturaTutarOku (4.3.4, s.246).
 fields:
   - name: sonucKodu
     displayName: Sonuc Kodu
     type: string
     enumRef: null
     required: true
-    length: null
-    description: Result code; 0000 means success, any other value is an error.
+    length: 4
+    description: Result code of the invoice operation; 0000 means success, any other value is an error (s.241).
     sensitive: false
     syntheticOnlyRecommended: false
     sourceRefs:
       - id: medula-hastane-guide-2026-06-17
         sourceType: official-guide
         guideVersion: "2026-06-17"
+        confidence: extracted
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 241
         confidence: extracted
     conditionalRequired: []
     introducedIn: null
@@ -31,13 +48,18 @@ fields:
     enumRef: null
     required: true
     length: null
-    description: Human-readable result message accompanying the result code.
+    description: Result explanation; on error the reason is given here (s.241).
     sensitive: false
     syntheticOnlyRecommended: false
     sourceRefs:
       - id: medula-hastane-guide-2026-06-17
         sourceType: official-guide
         guideVersion: "2026-06-17"
+        confidence: extracted
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 241
         confidence: extracted
     conditionalRequired: []
     introducedIn: null
@@ -49,13 +71,18 @@ fields:
     enumRef: null
     required: false
     length: null
-    description: Invoice delivery number generated on successful submission; null on failure.
+    description: Delivery number returned when the invoice was saved without error; from here on it is used in the invoice operations (s.241).
     sensitive: false
     syntheticOnlyRecommended: true
     sourceRefs:
       - id: medula-hastane-guide-2026-06-17
         sourceType: official-guide
         guideVersion: "2026-06-17"
+        confidence: extracted
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 241
         confidence: extracted
     conditionalRequired:
       - condition: sonucKodu is 0000 (success)
@@ -69,7 +96,7 @@ fields:
     enumRef: null
     required: false
     length: null
-    description: Total invoice amount reported on successful submission.
+    description: Invoice amount calculated by the GSS (s.241).
     sensitive: false
     syntheticOnlyRecommended: false
     sourceRefs:
@@ -77,9 +104,90 @@ fields:
         sourceType: official-guide
         guideVersion: "2026-06-17"
         confidence: extracted
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 241
+        confidence: extracted
     conditionalRequired:
       - condition: sonucKodu is 0000 (success)
         note: present only on success
     introducedIn: null
     deprecatedIn: null
-status: draft
+
+  - name: hastaBasvuruNo
+    displayName: Hasta Basvuru Numarasi
+    type: string
+    enumRef: null
+    required: false
+    length: null
+    description: Patient application number, given to the patient by the institution, that the invoice belongs to (s.241).
+    sensitive: false
+    syntheticOnlyRecommended: true
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 241
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.16.0"
+    deprecatedIn: null
+
+  - name: faturaRefNo
+    displayName: Fatura Referans Numarasi
+    type: string
+    enumRef: null
+    required: false
+    length: 20
+    description: Invoice reference number assigned by the institution (s.241).
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 241
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.16.0"
+    deprecatedIn: null
+
+  - name: hataliKayitlar
+    displayName: Hatali Kayitlar
+    type: array
+    enumRef: null
+    required: false
+    length: null
+    description: The invoice's erroneous records, FaturaHataDVO rows (Tablo 4.3.1.d, s.242).
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 241
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.16.0"
+    deprecatedIn: null
+
+  - name: faturaDetaylari
+    displayName: Fatura Detaylari
+    type: array
+    enumRef: null
+    required: false
+    length: null
+    description: The invoice's detail records, FaturaDetayDVO rows (Tablo 4.3.1.e, s.242).
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 241
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.16.0"
+    deprecatedIn: null
+status: reviewed

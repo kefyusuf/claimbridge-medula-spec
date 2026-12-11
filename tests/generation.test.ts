@@ -115,19 +115,18 @@ describe("generation (Group 6)", () => {
     expect(diagrams["service-map.mmd"]).toContain("hizmet-kayit");
   });
 
-  it(
-    "generates committed outputs that pass the check command",
-    // Registry growth scaled this generate+check cycle past the default 5s.
-    { timeout: 60000 },
-    () => {
-      execSync("pnpm generate", { cwd: root, stdio: "pipe" });
-      const stdout = execSync("pnpm check", {
-        cwd: root,
-        stdio: "pipe",
-      }).toString();
-      expect(stdout).toContain("check: OK");
-    },
-  );
+  it("keeps the committed outputs fresh — the check command passes", () => {
+    // The check regenerates every output in memory (the PHP package
+    // included) and never writes, so parallel suites can read the committed
+    // outputs while it runs. An earlier version ran `pnpm generate` here
+    // against the repository itself: it rewrote the outputs under the
+    // readers and stamped a fresh generatedAt into every local test run.
+    const stdout = execSync("pnpm check", {
+      cwd: root,
+      stdio: "pipe",
+    }).toString();
+    expect(stdout).toContain("check: OK");
+  });
 
   it("detects stale generated outputs and exits non-zero", () => {
     const minPath = resolve(root, "dist", "claimbridge-medula-spec.min.json");

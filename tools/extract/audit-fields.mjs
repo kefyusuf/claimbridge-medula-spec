@@ -34,7 +34,6 @@ const vocabulary = new Set(
 
 // Registry ids that stand in for a guide caption under another name.
 const RENAMED = {
-  HizmetDetayDVO: ["HizmetDetayDVO", "FaturaHizmetDetayDVO"],
   DoktorBilgisiDVO: ["DoktorBilgisiDVO", "ImzaliDoktorBilgisiDVO"],
   RaporCevapDVO: ["RaporCevapDVO", "ImzaliRaporCevapDVO"],
   TaniBilgisiDVO: ["TaniBilgisiDVO", "ImzaliTaniBilgisiDVO"],
@@ -139,10 +138,14 @@ for (const t of tables) {
     }
     if (!looksLikeName(token) || names.has(token)) return;
     // A parameter name wrapped onto the next line: rejoin and re-check.
-    const next = tokensOf(t.rows[i + 1] ?? { text: "" })[0] ?? "";
+    const rest = tokensOf(t.rows[i + 1] ?? { text: "" });
+    const next = rest[0] ?? "";
     if (next && names.has(token + next)) return;
+    // A name can wrap once more before a capitalized part ("...EdilenBra" /
+    // "ns Kodu", Tablo 4.1.8.a) - rejoin that part too.
+    if (next && rest[1] && names.has(`${token}${next}${rest[1]}`)) return;
     const joined =
-      next && /^[a-z]{1,6}$/.test(next) && !hasType(tokensOf(t.rows[i + 1]))
+      next && /^[a-z]{1,6}$/.test(next) && !hasType(rest)
         ? `${token}${next}`
         : token;
     missing.push(`${joined}${joined === token ? "" : "?"} (s.${row.page})`);
