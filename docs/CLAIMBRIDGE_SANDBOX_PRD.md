@@ -49,6 +49,13 @@ invoiceRecord) and **generated identifiers** (hastaBasvuruNo, takipNo,
 islemSiraNo, faturaTeslimNo). The sandbox state model should treat them
 as two separate maps: `entities` and `identifiers`.
 
+A read that echoes an earlier submission needs what the caller sent —
+it has no other source for those columns. The episode therefore keeps a
+third store, `snapshots`: the submitted request of the calls a later
+read echoes back (`admission` for the tracking read and the
+treatment-type update, `invoice` for the invoice date). It is written
+only by successful calls and never derives new values (sandbox v0.8.2).
+
 ## 4. Contract Surface
 
 All 25 methods resolve from the bundle. **24 are `reviewed`** with
