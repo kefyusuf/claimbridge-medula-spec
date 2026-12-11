@@ -302,6 +302,11 @@ describe("v0.14 hasta kabul contract completion (Group 63)", () => {
     expect(names("MalzemeBilgisiDVO")).toEqual(GUIDE_MATERIAL_COLUMNS);
   });
 
+  it("makes kdv required per the guide's required column", () => {
+    // The table prints Evet for kdv (s.225); it had been registered optional.
+    expect(field("MalzemeBilgisiDVO", "kdv")["required"]).toBe(true);
+  });
+
   it("shapes the three recovered material columns per the guide", () => {
     for (const name of ["bransKodu", "drTescilNo"]) {
       const f = field("MalzemeBilgisiDVO", name);

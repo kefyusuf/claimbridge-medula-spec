@@ -2,6 +2,13 @@ id: ProvizyonCevapDVO
 domain: hasta-kabul
 direction: output
 sourceRefs:
+  - id: medula-hastane-guide-3-1-1-2026-10-19
+    sourceType: official-guide
+    guideVersion: "3.1.1"
+    fetchedAt: "2026-11-15"
+    page: 161
+    section: Tablo 4.1.1.b - ProvizyonCevapDVO
+    confidence: extracted
   - id: medula-hastane-guide-2026-06-17
     sourceType: official-guide
     guideVersion: "2026-06-17"
@@ -43,26 +50,6 @@ fields:
     introducedIn: null
     deprecatedIn: null
 
-  - name: hastaBasvuruNo
-    displayName: Hasta Basvuru Numarasi
-    type: string
-    enumRef: null
-    required: false
-    length: null
-    description: Patient application number generated on successful admission; null on failure.
-    sensitive: false
-    syntheticOnlyRecommended: true
-    sourceRefs:
-      - id: medula-hastane-guide-2026-06-17
-        sourceType: official-guide
-        guideVersion: "2026-06-17"
-        confidence: extracted
-    conditionalRequired:
-      - condition: sonucKodu is 0000 (success)
-        note: generated identifier; present only on success
-    introducedIn: null
-    deprecatedIn: null
-
   - name: takipNo
     displayName: Takip Numarasi
     type: string
@@ -83,13 +70,74 @@ fields:
     introducedIn: null
     deprecatedIn: null
 
+  - name: hastaBilgileri
+    displayName: Hasta Bilgileri
+    type: object
+    enumRef: null
+    required: false
+    length: null
+    description: The patient's information registered in the GSS system (HastaBilgileriDVO, Tablo 4.1.1.c, s.162). Synthetic placeholders only.
+    sensitive: true
+    syntheticOnlyRecommended: true
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 161
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.14.0"
+    deprecatedIn: null
+
+  - name: hastaBasvuruNo
+    displayName: Hasta Basvuru Numarasi
+    type: string
+    enumRef: null
+    required: false
+    length: null
+    description: Patient application number generated on successful admission; null on failure.
+    sensitive: false
+    syntheticOnlyRecommended: true
+    sourceRefs:
+      - id: medula-hastane-guide-2026-06-17
+        sourceType: official-guide
+        guideVersion: "2026-06-17"
+        confidence: extracted
+    conditionalRequired:
+      - condition: sonucKodu is 0000 (success)
+        note: generated identifier; present only on success
+    introducedIn: null
+    deprecatedIn: null
+
+  - name: sigortaliAdliGecmisi
+    displayName: Sigortali Adli Gecmisi
+    type: array
+    enumRef: null
+    required: false
+    length: null
+    description: The patient's latest forensic-case, traffic-accident and work-accident provision information, as SigortaliAdliGecmisDVO rows (Tablo 4.1.1.b.1, s.161). Synthetic placeholders only.
+    sensitive: true
+    syntheticOnlyRecommended: true
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 161
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.14.0"
+    deprecatedIn: null
+
   - name: takipler
     displayName: Takipler
     type: array
     enumRef: null
     required: false
     length: null
-    description: List of TakipDVO records; a bagli-takip request can return more than one tracking record.
+    description: >-
+      List of TakipDVO records; a bagli-takip request can return more than
+      one tracking record. Not listed in the guide's Tablo 4.1.1.b in the
+      3.1.1 edition (s.161) - carried from the 2026-06-17 edition.
     sensitive: false
     syntheticOnlyRecommended: true
     sourceRefs:
@@ -100,4 +148,4 @@ fields:
     conditionalRequired: []
     introducedIn: null
     deprecatedIn: null
-status: draft
+status: reviewed
