@@ -6,7 +6,30 @@ Format: [Keep a Changelog](https://keepachangelog.com); versioning: SemVer
 
 ## [Unreleased]
 
-_Nothing yet — v0.12.0 scope is complete._
+_Nothing yet — v0.13.0 scope is complete._
+
+## [0.13.0] — 2026-12-11
+
+Thirteenth release: **the EKDS document-required admission row DVO and the
+first full guide-table audit**. `EKDSBelgeGerekenTakipDVO` (Tablo 4.1.22.c,
+s.188) closes the composite that the `ekdsBelgeGerekenTakipSorgu` response
+had carried as "v0.3 scope" since v0.2.0: thirteen columns with per-row
+`sonucKodu`/`sonucMesaji`. The "TCKimlikNo" casing against the sibling
+Tablo 4.1.21.c and the response table's "4.1.23.b" caption typo (s.186) are
+documented as guide anomalies, and the composite's description no longer
+calls EKDS "bone-marrow" (EKDS = Elektronik Kimlik Doğrulanma Sistemi,
+s.14).
+
+Auditing every table caption of the guide (261 captions, 240 distinct DVO
+names — `sources/guide-table-index.json`) showed that the page map's "fully
+extracted" status was wrong: **24 guide tables were never registered**, 15
+of them belonging to five whole methods the guide details outside the s.149
+process list (UTS kesinleştirme ×3, ITS ilaç işlemi, majistral ilaç tutarı
+sorgu). The audit is now a gate: every caption must resolve to a registry
+DVO or be tracked as a known gap, every composite name a description
+mentions must resolve, and the page map mirrors both lists. Registry: 9
+services, 77 methods, **222 DVOs**, 81 enums; the generated PHP package
+carries 222 DTO classes and 127 rule classes (one per input DVO).
 
 ## [0.12.0] — 2026-11-28
 
