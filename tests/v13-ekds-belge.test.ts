@@ -57,6 +57,55 @@ const TRACKED_UNRESOLVED_COMPOSITES = [
   "SutIslemBilgisiDVO",
 ];
 
+// Guide tables (caption index) that have no registry DVO yet. Like the list
+// above, every entry is backlog: a group that extracts the table removes it
+// here. Fifteen of them belong to five whole methods the guide details
+// outside the s.149 process list (UTS x3, ITS ilac islemi, Majistral tutar).
+const TRACKED_MISSING_TABLES: Record<string, string> = {
+  SigortaliAdliGecmisDVO: "4.1.1.b.1",
+  HastaBilgileriDVO: "4.1.1.c",
+  YeniDoganBilgiDVO: "4.1.1.d",
+  TetkikveRadyolojiBilgisiDVO: "4.2.1.l",
+  UtsKesinlestirmeKayitGirisDVO: "4.2.4.a",
+  UTSKesinlestirmeKayitMalzemeDVO: "4.2.4.b",
+  UtsKesinlestirmeKayitCevapDVO: "4.2.4.c",
+  UtsKesinlestirmeSorguGirisDVO: "4.2.5.a",
+  UtsKesinlestirmeSorguCevapDVO: "4.2.5.b",
+  UTSKesinlestirmeKayitDVO: "4.2.5.c",
+  UtsKesinlestirmeIptalGirisDVO: "4.2.6.a",
+  UtsKesinlestirmeIptalCevapDVO: "4.2.6.b",
+  FaturaHataDVO: "4.3.1.d",
+  FaturaDetayDVO: "4.3.1.e",
+  FaturaIptalHataliKayitDVO: "4.3.2.c",
+  ITSIslemGirisDVO: "4.3.5.a",
+  ITSIslemCevapDVO: "4.3.5.b",
+  TakipIlacBilgisiDVO: "4.3.5.c",
+  ITSIlacBilgisiDVO: "4.3.5.d",
+  MajistralIlacTutariSorguGirisDVO: "4.3.6.a",
+  MajistralIlacTutariCevapDVO: "4.3.6.b",
+  MajistralIlacTutariBilgiDVO: "4.3.6.b.1",
+  EvHemodiyaliziRaporBilgisiDVO: "4.4.1.hh",
+  PulmonerRaporBilgisiDVO: "4.4.1.ii",
+};
+
+// Registry ids that deliberately differ from the guide caption because the
+// guide reuses one DVO name for different shapes in separate sections.
+const DISAMBIGUATED_IDS: Record<string, string> = {
+  FaturaHizmetDetayDVO: "HizmetDetayDVO",
+  ImzaliDoktorBilgisiDVO: "DoktorBilgisiDVO",
+  ImzaliRaporCevapDVO: "RaporCevapDVO",
+  ImzaliTaniBilgisiDVO: "TaniBilgisiDVO",
+  HastaYatisBilgisiRaporDVO: "HastaYatisBilgisiDVO",
+  MalzemeBilgisiRaporDVO: "MalzemeBilgisiDVO",
+};
+
+const index = JSON.parse(
+  readFileSync(resolve(root, "sources", "guide-table-index.json"), "utf8"),
+) as {
+  guideVersion: string;
+  tables: Array<[string, string, number]>;
+};
+
 describe("v0.13 EKDS belge gereken takip satir DVO (Group 62)", () => {
   it("registers the EKDSBelgeGerekenTakipDVO row DVO from Tablo 4.1.22.c", () => {
     const row = dvo("EKDSBelgeGerekenTakipDVO");
@@ -153,7 +202,9 @@ describe("v0.13 EKDS belge gereken takip satir DVO (Group 62)", () => {
     // The guide names the column bkdsBelgeYuklendi inside an EKDS method and
     // publishes no value list for it.
     expect(String(uploaded["description"])).toContain("no code list");
-    expect(String(uploaded["description"])).toContain("guide-verbatim");
+    expect(String(uploaded["description"]).toLowerCase()).toContain(
+      "guide-verbatim",
+    );
   });
 
   it("marks no row column required — the guide's response tables carry no required column", () => {
@@ -209,6 +260,50 @@ describe("v0.13 EKDS belge gereken takip satir DVO (Group 62)", () => {
     );
   });
 
+  it("indexes every guide table caption (261 captions, 240 distinct DVO names)", () => {
+    expect(index.guideVersion).toBe("3.1.1");
+    expect(index.tables).toHaveLength(261);
+    for (const [table, name, page] of index.tables) {
+      expect(table, `${name} table label`).toMatch(/^\d+(?:\.[0-9a-z]+)+$/);
+      expect(name, `${table} DVO name`).toMatch(/DVO$/);
+      expect(page, `${table} page`).toBeGreaterThanOrEqual(100);
+    }
+    expect(new Set(index.tables.map(([, name]) => name)).size).toBe(240);
+    expect(index.tables).toContainEqual([
+      "4.1.22.c",
+      "EKDSBelgeGerekenTakipDVO",
+      188,
+    ]);
+  });
+
+  it("resolves every guide table caption to a registry DVO, except the tracked gaps", () => {
+    const ids = new Set(reg.dvos.map((d) => String(d.data["id"])));
+    const missing = new Set(
+      index.tables.map(([, name]) => name).filter((name) => !ids.has(name)),
+    );
+    expect([...missing].sort()).toEqual(
+      Object.keys(TRACKED_MISSING_TABLES).sort(),
+    );
+    // The tracked label must stay the guide's own caption for that table.
+    for (const [name, table] of Object.entries(TRACKED_MISSING_TABLES)) {
+      expect(
+        index.tables.find(([, tracked]) => tracked === name)?.[0],
+        name,
+      ).toBe(table);
+    }
+  });
+
+  it("explains every registry id that differs from its guide caption", () => {
+    const captions = new Set(index.tables.map(([, name]) => name));
+    const renamed = reg.dvos
+      .map((d) => String(d.data["id"]))
+      .filter((id) => !captions.has(id));
+    expect(renamed.sort()).toEqual(Object.keys(DISAMBIGUATED_IDS).sort());
+    for (const guideName of Object.values(DISAMBIGUATED_IDS)) {
+      expect(captions.has(guideName), guideName).toBe(true);
+    }
+  });
+
   it("resolves the page-map gap and tracks the remaining composites", () => {
     const pageMap = readFileSync(
       resolve(root, "tools", "extract", "guide-page-map.md"),
@@ -217,8 +312,14 @@ describe("v0.13 EKDS belge gereken takip satir DVO (Group 62)", () => {
     expect(pageMap).toContain("G62");
     expect(pageMap).toContain("EKDSBelgeGerekenTakipDVO");
     // The stale "fully extracted" backlog rows are replaced by the triaged list.
-    expect(pageMap).toContain("HastaBilgileriDVO");
     expect(pageMap).not.toContain("Yardımcı Web Servis methods");
     expect(pageMap).toContain("as of v0.13.0");
+    // The page map mirrors both tracked lists.
+    for (const name of [
+      ...Object.keys(TRACKED_MISSING_TABLES),
+      ...TRACKED_UNRESOLVED_COMPOSITES,
+    ]) {
+      expect(pageMap, name).toContain(name);
+    }
   });
 });
