@@ -4,23 +4,17 @@ import { describe, expect, it } from "vitest";
 
 const root = resolve(import.meta.dirname, "..");
 
-describe("release v0.14.0 (Group 63)", () => {
-  it("bumps SPEC_VERSION and package.json to 0.14.0", () => {
+describe("release v0.14.0 (Group 63, superseded by v0.15.0)", () => {
+  it("keeps the pre-0.15.0 version history coherent (release superseded)", () => {
     const specVersion = readFileSync(
       resolve(root, "SPEC_VERSION"),
       "utf8",
     ).trim();
-    expect(specVersion).toBe("0.14.0");
+    expect(specVersion).toBe("0.15.0");
     const pkg = JSON.parse(
       readFileSync(resolve(root, "package.json"), "utf8"),
     ) as { version: string };
-    expect(pkg.version).toBe("0.14.0");
-  });
-
-  it("bumps CITATION.cff to 0.14.0", () => {
-    const citation = readFileSync(resolve(root, "CITATION.cff"), "utf8");
-    expect(citation).toContain("version: 0.14.0");
-    expect(citation).toContain('date-released: "2026-12-11"');
+    expect(pkg.version).toBe("0.15.0");
   });
 
   it("records the 0.14.0 release in the changelog", () => {
@@ -37,7 +31,7 @@ describe("release v0.14.0 (Group 63)", () => {
         "utf8",
       ),
     ) as { specVersion: string; methods: unknown[]; dvos: unknown[] };
-    expect(bundle.specVersion).toBe("0.14.0");
+    expect(bundle.specVersion).toBe("0.15.0");
     expect(bundle.methods).toHaveLength(77);
     expect(bundle.dvos).toHaveLength(225);
   });
@@ -67,7 +61,6 @@ describe("release v0.14.0 (Group 63)", () => {
       );
     }
     expect(ruleFiles.length).toBe(128);
-    // One rule class per input DVO — the newborn composite is input-only.
     expect(ruleFiles).toContain("YeniDoganBilgiDVORules.php");
   });
 });

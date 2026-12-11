@@ -10,9 +10,9 @@ sourceRefs:
     section: Tablo 4.1.2.a - TakipOkuGirisDVO
     confidence: extracted
     notes: >-
-      Table spans pages 164-165; text extraction truncated one row
-      boundary. Fields saglikTesisKodu (Evet), takipNo, and ktsHbysKodu
-      (Evet, s.165) are verified from the visible table rows.
+      Table spans pages 164-165. Fields saglikTesisKodu (Evet), takipNo,
+      yeniTedaviTipi (Hayir) and ktsHbysKodu (Evet, s.165) are verified from
+      the table rows; yeniTedaviTipi was recovered in 0.15.0.
 fields:
   - name: saglikTesisKodu
     displayName: Tesis Kodu
@@ -51,6 +51,31 @@ fields:
         notes: Row boundary truncated in text extraction; requirement follows the table pattern and the method's purpose.
     conditionalRequired: []
     introducedIn: "0.2.0"
+    deprecatedIn: null
+
+  - name: yeniTedaviTipi
+    displayName: Yeni Tedavi Tipi
+    type: integer
+    enumRef: null
+    required: false
+    length: null
+    description: >-
+      New treatment type, used when the method that changes the treatment
+      type is called (UpdateTedaviTipi, 4.1.9, which reuses this input DVO)
+      (s.165). The guide prints the type as "İntager" and publishes no value
+      list in this table; the values are tedaviTipi codes.
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 165
+        confidence: extracted
+    conditionalRequired:
+      - condition: UpdateTedaviTipi call (method that changes the treatment type)
+        note: guide - used when the related method is called to change the treatment type (s.165)
+    introducedIn: "0.15.0"
     deprecatedIn: null
 
   - name: ktsHbysKodu

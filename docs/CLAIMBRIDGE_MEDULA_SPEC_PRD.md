@@ -1732,6 +1732,20 @@ No real patient/credential data exists.
         columns, kdv required. 60 candidates left (TakipDVO next).
         v0.14.0 RELEASED. Registry: 9 services, 77 methods, 225 DVOs,
         81 enums, 7 rule files, 9 scenarios, 397/397 tests (69 suites). -->
+   <!-- G64 + RELEASE (2026-12-11): TakipDVO COMPLETED — Tablo 4.1.2.b
+        (s.165-168) had been registered with 7 of its 28 columns; the 21
+        missing ones recovered in guide order (result pair, takipTarihi,
+        kayitTarihi, tesisKodu, donorTCKimlikNo, tedaviTuru, proviyonTipi,
+        tedaviTipi, HastaBilgileri, faturaTeslimNo, sevkDurumu, newborn
+        pair, istisnaiHal, fatutaIptalHakki, faturaTarihi, hastaTelefon,
+        hastaAdres, maluliyet sevk pair); three guide-verbatim names
+        (proviyonTipi, fatutaIptalHakki, HastaBilgileri) annotated;
+        TakipOkuGirisDVO +yeniTedaviTipi (guide type slip "İntager"). The
+        field audit learned the slipped type keyword and capital-letter
+        parameter names. 41 candidates left in 21 tables (fatura tables
+        next). v0.15.0 RELEASED. Registry: 9 services, 77 methods, 225
+        DVOs, 81 enums, 7 rule files, 9 scenarios, 408/408 tests (71
+        suites). -->
 5. Add codegen prototype for TypeScript types.
 
 ### v0.4
