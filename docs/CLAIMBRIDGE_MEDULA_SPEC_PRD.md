@@ -1722,6 +1722,16 @@ No real patient/credential data exists.
         Both gap lists are now test-tracked. v0.13.0 RELEASED. Registry:
         9 services, 77 methods, 222 DVOs, 81 enums, 7 rule files,
         9 scenarios, 380/380 tests (67 suites). -->
+   <!-- G63 + RELEASE (2026-12-11): the admission contract COMPLETED and the
+        first FIELD-LEVEL audit — the caption audit cannot see columns
+        missing from a registered table; audit-fields.mjs found 76
+        candidates in 31 tables. ProvizyonGirisDVO carried 16 of 27 guide
+        columns (11 recovered); HastaBilgileriDVO, SigortaliAdliGecmisDVO,
+        YeniDoganBilgiDVO registered; ProvizyonCevapDVO verified against
+        3.1.1 (it had stayed draft) and completed; MalzemeBilgisiDVO +3
+        columns, kdv required. 60 candidates left (TakipDVO next).
+        v0.14.0 RELEASED. Registry: 9 services, 77 methods, 225 DVOs,
+        81 enums, 7 rule files, 9 scenarios, 397/397 tests (69 suites). -->
 5. Add codegen prototype for TypeScript types.
 
 ### v0.4

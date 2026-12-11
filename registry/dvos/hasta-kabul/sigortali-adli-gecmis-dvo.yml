@@ -1,0 +1,151 @@
+id: SigortaliAdliGecmisDVO
+domain: hasta-kabul
+direction: output
+sourceRefs:
+  - id: medula-hastane-guide-3-1-1-2026-10-19
+    sourceType: official-guide
+    guideVersion: "3.1.1"
+    fetchedAt: "2026-11-15"
+    page: 161
+    section: Tablo 4.1.1.b.1 - SigortaliAdliGecmisDVO
+    confidence: extracted
+fields:
+  - name: tckNo
+    displayName: Hasta Tc Kimlik No
+    type: string
+    enumRef: null
+    required: false
+    length: 11
+    description: T.C. identity number of the patient (s.161)
+    sensitive: true
+    syntheticOnlyRecommended: true
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 161
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.14.0"
+    deprecatedIn: null
+
+  - name: provTipi
+    displayName: Provizyon Tipi
+    type: enum
+    enumRef: provizyon-tipi
+    codeSystem: null
+    required: false
+    length: 1
+    description: Provision type of the earlier provision (s.161); bound to the provizyon-tipi list published for the same concept in Tablo 4.1.1.a (s.156-157)
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 161
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.14.0"
+    deprecatedIn: null
+
+  - name: provTarihi
+    displayName: Provizyon Tarihi
+    type: date
+    enumRef: null
+    required: false
+    length: 10
+    description: Date of the earlier provision (s.161)
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 161
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.14.0"
+    deprecatedIn: null
+
+  - name: vakaTarihi
+    displayName: Vaka Tarihi
+    type: date
+    enumRef: null
+    required: false
+    length: 10
+    description: >-
+      Date of the earlier forensic case, traffic accident or work accident
+      (s.161). The guide prints this parameter name as "Vaka Tarihi" with a
+      space - a name that cannot be a wire element; it is registered in the
+      lower camelCase of the sibling vakaIl and vakaIlce columns.
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 161
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.14.0"
+    deprecatedIn: null
+
+  - name: plakaNo
+    displayName: Plaka No
+    type: string
+    enumRef: null
+    required: false
+    length: null
+    description: Vehicle licence plate of the earlier traffic accident (s.161)
+    sensitive: true
+    syntheticOnlyRecommended: true
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 161
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.14.0"
+    deprecatedIn: null
+
+  - name: vakaIl
+    displayName: Vaka Il
+    type: integer
+    enumRef: null
+    required: false
+    length: null
+    description: Province where the earlier case took place (s.161)
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 161
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.14.0"
+    deprecatedIn: null
+
+  - name: vakaIlce
+    displayName: Vaka Ilce
+    type: integer
+    enumRef: null
+    required: false
+    length: null
+    description: District where the earlier case took place (s.161)
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 161
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.14.0"
+    deprecatedIn: null
+
+status: reviewed

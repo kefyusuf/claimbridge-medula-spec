@@ -250,6 +250,138 @@ fields:
     introducedIn: "0.2.0"
     deprecatedIn: null
 
+  - name: yeniDoganBilgisi
+    displayName: Yeni Dogan Bilgisi
+    type: object
+    enumRef: null
+    required: false
+    length: null
+    description: >-
+      Details of the newborn; sent when the requested takip is for a newborn
+      - newborn takips are opened through the baby's mother
+      (YeniDoganBilgiDVO, Tablo 4.1.1.d, s.164). The guide's type column
+      prints the class as YeniDoganBilgisiDVO while the table caption says
+      YeniDoganBilgiDVO. Not required when takipNo is filled - the linked
+      takip's data is used (s.158).
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 158
+        confidence: extracted
+    conditionalRequired:
+      - condition: newborn takip (first takip opened for the baby)
+        note: guide - must be sent when the takip to be taken is for a newborn (s.158)
+    introducedIn: "0.14.0"
+    deprecatedIn: null
+
+  - name: yatisBitisTarihi
+    displayName: Yatis Bitis Tarihi
+    type: date
+    enumRef: null
+    required: false
+    length: 10
+    description: Discharge date of an inpatient stay that has already ended, sent when a retrospective closed inpatient takip is requested; "dd.mm.yyyy" format (s.158)
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 158
+        confidence: extracted
+    conditionalRequired:
+      - condition: retrospective closed inpatient takip request
+        note: guide - must be sent when a retrospective inpatient takip is requested for a stay that has ended (s.158)
+    introducedIn: "0.14.0"
+    deprecatedIn: null
+
+  - name: donorTCKimlikNo
+    displayName: Donor Tc Kimlik No
+    type: string
+    enumRef: null
+    required: false
+    length: 11
+    description: >-
+      T.C. identity number of the donor, sent when the requested takip is for
+      a donor - donor takips are opened through the recipient. Not required
+      when takipNo is filled - the linked takip's data is used (s.159).
+      Synthetic placeholders only.
+    sensitive: true
+    syntheticOnlyRecommended: true
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 159
+        confidence: extracted
+    conditionalRequired:
+      - condition: donor takip request (first takip opened for the donor)
+        note: guide - must be sent when the takip to be taken is for a donor (s.159)
+    introducedIn: "0.14.0"
+    deprecatedIn: null
+
+  - name: yakinlikKodu
+    displayName: Yakinlik Kodu
+    type: string
+    enumRef: null
+    required: false
+    length: null
+    description: Kinship code; must be sent so that an insured person abroad can be provisioned (s.159). The table publishes no value list for this column.
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 159
+        confidence: extracted
+    conditionalRequired:
+      - condition: insured person abroad (Yurtdisi sigortali)
+        note: guide - required for provisions of insured persons abroad (s.159)
+    introducedIn: "0.14.0"
+    deprecatedIn: null
+
+  - name: plakaNo
+    displayName: Plaka Numarasi
+    type: string
+    enumRef: null
+    required: false
+    length: null
+    description: Vehicle licence plate, captured for traffic accidents (s.159). Synthetic placeholders only.
+    sensitive: true
+    syntheticOnlyRecommended: true
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 159
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.14.0"
+    deprecatedIn: null
+
+  - name: yesilKartSevkEdenTesisKodu
+    displayName: Yesil Kartli Hasta Sevk Eden Tesis Kodu
+    type: integer
+    enumRef: null
+    required: false
+    length: null
+    description: Referring facility code; private and university hospitals declare it to provision a green-card patient referral (s.159). The guide prints the type as int.
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 159
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.14.0"
+    deprecatedIn: null
+
   - name: hastaTelefon
     displayName: Hasta Telefon
     type: string
@@ -292,6 +424,25 @@ fields:
     introducedIn: "0.2.0"
     deprecatedIn: null
 
+  - name: vakaTarihi
+    displayName: Vaka Tarihi
+    type: date
+    enumRef: null
+    required: false
+    length: 10
+    description: Date of the traffic accident, forensic case or work accident, sent for those provisions; the guide prints the format as dd.MM.yyyy (s.159)
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 159
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.14.0"
+    deprecatedIn: null
+
   - name: ktsHbysKodu
     displayName: KTS HBYS Kodu
     type: string
@@ -309,6 +460,96 @@ fields:
         confidence: extracted
     conditionalRequired: []
     introducedIn: null
+    deprecatedIn: null
+
+  - name: kurumSevkTalepNo
+    displayName: Kurum Sevk Talep No
+    type: string
+    enumRef: null
+    required: false
+    length: null
+    description: >-
+      Request number printed on the "e-MALULIYET SEVK FORMU" issued by the
+      provincial directorate / social security centre (s.159). The guide's
+      required column says Evet and qualifies it in the description to
+      institution-referred takips, so it is modelled as conditionally
+      required.
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 159
+        confidence: extracted
+    conditionalRequired:
+      - condition: takipTipi is C (Kurum Sevkli) or S (Kurum Sevkli Kontrol Muayenesi)
+        note: guide - must be sent filled for institution-referred takips and institution-referred control examinations (s.159-160)
+    introducedIn: "0.14.0"
+    deprecatedIn: null
+
+  - name: maluliyetSevkTarihi
+    displayName: Maluliyet Sevk Tarihi
+    type: date
+    enumRef: null
+    required: false
+    length: null
+    description: >-
+      Referral date printed on the "e-MALULIYET SEVK FORMU" issued by the
+      provincial directorate / social security centre, "dd.mm.yyyy" format
+      (s.160). The guide's required column says Evet and qualifies it in the
+      description to institution-referred takips, so it is modelled as
+      conditionally required.
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 160
+        confidence: extracted
+    conditionalRequired:
+      - condition: takipTipi is C (Kurum Sevkli) or S (Kurum Sevkli Kontrol Muayenesi)
+        note: guide - must be sent filled for institution-referred takips and institution-referred control examinations (s.160)
+    introducedIn: "0.14.0"
+    deprecatedIn: null
+
+  - name: vakaIl
+    displayName: Vaka Il
+    type: integer
+    enumRef: null
+    required: false
+    length: null
+    description: Province of the traffic accident, forensic case or work accident, sent for those provisions (s.160)
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 160
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.14.0"
+    deprecatedIn: null
+
+  - name: vakaIlce
+    displayName: Vaka Ilce
+    type: integer
+    enumRef: null
+    required: false
+    length: null
+    description: District of the case as a Mernis district code, sent for traffic accident, forensic case and work accident provisions (s.160)
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 160
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.14.0"
     deprecatedIn: null
 
   - name: ekdsYontemGerekce

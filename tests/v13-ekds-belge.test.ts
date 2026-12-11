@@ -39,7 +39,6 @@ const field = (id: string, name: string): Field => {
 // one removes it here, and any new dangling name fails the governance test.
 const TRACKED_UNRESOLVED_COMPOSITES = [
   // Real gaps — the guide publishes the table, the registry has no DVO yet.
-  "HastaBilgileriDVO", // Tablo 4.1.1.c, s.162-164 (hastaKabul patient composite)
   "TetkikveRadyolojiBilgisiDVO", // Tablo 4.2.1.l, s.232
   "EvHemodiyaliziRaporBilgisiDVO", // Tablo 4.4.1.hh, s.278
   "PulmonerRaporBilgisiDVO", // Tablo 4.4.1.ii, s.278
@@ -57,14 +56,17 @@ const TRACKED_UNRESOLVED_COMPOSITES = [
   "SutIslemBilgisiDVO",
 ];
 
+// Names the guide itself prints for a registered table besides its caption.
+const KNOWN_GUIDE_ALIASES: Record<string, string> = {
+  // Type column of Tablo 4.1.1.a (s.158) vs the Tablo 4.1.1.d caption.
+  YeniDoganBilgisiDVO: "YeniDoganBilgiDVO",
+};
+
 // Guide tables (caption index) that have no registry DVO yet. Like the list
 // above, every entry is backlog: a group that extracts the table removes it
 // here. Fifteen of them belong to five whole methods the guide details
 // outside the s.149 process list (UTS x3, ITS ilac islemi, Majistral tutar).
 const TRACKED_MISSING_TABLES: Record<string, string> = {
-  SigortaliAdliGecmisDVO: "4.1.1.b.1",
-  HastaBilgileriDVO: "4.1.1.c",
-  YeniDoganBilgiDVO: "4.1.1.d",
   TetkikveRadyolojiBilgisiDVO: "4.2.1.l",
   UtsKesinlestirmeKayitGirisDVO: "4.2.4.a",
   UTSKesinlestirmeKayitMalzemeDVO: "4.2.4.b",
@@ -237,9 +239,9 @@ describe("v0.13 EKDS belge gereken takip satir DVO (Group 62)", () => {
     expect(cevap).toContain("4.1.23.b");
   });
 
-  it("grows the registry counts to 77 methods and 222 DVOs", () => {
+  it("grows the registry counts to 77 methods and 225 DVOs", () => {
     expect(reg.methods).toHaveLength(77);
-    expect(reg.dvos).toHaveLength(222);
+    expect(reg.dvos).toHaveLength(225);
     expect(reg.enums).toHaveLength(81);
   });
 
@@ -251,13 +253,19 @@ describe("v0.13 EKDS belge gereken takip satir DVO (Group 62)", () => {
         for (const m of String(f["description"] ?? "").matchAll(
           /\b([A-Z][A-Za-z0-9]*DVO)\b/g,
         )) {
-          if (!ids.has(m[1])) dangling.add(m[1]);
+          if (!ids.has(m[1]) && !ids.has(KNOWN_GUIDE_ALIASES[m[1]] ?? "")) {
+            dangling.add(m[1]);
+          }
         }
       }
     }
     expect([...dangling].sort()).toEqual(
       [...TRACKED_UNRESOLVED_COMPOSITES].sort(),
     );
+    // An alias is only valid while its target stays registered.
+    for (const target of Object.values(KNOWN_GUIDE_ALIASES)) {
+      expect(ids.has(target), `alias target ${target}`).toBe(true);
+    }
   });
 
   it("indexes every guide table caption (261 captions, 240 distinct DVO names)", () => {

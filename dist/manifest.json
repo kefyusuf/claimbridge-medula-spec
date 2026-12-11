@@ -1,19 +1,19 @@
 {
-  "specVersion": "0.13.0",
-  "generatedAt": "2026-12-11T15:26:54.280Z",
+  "specVersion": "0.14.0",
+  "generatedAt": "2026-12-11T16:36:12.069Z",
   "bundle": "claimbridge-medula-spec.json",
   "minifiedBundle": "claimbridge-medula-spec.min.json",
   "counts": {
     "services": 9,
     "methods": 77,
-    "dvos": 222,
+    "dvos": 225,
     "enums": 81,
     "rules": 7,
     "workflows": 4,
     "scenarios": 9
   },
   "checksums": {
-    "claimbridge-medula-spec.json": "sha256:4e575fd740eec03e8eac743a7894888285b2d0c316ae259f8416e273f86659ec",
-    "claimbridge-medula-spec.min.json": "sha256:0fafa41abc2907385ecd2e025c8d85dfc23d83f657efadfd4994e5f398c05ddb"
+    "claimbridge-medula-spec.json": "sha256:983af273787f867b80d744ad6047534b695f4f32ddbf01ce26cbe828e233fb23",
+    "claimbridge-medula-spec.min.json": "sha256:70184997a036606f8adbd7c97082d0324881e6fc8d5c5d913506c5099c243690"
   }
 }

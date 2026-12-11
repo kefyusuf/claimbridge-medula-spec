@@ -1,0 +1,214 @@
+id: HastaBilgileriDVO
+domain: hasta-kabul
+direction: output
+sourceRefs:
+  - id: medula-hastane-guide-3-1-1-2026-10-19
+    sourceType: official-guide
+    guideVersion: "3.1.1"
+    fetchedAt: "2026-11-15"
+    page: 162
+    section: Tablo 4.1.1.c - HastaBilgileriDVO
+    confidence: extracted
+fields:
+  - name: tcKimlikNo
+    displayName: Hasta Tc Kimlik No
+    type: string
+    enumRef: null
+    required: false
+    length: 11
+    description: T.C. identity number of the patient (s.162)
+    sensitive: true
+    syntheticOnlyRecommended: true
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 162
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.14.0"
+    deprecatedIn: null
+
+  - name: ad
+    displayName: Hastanin Adi
+    type: string
+    enumRef: null
+    required: false
+    length: 50
+    description: First name of the patient (s.162)
+    sensitive: true
+    syntheticOnlyRecommended: true
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 162
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.14.0"
+    deprecatedIn: null
+
+  - name: soyad
+    displayName: Hastanin Soyadi
+    type: string
+    enumRef: null
+    required: false
+    length: 50
+    description: Surname of the patient (s.162)
+    sensitive: true
+    syntheticOnlyRecommended: true
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 162
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.14.0"
+    deprecatedIn: null
+
+  - name: cinsiyet
+    displayName: Hastanin Cinsiyeti
+    type: enum
+    enumRef: cinsiyet
+    codeSystem: null
+    required: false
+    length: 1
+    description: Gender of the patient - E Erkek, K Kadin (s.162)
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 162
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.14.0"
+    deprecatedIn: null
+
+  - name: dogumTarihi
+    displayName: Hastanin Dogum Tarihi
+    type: date
+    enumRef: null
+    required: false
+    length: 10
+    description: Date of birth of the patient, dd.MM.yyyy format (s.162)
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 162
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.14.0"
+    deprecatedIn: null
+
+  - name: sigortaliTuru
+    displayName: Sigortali Turu
+    type: enum
+    enumRef: sigortali-turu
+    codeSystem: null
+    required: false
+    length: 1
+    description: Insured type - 1 Calisan, 2 Emekli, 3 SSK Kurum Personeli, 4 Diger (s.162)
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 162
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.14.0"
+    deprecatedIn: null
+
+  - name: devredilenKurum
+    displayName: Devredilen Kurum
+    type: enum
+    enumRef: devredilen-kurum
+    codeSystem: null
+    required: false
+    length: 1
+    description: >-
+      Institution the patient was affiliated with before the social security
+      institutions merged under SGK (s.162-164). The table reprints the code
+      list of Tablo 4.1.1.a with the same 31 codes; only the wording of code
+      17 differs.
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 162
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.14.0"
+    deprecatedIn: null
+
+  - name: katilimPayindanMuaf
+    displayName: Katilim Payindan Muaf
+    type: string
+    enumRef: null
+    required: false
+    length: 1
+    description: Whether the person is exempt from the co-payment (s.164). The table publishes no value list for this column.
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 164
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.14.0"
+    deprecatedIn: null
+
+  - name: kapsamAdi
+    displayName: Kapsam Adi
+    type: string
+    enumRef: null
+    required: false
+    length: null
+    description: Name of the person's detailed GSS coverage (s.164)
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 164
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.14.0"
+    deprecatedIn: null
+
+  - name: ilaveUcrettenMuaf
+    displayName: Ilave Ucretten Muaf
+    type: string
+    enumRef: null
+    required: false
+    length: 1
+    description: >-
+      Whether the person is exempt from the additional fee (s.164). The
+      guide's display-name column repeats "Katilim Payindan Muaf" here - a
+      copy-paste error; the parameter name and the description carry the
+      ilave ucret semantics. No value list is published for this column.
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 164
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.14.0"
+    deprecatedIn: null
+
+status: reviewed

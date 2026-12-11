@@ -1,0 +1,54 @@
+id: YeniDoganBilgiDVO
+domain: hasta-kabul
+direction: input
+sourceRefs:
+  - id: medula-hastane-guide-3-1-1-2026-10-19
+    sourceType: official-guide
+    guideVersion: "3.1.1"
+    fetchedAt: "2026-11-15"
+    page: 164
+    section: Tablo 4.1.1.d - YeniDoganBilgiDVO
+    confidence: extracted
+    notes: The guide names this class YeniDoganBilgisiDVO in the type column of Tablo 4.1.1.a (s.158) while the table caption says YeniDoganBilgiDVO; the registry id follows the caption.
+fields:
+  - name: dogumTarihi
+    displayName: Bebegin Dogum Tarihi
+    type: date
+    enumRef: null
+    required: false
+    length: 10
+    description: Date of birth of the baby, "dd.mm.yyyy" format (s.164)
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 164
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.14.0"
+    deprecatedIn: null
+
+  - name: cocukSira
+    displayName: Bebegin Sira Numarasi
+    type: integer
+    enumRef: null
+    required: false
+    length: null
+    description: Which baby of a multiple birth the takip belongs to - 1 for the first baby, 2 for the second; "1" for a single baby (s.164)
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 164
+        confidence: extracted
+    conditionalRequired:
+      - condition: newborn takip (yeniDoganBilgisi provided)
+        note: guide states the value is "1" for a single baby (s.164)
+    introducedIn: "0.14.0"
+    deprecatedIn: null
+
+status: reviewed
