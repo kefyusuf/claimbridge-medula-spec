@@ -521,6 +521,18 @@ erDiagram
     string bagliBulunanBirim
     string emeklimi
   }
+  HastaBilgileriDVO {
+    string tcKimlikNo
+    string ad
+    string soyad
+    enum cinsiyet
+    date dogumTarihi
+    enum sigortaliTuru
+    enum devredilenKurum
+    string katilimPayindanMuaf
+    string kapsamAdi
+    string ilaveUcrettenMuaf
+  }
   HastaCikisCevapDVO {
     string sonucKodu
     string sonucMesaji
@@ -1108,8 +1120,11 @@ erDiagram
     enum malzemeTuru
     string paketHaric
     string katkiPayi
-    integer kdv
     string ozelDurum
+    integer kdv
+    string bransKodu
+    string drTescilNo
+    string firmaTanimlayiciNo
     array cokluOzelDurum
     date malzemeSatinAlisTarihi
     string donorId
@@ -1246,8 +1261,10 @@ erDiagram
   ProvizyonCevapDVO {
     string sonucKodu
     string sonucMesaji
-    string hastaBasvuruNo
     string takipNo
+    object hastaBilgileri
+    string hastaBasvuruNo
+    array sigortaliAdliGecmisi
     array takipler
   }
   ProvizyonDegistirCevapDVO {
@@ -1275,9 +1292,20 @@ erDiagram
     enum takipTipi
     string takipNo
     string istisnaiHal
+    object yeniDoganBilgisi
+    date yatisBitisTarihi
+    string donorTCKimlikNo
+    string yakinlikKodu
+    string plakaNo
+    integer yesilKartSevkEdenTesisKodu
     string hastaTelefon
     string hastaAdres
+    date vakaTarihi
     string ktsHbysKodu
+    string kurumSevkTalepNo
+    date maluliyetSevkTarihi
+    integer vakaIl
+    integer vakaIlce
     enum ekdsYontemGerekce
     string doktorTescilNo
   }
@@ -1421,6 +1449,15 @@ erDiagram
     date sevkEdilisTarihi
     string sonucKodu
     string sonucMesaji
+  }
+  SigortaliAdliGecmisDVO {
+    string tckNo
+    enum provTipi
+    date provTarihi
+    date vakaTarihi
+    string plakaNo
+    integer vakaIl
+    integer vakaIlce
   }
   SonucDVO {
     string sonucKodu
@@ -1715,6 +1752,10 @@ erDiagram
     enum tupBebekRaporTuru
     string butKodu
   }
+  YeniDoganBilgiDVO {
+    date dogumTarihi
+    integer cocukSira
+  }
   YesilKartliHastaSevkBilgileriDVO {
     string sevkEdilenBransKodu
     integer sevkEdenTesisKodu
@@ -1972,6 +2013,9 @@ erDiagram
   HakSahibiBilgisiDVO }o--|| sigortali_turu : enumRef
   HakSahibiBilgisiDVO }o--|| devredilen_kurum_rapor : enumRef
   HakSahibiBilgisiDVO }o--|| provizyon_tipi : enumRef
+  HastaBilgileriDVO }o--|| cinsiyet : enumRef
+  HastaBilgileriDVO }o--|| sigortali_turu : enumRef
+  HastaBilgileriDVO }o--|| devredilen_kurum : enumRef
   HastalikRaporDVO }o--|| calisma_durumu : enumRef
   HastalikRaporDVO }o--|| nuks_durumu : enumRef
   HastalikRaporDVO }o--|| yatis_devam_is_kazasi : enumRef
@@ -2032,6 +2076,7 @@ erDiagram
   RaporEtkinMaddeDVO }o--|| periyot_birimi : enumRef
   RaporOkuDVO }o--|| rapor_turu : enumRef
   RaporOkuTCKimlikNodanDVO }o--|| rapor_turu : enumRef
+  SigortaliAdliGecmisDVO }o--|| provizyon_tipi : enumRef
   SutFiyatDVO }o--|| sut_hizmet_turu : enumRef
   TahlilBilgisiDVO }o--|| tahlil_tipi : enumRef
   TahlilBilgisiDVO }o--|| ayni_farkli_kesi : enumRef

@@ -802,6 +802,23 @@ Domain: `rapor` · Direction: `input` · Status: `reviewed` · Source refs: medu
 | `bagliBulunanBirim` | string |  | — |  | Beneficiary unit — second occurrence with length 50 (s.272). |
 | `emeklimi` | string |  | — |  | Beneficiary retirement info (s.272). |
 
+## `HastaBilgileriDVO`
+
+Domain: `hasta-kabul` · Direction: `output` · Status: `reviewed` · Source refs: medula-hastane-guide-3-1-1-2026-10-19
+
+| Field | Type | Required | Enum ref | Sensitive | Description |
+| --- | --- | --- | --- | --- | --- |
+| `tcKimlikNo` | string |  | — |  | T.C. identity number of the patient (s.162) |
+| `ad` | string |  | — |  | First name of the patient (s.162) |
+| `soyad` | string |  | — |  | Surname of the patient (s.162) |
+| `cinsiyet` | enum |  | cinsiyet |  | Gender of the patient - E Erkek, K Kadin (s.162) |
+| `dogumTarihi` | date |  | — |  | Date of birth of the patient, dd.MM.yyyy format (s.162) |
+| `sigortaliTuru` | enum |  | sigortali-turu |  | Insured type - 1 Calisan, 2 Emekli, 3 SSK Kurum Personeli, 4 Diger (s.162) |
+| `devredilenKurum` | enum |  | devredilen-kurum |  | Institution the patient was affiliated with before the social security institutions merged under SGK (s.162-164). The table reprints the code list of Tablo 4.1.1.a with the same 31 codes; only the wording of code 17 differs. |
+| `katilimPayindanMuaf` | string |  | — |  | Whether the person is exempt from the co-payment (s.164). The table publishes no value list for this column. |
+| `kapsamAdi` | string |  | — |  | Name of the person's detailed GSS coverage (s.164) |
+| `ilaveUcrettenMuaf` | string |  | — |  | Whether the person is exempt from the additional fee (s.164). The guide's display-name column repeats "Katilim Payindan Muaf" here - a copy-paste error; the parameter name and the description carry the ilave ucret semantics. No value list is published for this column. |
+
 ## `HastaCikisCevapDVO`
 
 Domain: `hasta-kabul` · Direction: `output` · Status: `reviewed` · Source refs: medula-hastane-guide-3-1-1-2026-10-19
@@ -1749,8 +1766,11 @@ Domain: `hizmet-kayit` · Direction: `input` · Status: `reviewed` · Source ref
 | `malzemeTuru` | enum |  | malzeme-turu |  | Material type - 1 SUT kodlu, 2 Emekli Sandigi protokol kodlu, 3 kodsuz (s.225) |
 | `paketHaric` | string |  | — |  | 0 when included in the package, 1 when excluded (s.225) |
 | `katkiPayi` | string |  | — |  | E when a patient contribution exists, H when not (s.225) |
-| `kdv` | integer |  | — |  | VAT amount of the material (s.225) |
 | `ozelDurum` | string |  | — |  | Special condition code, Tablo 5.1 OzelDurumVO (s.225) |
+| `kdv` | integer |  | — |  | VAT amount of the material (s.225). Guide correction - the table's required column says Evet; the field had been registered as optional. |
+| `bransKodu` | string |  | — |  | Branch code of the material service (s.225) |
+| `drTescilNo` | string |  | — |  | Registration number of the doctor who performed the material service (s.225) |
+| `firmaTanimlayiciNo` | string |  | — |  | Manufacturer identifier number of the material (s.225); the guide's required column prints "Hayir(01.09.2012 sonrasi islemlerde zorunlu)", so it is modelled as conditionally required. |
 | `cokluOzelDurum` | array |  | — |  | Multiple special-condition codes (s.226) |
 | `malzemeSatinAlisTarihi` | date |  | — |  | Date the material was purchased (s.226) |
 | `donorId` | string |  | — |  | Mandatory for allograft shipments (s.226) |
@@ -1971,15 +1991,17 @@ Domain: `ortodonti` · Direction: `input` · Status: `reviewed` · Source refs: 
 
 ## `ProvizyonCevapDVO`
 
-Domain: `hasta-kabul` · Direction: `output` · Status: `draft` · Source refs: medula-hastane-guide-2026-06-17
+Domain: `hasta-kabul` · Direction: `output` · Status: `reviewed` · Source refs: medula-hastane-guide-3-1-1-2026-10-19, medula-hastane-guide-2026-06-17
 
 | Field | Type | Required | Enum ref | Sensitive | Description |
 | --- | --- | --- | --- | --- | --- |
 | `sonucKodu` | string |  | — |  | Result code; 0000 means success, any other value is an error. |
 | `sonucMesaji` | string |  | — |  | Human-readable result message accompanying the result code. |
-| `hastaBasvuruNo` | string |  | — |  | Patient application number generated on successful admission; null on failure. |
 | `takipNo` | string |  | — |  | Primary tracking number generated on successful admission; null on failure. |
-| `takipler` | array |  | — |  | List of TakipDVO records; a bagli-takip request can return more than one tracking record. |
+| `hastaBilgileri` | object |  | — |  | The patient's information registered in the GSS system (HastaBilgileriDVO, Tablo 4.1.1.c, s.162). Synthetic placeholders only. |
+| `hastaBasvuruNo` | string |  | — |  | Patient application number generated on successful admission; null on failure. |
+| `sigortaliAdliGecmisi` | array |  | — |  | The patient's latest forensic-case, traffic-accident and work-accident provision information, as SigortaliAdliGecmisDVO rows (Tablo 4.1.1.b.1, s.161). Synthetic placeholders only. |
+| `takipler` | array |  | — |  | List of TakipDVO records; a bagli-takip request can return more than one tracking record. Not listed in the guide's Tablo 4.1.1.b in the 3.1.1 edition (s.161) - carried from the 2026-06-17 edition. |
 
 ## `ProvizyonDegistirCevapDVO`
 
@@ -2021,9 +2043,20 @@ Domain: `hasta-kabul` · Direction: `input` · Status: `reviewed` · Source refs
 | `takipTipi` | enum |  | takip-tipi |  | Tracking record type (s.157). Linked takips are requested through takipNo, not through this field. |
 | `takipNo` | string |  | — |  | Existing tracking number used when requesting a linked takip; empty for first takips (s.157). |
 | `istisnaiHal` | string |  | — |  | Exceptional-case code (s.157). Codes 1-9 (1 Acil hal, 2 Is kazasi ile meslek hastaligi, ...). Enum candidate for v0.2. |
+| `yeniDoganBilgisi` | object |  | — |  | Details of the newborn; sent when the requested takip is for a newborn - newborn takips are opened through the baby's mother (YeniDoganBilgiDVO, Tablo 4.1.1.d, s.164). The guide's type column prints the class as YeniDoganBilgisiDVO while the table caption says YeniDoganBilgiDVO. Not required when takipNo is filled - the linked takip's data is used (s.158). |
+| `yatisBitisTarihi` | date |  | — |  | Discharge date of an inpatient stay that has already ended, sent when a retrospective closed inpatient takip is requested; "dd.mm.yyyy" format (s.158) |
+| `donorTCKimlikNo` | string |  | — |  | T.C. identity number of the donor, sent when the requested takip is for a donor - donor takips are opened through the recipient. Not required when takipNo is filled - the linked takip's data is used (s.159). Synthetic placeholders only. |
+| `yakinlikKodu` | string |  | — |  | Kinship code; must be sent so that an insured person abroad can be provisioned (s.159). The table publishes no value list for this column. |
+| `plakaNo` | string |  | — |  | Vehicle licence plate, captured for traffic accidents (s.159). Synthetic placeholders only. |
+| `yesilKartSevkEdenTesisKodu` | integer |  | — |  | Referring facility code; private and university hospitals declare it to provision a green-card patient referral (s.159). The guide prints the type as int. |
 | `hastaTelefon` | string |  | — |  | Patient contact phone in 3121234567 format; mandatory on first takips (s.159). Synthetic placeholders only. |
 | `hastaAdres` | string |  | — |  | Patient contact address; mandatory on first takips (s.159). Synthetic placeholders only. |
+| `vakaTarihi` | date |  | — |  | Date of the traffic accident, forensic case or work accident, sent for those provisions; the guide prints the format as dd.MM.yyyy (s.159) |
 | `ktsHbysKodu` | string |  | — |  | Software vendor KTS code (s.159). Verification correction - the guide marks this required. |
+| `kurumSevkTalepNo` | string |  | — |  | Request number printed on the "e-MALULIYET SEVK FORMU" issued by the provincial directorate / social security centre (s.159). The guide's required column says Evet and qualifies it in the description to institution-referred takips, so it is modelled as conditionally required. |
+| `maluliyetSevkTarihi` | date |  | — |  | Referral date printed on the "e-MALULIYET SEVK FORMU" issued by the provincial directorate / social security centre, "dd.mm.yyyy" format (s.160). The guide's required column says Evet and qualifies it in the description to institution-referred takips, so it is modelled as conditionally required. |
+| `vakaIl` | integer |  | — |  | Province of the traffic accident, forensic case or work accident, sent for those provisions (s.160) |
+| `vakaIlce` | integer |  | — |  | District of the case as a Mernis district code, sent for traffic accident, forensic case and work accident provisions (s.160) |
 | `ekdsYontemGerekce` | enum |  | ekds-yontem-gerekce |  | EKDS verification method justification codes; Integer[] in the guide, modeled as an array of ekds-yontem-gerekce codes (s.167, changelog s.13). |
 | `doktorTescilNo` | string |  | — |  | Registration number of the admitting doctor. Verification finding - this field does not appear in Tablo 4.1.1.a; kept for PRD 13.4 compatibility and slated for removal in 0.2.0. |
 
@@ -2262,6 +2295,20 @@ Domain: `hasta-kabul` · Direction: `output` · Status: `reviewed` · Source ref
 | `sevkEdilisTarihi` | date |  | — |  | Referral date, dd.mm.yyyy (s.173) |
 | `sonucKodu` | string |  | — |  | Result code; 0000 means success (s.173) |
 | `sonucMesaji` | string |  | — |  | Result explanation (s.173) |
+
+## `SigortaliAdliGecmisDVO`
+
+Domain: `hasta-kabul` · Direction: `output` · Status: `reviewed` · Source refs: medula-hastane-guide-3-1-1-2026-10-19
+
+| Field | Type | Required | Enum ref | Sensitive | Description |
+| --- | --- | --- | --- | --- | --- |
+| `tckNo` | string |  | — |  | T.C. identity number of the patient (s.161) |
+| `provTipi` | enum |  | provizyon-tipi |  | Provision type of the earlier provision (s.161); bound to the provizyon-tipi list published for the same concept in Tablo 4.1.1.a (s.156-157) |
+| `provTarihi` | date |  | — |  | Date of the earlier provision (s.161) |
+| `vakaTarihi` | date |  | — |  | Date of the earlier forensic case, traffic accident or work accident (s.161). The guide prints this parameter name as "Vaka Tarihi" with a space - a name that cannot be a wire element; it is registered in the lower camelCase of the sibling vakaIl and vakaIlce columns. |
+| `plakaNo` | string |  | — |  | Vehicle licence plate of the earlier traffic accident (s.161) |
+| `vakaIl` | integer |  | — |  | Province where the earlier case took place (s.161) |
+| `vakaIlce` | integer |  | — |  | District where the earlier case took place (s.161) |
 
 ## `SonucDVO`
 
@@ -2795,6 +2842,15 @@ Domain: `rapor` · Direction: `input` · Status: `reviewed` · Source refs: medu
 | --- | --- | --- | --- | --- | --- |
 | `tupBebekRaporTuru` | enum |  | tup-bebek-turu |  | Disease-treatment vs other IVF procedures (s.276). |
 | `butKodu` | string |  | — |  | SUT procedure code (s.276). |
+
+## `YeniDoganBilgiDVO`
+
+Domain: `hasta-kabul` · Direction: `input` · Status: `reviewed` · Source refs: medula-hastane-guide-3-1-1-2026-10-19
+
+| Field | Type | Required | Enum ref | Sensitive | Description |
+| --- | --- | --- | --- | --- | --- |
+| `dogumTarihi` | date |  | — |  | Date of birth of the baby, "dd.mm.yyyy" format (s.164) |
+| `cocukSira` | integer |  | — |  | Which baby of a multiple birth the takip belongs to - 1 for the first baby, 2 for the second; "1" for a single baby (s.164) |
 
 ## `YesilKartliHastaSevkBilgileriDVO`
 

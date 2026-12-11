@@ -6,7 +6,45 @@ Format: [Keep a Changelog](https://keepachangelog.com); versioning: SemVer
 
 ## [Unreleased]
 
-_Nothing yet — v0.13.0 scope is complete._
+_Nothing yet — v0.14.0 scope is complete._
+
+## [0.14.0] — 2026-12-11
+
+Fourteenth release: **the admission contract completed — and the first
+field-level audit**. The caption audit of v0.13.0 proves that a guide table
+is registered; it cannot see columns missing from a registered table. The
+new `tools/extract/audit-fields.mjs` compares the parameter-name column of
+every guide table with the registered DVO and found 76 candidate missing
+columns in 31 tables — including the core admission input.
+
+- `ProvizyonGirisDVO` (Tablo 4.1.1.a) carried 16 of the guide's 27 columns.
+  Recovered, in guide order: `yeniDoganBilgisi`, `yatisBitisTarihi`,
+  `donorTCKimlikNo`, `yakinlikKodu`, `plakaNo`,
+  `yesilKartSevkEdenTesisKodu`, `vakaTarihi`, `kurumSevkTalepNo`,
+  `maluliyetSevkTarihi`, `vakaIl`, `vakaIlce`. The two columns the guide
+  marks "Evet" but qualifies in its description are modelled as
+  conditionally required.
+- Three composites registered: `HastaBilgileriDVO` (Tablo 4.1.1.c, the
+  patient composite of the admission response), `SigortaliAdliGecmisDVO`
+  (Tablo 4.1.1.b.1) and `YeniDoganBilgiDVO` (Tablo 4.1.1.d).
+- `ProvizyonCevapDVO` had stayed `draft` with references to the 2026-06-17
+  edition. It is now verified against 3.1.1 (s.161), completed with
+  `hastaBilgileri` and `sigortaliAdliGecmisi`, promoted to `reviewed`, and
+  `takipler` is annotated as not being a column of the 3.1.1 table.
+- `MalzemeBilgisiDVO` (Tablo 4.2.1.h) recovered `bransKodu`, `drTescilNo`
+  and `firmaTanimlayiciNo`; `kdv` is required per the guide (it had been
+  registered as optional) and the `ozelDurum`/`kdv` order now follows the
+  table.
+
+Note for consumers of the generated PHP DTOs: recovered columns are inserted
+in guide order, so positional constructor arguments of `ProvizyonGirisDVO`
+and `MalzemeBilgisiDVO` shift — use named arguments or `fromArray()`.
+
+60 candidate missing columns remain in 24 tables (page map, section D).
+`TakipDVO` — the hasta-kabul-oku response, registered with 7 of its 27
+columns — is next. Registry: 9 services, 77 methods, **225 DVOs**, 81
+enums; the generated PHP package carries 225 DTO classes and 128 rule
+classes.
 
 ## [0.13.0] — 2026-12-11
 
