@@ -325,7 +325,7 @@ describe("v0.14 hasta kabul contract completion (Group 63)", () => {
 
   it("keeps the registry counts in lockstep", () => {
     expect(reg.methods).toHaveLength(77);
-    expect(reg.dvos).toHaveLength(225);
+    expect(reg.dvos).toHaveLength(227);
     expect(reg.enums).toHaveLength(81);
   });
 

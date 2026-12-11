@@ -387,6 +387,11 @@ const MIN_FIELDS: Record<string, string[]> = {
     "hastaBasvuruNo",
     "faturaRefNo",
     "hizmetDetaylari",
+    "yesilKartSevkEdilenBransKodu",
+    "yesilKartSevkEdilenTesisKodu",
+    "yesilKartSevkEdilenTesisAdi",
+    "yesilKartSevkEdilenTakipTipi",
+    "yesilKartSevkEdilenAciklama",
     "trafikKazasiOdemeYuzdesi",
     "ilaveUcret",
     "ktsHbysKodu",
@@ -399,6 +404,10 @@ const MIN_FIELDS: Record<string, string[]> = {
     "sonucMesaji",
     "faturaTeslimNo",
     "faturaTutari",
+    "hastaBasvuruNo",
+    "faturaRefNo",
+    "hataliKayitlar",
+    "faturaDetaylari",
   ],
 };
 

@@ -200,7 +200,7 @@ describe("v0.15 TakipDVO completion (Group 64)", () => {
 
   it("keeps the registry counts unchanged", () => {
     expect(reg.methods).toHaveLength(77);
-    expect(reg.dvos).toHaveLength(225);
+    expect(reg.dvos).toHaveLength(227);
     expect(reg.enums).toHaveLength(81);
   });
 

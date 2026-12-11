@@ -29,7 +29,7 @@ describe("generation (Group 6)", () => {
     expect(bundle.sources.length).toBeGreaterThanOrEqual(1);
     expect(bundle.services).toHaveLength(9);
     expect(bundle.methods).toHaveLength(77);
-    expect(bundle.dvos).toHaveLength(225);
+    expect(bundle.dvos).toHaveLength(227);
     expect(bundle.enums).toHaveLength(81);
     expect(bundle.rules).toHaveLength(7);
     expect(bundle.workflows).toHaveLength(4);
@@ -44,7 +44,7 @@ describe("generation (Group 6)", () => {
     expect(manifest.counts).toEqual({
       services: 9,
       methods: 77,
-      dvos: 225,
+      dvos: 227,
       enums: 81,
       rules: 7,
       workflows: 4,
