@@ -44,6 +44,7 @@ const EXPECTED_DVO_FILES = [
   "hasta-kabul/bkds-dogrulama-kisi-sorgu-cevap-dvo.yml",
   "hasta-kabul/bkds-dogrulama-kisi-sorgu-giris-dvo.yml",
   "hasta-kabul/ekds-belge-gereken-takip-cevap-dvo.yml",
+  "hasta-kabul/ekds-belge-gereken-takip-dvo.yml",
   "hasta-kabul/ekds-belge-gereken-takip-sorgu-giris-dvo.yml",
   "hasta-kabul/kemik-iligi-tc-ile-oku-cevap-dvo.yml",
   "hasta-kabul/kemik-iligi-tc-ile-oku-giris-dvo.yml",
