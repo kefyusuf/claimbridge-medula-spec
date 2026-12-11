@@ -136,7 +136,8 @@ describe("v0.15 TakipDVO completion (Group 64)", () => {
       expect(f["enumRef"], name).toBe(enumRef);
       expect(f["length"], name).toBe(length);
       expect(f["sensitive"], name).toBe(sensitive);
-      expect(f["syntheticOnlyRecommended"], name).toBe(sensitive);
+      // Sensitive columns are always synthetic-only.
+      if (sensitive) expect(f["syntheticOnlyRecommended"], name).toBe(true);
       expect(f["required"], name).toBe(required);
       expect(f["introducedIn"], name).toBe("0.15.0");
       expect(f["deprecatedIn"], name).toBeNull();
@@ -146,6 +147,10 @@ describe("v0.15 TakipDVO completion (Group 64)", () => {
     const hasta = field("TakipDVO", "HastaBilgileri");
     expect(hasta["enumRef"]).toBeNull();
     expect(JSON.stringify(hasta["sourceRefs"])).toContain('"page":166');
+    // faturaTeslimNo is not personal data but identifies an invoice.
+    expect(
+      field("TakipDVO", "faturaTeslimNo")["syntheticOnlyRecommended"],
+    ).toBe(true);
   });
 
   it("keeps the guide's own spellings and says so", () => {

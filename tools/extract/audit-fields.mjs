@@ -45,20 +45,39 @@ const RENAMED = {
 const CAPTION =
   /Tablo\s*[–-]+\s*([0-9]+(?:\.[0-9a-z]+)+)\s*[:：]?\s*([A-Za-z][A-Za-z0-9 ]*DVO)\s*$/;
 const SECTION = /^\d+(?:\.\d+)+\s+\S/;
+// G64: the guide prints one type with a slip - "İntager" (Tablo 4.1.2.a,
+// s.165) - and lowercasing a Turkish dotted İ is lossy, so the keyword match
+// runs on a normalized token. Parameter names the guide prints with a
+// capital first letter (HastaBilgileri, Tablo 4.1.2.b) are names too.
 const TYPE_KEYWORD =
-  /^(String|Integer|int|Double|Decimal|boolean|Boolean|byte|long|Long|float|Float|Tarih|Saat|array|Array)(\[\])?$/;
+  /^(string|integer|intager|int|double|decimal|boolean|byte|long|float|tarih|saat|array)(\[\])?$/i;
 const CODE_LIKE = /^[A-Z]{2,}\d+[A-Za-z0-9]*$/;
 
-const isTypeToken = (token) =>
-  TYPE_KEYWORD.test(token) ||
-  /^[A-Z][A-Za-z0-9]*[A-Z][A-Za-z0-9]*(DVO|VO)(\[\])?$/.test(token) ||
-  /^[A-Z][a-z0-9]+(?:[A-Z][A-Za-z0-9]*){2,}$/.test(token);
+const normalize = (token) =>
+  token
+    .normalize("NFC")
+    .replace(/İ/g, "I")
+    .replace(/\u0307/g, "");
+
+const isTypeToken = (token) => {
+  const t = normalize(token);
+  return (
+    TYPE_KEYWORD.test(t) ||
+    /^[A-Z][A-Za-z0-9]*[A-Z][A-Za-z0-9]*(DVO|VO)(\[\])?$/.test(t) ||
+    /^[A-Z][a-z0-9]+(?:[A-Z][A-Za-z0-9]*){2,}$/.test(t)
+  );
+};
 
 const tokensOf = (row) => row.text.split(/\s+/);
 const hasType = (tokens) => tokens.slice(1, 9).some(isTypeToken);
+const isPascalCaseName = (token) =>
+  /^[A-Z][a-z0-9]+(?:[A-Z][A-Za-z0-9]*)+$/.test(token) &&
+  !/(DVO|VO)(\[\])?$/.test(token) &&
+  !isTypeToken(token);
 const looksLikeName = (token) =>
-  /^[a-z][A-Za-z0-9]*$/.test(token) &&
-  (/[A-Z0-9]/.test(token.slice(1)) || vocabulary.has(token));
+  (/^[a-z][A-Za-z0-9]*$/.test(token) &&
+    (/[A-Z0-9]/.test(token.slice(1)) || vocabulary.has(token))) ||
+  isPascalCaseName(token);
 
 // Flat line stream of the detail sections with page numbers.
 const lines = [];
