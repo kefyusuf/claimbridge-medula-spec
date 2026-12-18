@@ -1773,7 +1773,7 @@ No real patient/credential data exists.
         case or with a Turkish letter keep the registry's ASCII camelCase
         and say so; a blank Gerekli cell is reported, never read as Hayır.
         The field audit moved onto the same name resolution: 17 candidates
-        left in 10 tables. Open decisions (wire names, the EKDS reason
+        left in 8 tables. Open decisions (wire names, the EKDS reason
         cardinality) are in the page map, section E. v0.17.0 RELEASED.
         Registry: 9 services, 77 methods, 227 DVOs, 81 enums, 7 rule
         files, 9 scenarios, 481/481 tests (76 suites). -->
