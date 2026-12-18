@@ -44,10 +44,10 @@ describe("v0.3 hammadde catalog (Group 38)", () => {
     expect(byCode.get("620")).toBe("Sodyum dichloroacetate");
   });
 
-  it("binds MajistralHamMaddeDVO majistralHamMaddeKodu to the catalog enum", () => {
+  it("binds MajistralHamMaddeDVO majistralHamMadde to the catalog enum", () => {
     const dvo = reg.dvos.find((d) => d.data["id"] === "MajistralHamMaddeDVO");
     const f = (dvo?.data["fields"] as Array<Record<string, unknown>>).find(
-      (x) => x["name"] === "majistralHamMaddeKodu",
+      (x) => x["name"] === "majistralHamMadde",
     );
     expect(f?.["type"]).toBe("enum");
     expect(f?.["enumRef"]).toBe("majistral-ham-madde");

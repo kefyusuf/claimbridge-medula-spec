@@ -4,17 +4,17 @@ import { describe, expect, it } from "vitest";
 
 const root = resolve(import.meta.dirname, "..");
 
-describe("release v0.15.0 (Group 64, superseded by v0.16.0)", () => {
-  it("keeps the pre-0.16.0 version history coherent (release superseded)", () => {
+describe("release v0.15.0 (Group 64, superseded by v0.17.0)", () => {
+  it("keeps the pre-0.17.0 version history coherent (release superseded)", () => {
     const specVersion = readFileSync(
       resolve(root, "SPEC_VERSION"),
       "utf8",
     ).trim();
-    expect(specVersion).toBe("0.16.0");
+    expect(specVersion).toBe("0.17.0");
     const pkg = JSON.parse(
       readFileSync(resolve(root, "package.json"), "utf8"),
     ) as { version: string };
-    expect(pkg.version).toBe("0.16.0");
+    expect(pkg.version).toBe("0.17.0");
   });
 
   it("records the 0.15.0 release in the changelog", () => {
@@ -30,7 +30,7 @@ describe("release v0.15.0 (Group 64, superseded by v0.16.0)", () => {
         "utf8",
       ),
     ) as { specVersion: string; methods: unknown[]; dvos: unknown[] };
-    expect(bundle.specVersion).toBe("0.16.0");
+    expect(bundle.specVersion).toBe("0.17.0");
     // Completing registered tables adds no entity.
     expect(bundle.methods).toHaveLength(77);
     expect(bundle.dvos).toHaveLength(227);

@@ -23,7 +23,7 @@ describe("v0.3 nested 2 (Group 22)", () => {
         f,
       ]),
     );
-    expect(byName.get("majistralHamMaddeKodu")?.["required"]).toBe(true);
+    expect(byName.get("majistralHamMadde")?.["required"]).toBe(true);
     expect(byName.get("miktar")?.["type"]).toBe("integer");
     expect(byName.get("hamMaddeBirimi")?.["enumRef"]).toBe("ham-madde-birimi");
     expect(JSON.stringify(dvo?.data["sourceRefs"])).toContain('"page":201');
