@@ -560,3 +560,110 @@ export function diffAttributes(field, row) {
   }
   return diffs;
 }
+
+/**
+ * Compares one registry field with every row the guide prints for it - a
+ * DVO can stand in several tables, and the guide is not consistent between
+ * them. An explicit flag (Evet, Hayır) outranks a blank cell in another
+ * table; sibling tables printing both answers leave the question open
+ * (explained); blank cells alone make a weak report, never a finding. For
+ * the type and the length, one table that agrees with the registry is
+ * enough. Returns the differing attributes, each naming its tables
+ * ({ attribute, guide, registry, tables, explained?, weak? }).
+ */
+export function diffField(field, rows) {
+  const diffs = [];
+  const tablesOf = (pick) => rows.filter(pick).map((r) => r.table);
+  const distinct = (values) => [
+    ...new Set(values.filter((v) => v !== undefined)),
+  ];
+
+  const renamed = rows.filter(
+    (r) => r.printedAs !== undefined && r.printedAs !== field.name,
+  );
+  if (renamed.length > 0) {
+    diffs.push({
+      attribute: "name",
+      guide: distinct(renamed.map((r) => r.printedAs)),
+      registry: field.name,
+      tables: renamed.map((r) => r.table),
+    });
+  }
+
+  const typed = rows.filter((r) => r.family !== undefined);
+  const families = distinct(typed.map((r) => r.family));
+  const rejects = (family) =>
+    ACCEPTED_TYPES[family] && !ACCEPTED_TYPES[family].includes(field.type);
+  if (families.length > 0 && families.every(rejects)) {
+    diffs.push({
+      attribute: "type",
+      guide: distinct(typed.map((r) => r.type)),
+      registry: field.type,
+      tables: tablesOf((r) => r.family !== undefined),
+    });
+  }
+
+  const lengths = rows.filter(
+    (r) => r.family === "string" && r.length !== undefined,
+  );
+  const registryLength = field.length ?? null;
+  const agrees = (r) =>
+    r.length === null ? registryLength === null : registryLength === r.length;
+  if (lengths.length > 0 && !lengths.some(agrees)) {
+    const printed = distinct(
+      lengths.map((r) => (r.length === null ? "N/A" : r.length)),
+    );
+    diffs.push({
+      attribute: "length",
+      guide: printed,
+      registry: registryLength,
+      tables: lengths.map((r) => r.table),
+      ...(printed.length > 1 ? { explained: true } : {}),
+    });
+  }
+
+  const evet = tablesOf((r) => r.required === true);
+  const hayir = tablesOf((r) => r.required === false);
+  const blank = tablesOf((r) => r.required === undefined && r.flagMissing);
+  const required = field.required === true;
+  if (evet.length > 0 && hayir.length > 0) {
+    diffs.push({
+      attribute: "required",
+      guide: "Evet/Hayır",
+      registry: required,
+      tables: [...evet, ...hayir],
+      explained: true,
+    });
+  } else if (evet.length > 0 && !required) {
+    diffs.push({
+      attribute: "required",
+      guide: true,
+      registry: false,
+      tables: evet,
+      ...((field.conditionalRequired?.length ?? 0) > 0
+        ? { explained: true }
+        : {}),
+    });
+  } else if (hayir.length > 0 && required) {
+    diffs.push({
+      attribute: "required",
+      guide: false,
+      registry: true,
+      tables: hayir,
+    });
+  } else if (
+    evet.length === 0 &&
+    hayir.length === 0 &&
+    blank.length > 0 &&
+    required
+  ) {
+    diffs.push({
+      attribute: "required",
+      guide: "(blank)",
+      registry: true,
+      tables: blank,
+      weak: true,
+    });
+  }
+  return diffs;
+}

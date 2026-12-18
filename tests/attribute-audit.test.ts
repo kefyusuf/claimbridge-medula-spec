@@ -732,6 +732,56 @@ describe("guide table row parser (Group 66)", () => {
     });
   });
 
+  it("reads the remaining prints the PDF makes of a name cell", () => {
+    const table = {
+      header: ["Parametre Adı Açık Adı Tipi Uzunluk Gerekli mi? Açıklama"],
+      rows: [
+        // A semicolon the print carries after the name.
+        {
+          text: "devammi; Devam durum Integer 1 Evet Ön Seçim web servisinden gelen cevap",
+          page: 262,
+        },
+        // Two registry names end in the lost head: the shorter one is meant.
+        { text: "no Rapor No String 20 Evet Rapor numarası", page: 268 },
+        // The description column starts with an echo of the name.
+        {
+          text: "ICD10Kodu Tanı Listesi TaniBilgisiDVO[] ICD10Kodu Evet Rapora ait tanı kodları",
+          page: 278,
+        },
+      ],
+    };
+    expect(
+      tableAttributes(table, [
+        "devammi",
+        "raporNo",
+        "raporSiraNo",
+        "raporTakipNo",
+        "ICD10Kodu",
+      ]),
+    ).toMatchObject({
+      rows: [
+        { name: "devammi", length: 1, required: true },
+        { name: "raporNo", length: 20, required: true },
+        {
+          name: "ICD10Kodu",
+          family: "array",
+          required: true,
+          flagMissing: undefined,
+        },
+      ],
+    });
+    // The registry's one documented exception: "Vaka Tarihi" → vakaTarihi.
+    const spaced = {
+      header: ["Parametre Adı Açık Adı Tipi Uzunluk Açıklama"],
+      rows: [
+        { text: "Vaka Tarihi Vaka Tarihi String 10 Vaka Tarihi", page: 161 },
+      ],
+    };
+    expect(tableAttributes(spaced, ["vakaTarihi"])).toMatchObject({
+      rows: [{ name: "vakaTarihi", length: 10 }],
+    });
+  });
+
   it("completes a name whose head the PDF lost, and one folded to ASCII", () => {
     const table = {
       header: ["Parametre Adı Açık Adı Tipi Uzunl Gerekli Açıklama", "uk mi?"],
@@ -840,7 +890,14 @@ describe("guide table row parser (Group 66)", () => {
         }),
         row("4.9.7.b", { required: true, family: "array" }),
       ]),
-    ).toEqual([{ attribute: "required", guide: true, registry: false }]);
+    ).toEqual([
+      {
+        attribute: "required",
+        guide: true,
+        registry: false,
+        tables: ["4.9.7.b"],
+      },
+    ]);
     // Sibling tables that print both answers leave the question open.
     expect(
       diffField({ type: "string", required: true }, [
@@ -852,6 +909,7 @@ describe("guide table row parser (Group 66)", () => {
         attribute: "required",
         guide: "Evet/Hayır",
         registry: true,
+        tables: ["4.1.1.a", "4.1.8.a"],
         explained: true,
       },
     ]);
@@ -870,7 +928,13 @@ describe("guide table row parser (Group 66)", () => {
         }),
       ]),
     ).toEqual([
-      { attribute: "required", guide: "(blank)", registry: true, weak: true },
+      {
+        attribute: "required",
+        guide: "(blank)",
+        registry: true,
+        tables: ["4.9.5.b.1", "4.9.7.c"],
+        weak: true,
+      },
     ]);
     // A length one table prints and another omits is the printed one.
     expect(
@@ -896,21 +960,30 @@ describe("guide table row parser (Group 66)", () => {
     ).toEqual([]);
     // ... in the only table that prints it, it is still a candidate.
     expect(
-      diffField({ type: "object", required: false }, [
-        row("4.1.12.b", {
-          type: "String",
-          family: "string",
-          length: null,
-          printedAs: "HastaBilgileriDVO",
-        }),
-      ]),
+      diffField(
+        { name: "hastaBilgileriDVO", type: "object", required: false },
+        [
+          row("4.1.12.b", {
+            type: "String",
+            family: "string",
+            length: null,
+            printedAs: "HastaBilgileriDVO",
+          }),
+        ],
+      ),
     ).toEqual([
       {
         attribute: "name",
         guide: ["HastaBilgileriDVO"],
         registry: "hastaBilgileriDVO",
+        tables: ["4.1.12.b"],
       },
-      { attribute: "type", guide: ["String"], registry: "object" },
+      {
+        attribute: "type",
+        guide: ["String"],
+        registry: "object",
+        tables: ["4.1.12.b"],
+      },
     ]);
   });
 
