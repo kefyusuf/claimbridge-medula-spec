@@ -18,7 +18,7 @@ Domain: `hizmet-kayit` · Direction: `input` · Status: `reviewed` · Source ref
 | `islemTarihi` | date |  | — |  | Operation date in dd.mm.yyyy format (s.191). |
 | `sagSol` | string |  | — |  | Side code 1/2/3 (Sag, Sol, Sag-Sol ayrimi yok); null saves as 3 (s.191). The DigerIslem table uses R/L instead - divergence noted. |
 | `sutKodu` | string |  | — |  | SUT-defined operation code (s.191). |
-| `euroscore` | enum |  | euroscore |  | Euroscore risk code (s.191); codes 0-3 in the euroscore registry enum. |
+| `euroscore` | enum |  | euroscore |  | Euroscore risk code (s.191); codes 0-3 in the euroscore registry enum. Guide prints this name as "Euroscore" (capital E, Tablo 4.2.1.c); the registry keeps the lowercase spelling. |
 | `ozelDurum` | string |  | — |  | Special condition code; see guide Tablo 5.1 OzelDurumVO (s.192). |
 | `cokluOzelDurum` | array |  | — |  | Multiple special-condition codes (s.192). |
 | `raporTakipNo` | string |  | — |  | Report tracking number (s.192). |
@@ -32,7 +32,7 @@ Domain: `rapor` · Direction: `input` · Status: `reviewed` · Source refs: medu
 | `baslangicTarihi` | string |  | — |  | Start date, "dd.mm.yyyy"; mandatory when the report is without hospitalization (s.260). |
 | `bitisTarihi` | string |  | — |  | End date, "dd.mm.yyyy"; mandatory when the report is without hospitalization (s.260). |
 | `raporDurumu` | enum |  | calisma-durumu |  | Fit-to-work or control state; mandatory when there was hospitalization (s.260). |
-| `isKontTarihi` | string |  | — |  | Return-to-work or control date, "dd.mm.yyyy" (s.260). |
+| `isKontTarihi` | string |  | — |  | Return-to-work or control date, "dd.mm.yyyy" (s.259). The guide marks it "hayır" and makes it mandatory only while the hospital stay continues (yatisDevam H). |
 | `hastaneYatisTarihi` | string |  | — |  | Hospital admission date, "dd.mm.yyyy"; mandatory when yatisDevam = 2 (s.260). |
 | `hastaneCikisTarihi` | string |  | — |  | Hospital discharge date, "dd.mm.yyyy"; mandatory when yatisDevam = 3 (s.260). |
 | `bebekDogumTarihi` | string |  | — |  | Birth date of the child, "dd.mm.yyyy" (s.259). |
@@ -73,7 +73,7 @@ Domain: `hasta-kabul` · Direction: `output` · Status: `reviewed` · Source ref
 
 | Field | Type | Required | Enum ref | Sensitive | Description |
 | --- | --- | --- | --- | --- | --- |
-| `bkdsDogrulamaDetayDVO` | array |  | — |  | Verification records (BKDSDogrulamaDetayDVO[], Tablo 4.1.21.c), expanded as a registry entity (s.186) |
+| `bkdsDogrulamaDetayDVO` | array |  | — |  | Verification records (BKDSDogrulamaDetayDVO[], Tablo 4.1.21.c), expanded as a registry entity (s.186). Guide prints this name as "BKDSDogrulamaDetayDVO" (the type, in capitals, in the name column); the registry keeps its camelCase family. |
 | `sonucKodu` | string |  | — |  | Result code; 0000 means success (s.186) |
 | `sonucMesaji` | string |  | — |  | Result explanation (s.186) |
 
@@ -224,13 +224,13 @@ Domain: `takip-formu` · Direction: `output` · Status: `reviewed` · Source ref
 | `ekg` | enum |  | ekg-durumu |  | Three-value ECG state (s.313). |
 | `mikroalbuminuri` | enum |  | var-yok-bilinmiyor |  | V/Y/B (s.313). |
 | `gozMuayenesi` | enum |  | goz-muayenesi |  | Seven-value eye-examination state (s.313). |
-| `periferikSensoryalNoropati` | enum |  | var-yok-bilinmiyor |  | V/Y/B (s.313). |
+| `periferikSensoryalNoropati` | enum |  | var-yok-bilinmiyor |  | V/Y/B (s.313). Guide prints this name as "periferikSensoryalNöropati" with an ö (Tablo 4.6.1.d); the registry carries the ASCII spelling. |
 | `koronerArterH` | enum |  | var-yok-bilinmiyor |  | V/Y/B; the guide's required column is empty in the extraction (s.314). |
 | `serebrovaskulerH` | enum |  | var-yok-bilinmiyor |  | V/Y/B (s.314). |
 | `ayakMuayenesi` | enum |  | var-yok-bilinmiyor |  | V = diabetik ülser var, Y = yok, B = bilinmiyor (s.314). |
 | `akutKomplikasyon` | enum |  | akut-komplikasyon |  | Four-value complication list (s.314). |
 | `yatisGun` | integer |  | — |  | Hospitalization day count of the visit (s.314). |
-| `insulinPompasi` | enum |  | var-yok-bilinmiyor |  | Pump presence; the guide's parameter name carries the Turkish capital İ (İnsulinPompasi) — preserved verbatim (s.314). |
+| `insulinPompasi` | enum |  | var-yok-bilinmiyor |  | Pump presence (s.314). Guide prints this name as "İnsulinPompasi" with a capital İ (Tablo 4.6.1.d); the registry carries the ASCII camelCase spelling. |
 | `insulinPompasiVerTarihi` | string |  | — |  | Pump start date, "dd.mm.yyyy"; filled when a pump exists (s.314). |
 | `insulinPompasiDegTarihi` | string |  | — |  | Pump change date; filled when a pump exists (s.314). |
 
@@ -278,13 +278,13 @@ Domain: `takip-formu` · Direction: `input` · Status: `reviewed` · Source refs
 | `ekg` | enum |  | ekg-durumu |  | Three-value ECG state (s.313). |
 | `mikroalbuminuri` | enum |  | var-yok-bilinmiyor |  | V/Y/B (s.313). |
 | `gozMuayenesi` | enum |  | goz-muayenesi |  | Seven-value eye-examination state (s.313). |
-| `periferikSensoryalNoropati` | enum |  | var-yok-bilinmiyor |  | V/Y/B (s.313). |
+| `periferikSensoryalNoropati` | enum |  | var-yok-bilinmiyor |  | V/Y/B (s.313). Guide prints this name as "periferikSensoryalNöropati" with an ö (Tablo 4.6.1.c); the registry carries the ASCII spelling. |
 | `koronerArterH` | enum |  | var-yok-bilinmiyor |  | V/Y/B; the guide's required column is empty in the extraction (s.314). |
 | `serebrovaskulerH` | enum |  | var-yok-bilinmiyor |  | V/Y/B (s.314). |
 | `ayakMuayenesi` | enum |  | var-yok-bilinmiyor |  | V = diabetik ülser var, Y = yok, B = bilinmiyor (s.314). |
 | `akutKomplikasyon` | enum |  | akut-komplikasyon |  | Four-value complication list (s.314). |
 | `yatisGun` | integer |  | — |  | Hospitalization day count of the visit (s.314). |
-| `insulinPompasi` | enum |  | var-yok-bilinmiyor |  | Pump presence; the guide's parameter name carries the Turkish capital İ (İnsulinPompasi) — preserved verbatim (s.314). |
+| `insulinPompasi` | enum |  | var-yok-bilinmiyor |  | Pump presence (s.314). Guide prints this name as "İnsulinPompasi" with a capital İ (Tablo 4.6.1.c); the registry carries the ASCII camelCase spelling. |
 | `insulinPompasiVerTarihi` | string |  | — |  | Pump start date, "dd.mm.yyyy"; filled when a pump exists (s.314). |
 | `insulinPompasiDegTarihi` | string |  | — |  | Pump change date; filled when a pump exists (s.314). |
 
@@ -401,7 +401,7 @@ Domain: `hasta-kabul` · Direction: `output` · Status: `reviewed` · Source ref
 
 | Field | Type | Required | Enum ref | Sensitive | Description |
 | --- | --- | --- | --- | --- | --- |
-| `ekdsBelgeGerekenTakipDVO` | array |  | — |  | Admissions that require an EKDS (Elektronik Kimlik Doğrulanma Sistemi, s.14) document, as EKDSBelgeGerekenTakipDVO rows (Tablo 4.1.22.c, s.188). The guide prints this response table with the caption "Tablo – 4.1.23.b" (s.186) - a caption typo for 4.1.22.b. |
+| `ekdsBelgeGerekenTakipDVO` | array |  | — |  | Admissions that require an EKDS (Elektronik Kimlik Doğrulanma Sistemi, s.14) document, as EKDSBelgeGerekenTakipDVO rows (Tablo 4.1.22.c, s.188). The guide prints this response table with the caption "Tablo – 4.1.23.b" (s.186) - a caption typo for 4.1.22.b. Guide prints this name as "EKDSBelgeGerekenTakipDVO" (the type, in capitals, in the name column); the registry keeps its camelCase family. |
 | `sonucKodu` | string |  | — |  | Result code; 0000 means success (s.187) |
 | `sonucMesaji` | string |  | — |  | Result explanation (s.187) |
 
@@ -976,7 +976,7 @@ Domain: `hizmet-kayit` · Direction: `output` · Status: `reviewed` · Source re
 | `hastaYatisBilgileri` | array |  | — |  | Hospitalization records (HastaYatisBilgisiDVO[], Tablo 4.2.1.o, s.190). |
 | `kanBilgileri` | array |  | — |  | Blood product records (KanBilgisiDVO[], Tablo 4.2.1.s, s.190). |
 | `takipNo` | string |  | — |  | Tracking number of the read services (s.238). |
-| `odemeSorguDurum` | enum |  | odeme-sorgu-durum |  | Payment-inquiry state of the registered services (s.238); codes 0-6 and X. |
+| `odemeSorguDurum` | enum |  | odeme-sorgu-durum |  | Payment-inquiry state of the registered services (s.238); codes 0-6 and X. The guide prints no length for the column (N/A, Tablo 4.2.2.c). |
 | `triajBeyani` | string |  | — |  | Triage declaration taking S/K/Y values (s.238). |
 
 ## `HizmetDetayDVO`
@@ -1230,10 +1230,10 @@ Domain: `imzali-rapor` · Direction: `output` · Status: `reviewed` · Source re
 
 | Field | Type | Required | Enum ref | Sensitive | Description |
 | --- | --- | --- | --- | --- | --- |
-| `turu` | enum |  | imzali-rapor-turu |  | Six-value report type list (s.340). |
-| `maluliyetRaporu` | object |  | — |  | Populated per report type; shape Tablo 4.9.1.c (MaluliyetRaporDVO) — §4.9 composite, deferred to G45c-b. |
-| `engellilikRaporu` | object |  | — |  | Populated per report type; shape Tablo 4.9.1.g (EngellilikRaporDVO) — §4.9 composite, deferred to G45c-b. |
-| `tibbiGereklilikRaporu` | object |  | — |  | Populated per report type; shape Tablo 4.9.1.j (TibbiGereklilikRaporDVO) — §4.9 composite, deferred to G45c-b. |
+| `turu` | enum |  | imzali-rapor-turu |  | Six-value report type list (s.340). The guide leaves the Gerekli cell blank for this row in all five prints of the table (Tablo 4.9.5.b.1-4.9.9.b.1); the registry keeps it required - the type is what selects the report object that applies. |
+| `maluliyetRaporu` | object |  | — |  | Disability report object; shape Tablo 4.9.1.c (MaluliyetRaporDVO, this registry). Tablo 4.9.7.c marks the column Evet (s.343) - the only print of the table that flags it; the others leave the cell blank. In practice the object is filled for the report types that carry one. |
+| `engellilikRaporu` | object |  | — |  | Disability (engellilik) report object; shape Tablo 4.9.1.g (EngellilikRaporDVO, this registry). Tablo 4.9.7.c marks the column Evet (s.343) - the only print of the table that flags it; the others leave the cell blank. In practice the object is filled for the report types that carry one. |
+| `tibbiGereklilikRaporu` | object |  | — |  | Medical-necessity report object; shape Tablo 4.9.1.j (TibbiGereklilikRaporDVO, this registry). The guide leaves the Gerekli cell blank for this row in every print of the table. |
 
 ## `ImzaliRaporGirisDVO`
 
@@ -1327,7 +1327,7 @@ Domain: `rapor` · Direction: `input` · Status: `reviewed` · Source refs: medu
 | `duzenlemeTuru` | enum |  | rapor-duzenleme-turu |  | Issuing style (s.255). |
 | `teshis` | string |  | — |  | Diagnosis; an ICD-10 code must be used (s.255). |
 | `aciklama` | string |  | — |  | Branch opinion (s.255). |
-| `saglikKuruluRaporTarihi` | string |  | — |  | Health-board report date (s.255; parameter name row-wrapped in the guide). |
+| `saglikKuruluRaporTarihi` | string |  | — |  | Health-board report date (s.255; parameter name row-wrapped in the guide). Guide prints this name as "SaglikKuruluRaporTarihi" (capital S, Tablo 4.4.1.c); the registry keeps the lowercase spelling. |
 | `olum` | enum |  | olum-durumu |  | Alive/deceased selector (s.255). |
 | `ilkRaporTakipNo` | integer |  | — |  | MEDULA tracking number of the initial report when this report is a continuation (s.255). |
 | `isKazasiRaporu` | object |  | — |  | Work-accident detail; shape Tablo 4.4.1.d (IsKazasiRaporDVO, this registry). |
@@ -1363,7 +1363,7 @@ Domain: `rapor` · Direction: `input` · Status: `reviewed` · Source refs: medu
 | `yatislar` | array |  | — |  | Hospital stays; item shape Tablo 4.4.1.l (HastaYatisBilgisiRaporDVO, this registry); mandatory when hastaYatisVarMi = E (s.277). |
 | `raporBilgisiDVO` | object |  | — |  | Report key; shape Tablo 4.4.1.r (RaporBilgisiDVO, this registry); the guide's parameter name carries a DVO suffix here. |
 | `doktorlar` | array |  | — |  | Physicians; item shape Tablo 4.4.1.t (DoktorBilgisiDVO, this registry) (s.277). |
-| `tanilar` | array |  | — |  | Diagnoses; item shape Tablo 4.4.1.u (TaniBilgisiDVO, hizmet-kayit group); parameter name capitalized (Tanilar) in the guide (s.277). |
+| `tanilar` | array |  | — |  | Diagnoses; item shape Tablo 4.4.1.u (TaniBilgisiDVO, hizmet-kayit group) (s.277). Guide prints this name as "Tanilar" (capital T); the registry keeps the lowercase spelling. |
 | `kullaniciTesisKodu` | integer |  | — |  | Health facility code of the caller (s.277). |
 
 ## `IslemDetayDVO`
@@ -1705,7 +1705,7 @@ Domain: `hizmet-kayit` · Direction: `input` · Status: `reviewed` · Source ref
 | Field | Type | Required | Enum ref | Sensitive | Description |
 | --- | --- | --- | --- | --- | --- |
 | `islemSiraNo` | string |  | — |  | Sequence number; null-on-input pattern (s.201) |
-| `majistralHamMaddeKodu` | enum |  | majistral-ham-madde |  | Raw-material code (guide declares Integer; semantically a coded value) - codes 1-620 in the majistral-ham-madde registry enum (s.201) |
+| `majistralHamMadde` | enum |  | majistral-ham-madde |  | Raw-material code (guide declares int; semantically a coded value) - codes 1-620 in the majistral-ham-madde registry enum (s.201). The parameter is "majistralHamMadde"; "kodu" belongs to the guide's plain-language column ("Majistral Ham madde kodu", Tablo 4.2.1.f.1.1) - the registry had appended it to the name until the attribute audit (v0.17.0). |
 | `miktar` | integer |  | — |  | Raw-material quantity (s.201) |
 | `hamMaddeBirimi` | enum |  | ham-madde-birimi |  | Raw-material unit - 1 Gram / 2 Miligram (s.201) |
 
@@ -1773,7 +1773,7 @@ Domain: `imzali-rapor` · Direction: `input` · Status: `reviewed` · Source ref
 | `aciklama` | string |  | — |  | Description (s.331). |
 | `karar` | string |  | — |  | Decision (s.331). |
 | `bransGorusler` | array |  | — |  | Department opinions; item shape Tablo 4.9.1.d (MaluliyetBransGorusBilgisiDVO, this registry) (s.331). |
-| `uyeler` | array |  | — |  | Board members; item shape Tablo 4.9.1.f (ImzaliDoktorBilgisiDVO, this registry) (s.331). |
+| `uyeler` | array |  | — |  | Board members; item shape Tablo 4.9.1.f (ImzaliDoktorBilgisiDVO, this registry) (s.331). Guide prints this name as "Üyeler" - the Turkish word itself, capital Ü; the registry carries the ASCII spelling, wire name to be confirmed against a WSDL. |
 | `onayBekleyenDoktorlar` | array |  | — |  | Physicians pending approval; item shape ImzaliDoktorBilgisiDVO (s.331). |
 
 ## `MalzemeBilgisiDVO`
@@ -2022,7 +2022,7 @@ Domain: `hasta-kabul` · Direction: `output` · Status: `reviewed` · Source ref
 
 | Field | Type | Required | Enum ref | Sensitive | Description |
 | --- | --- | --- | --- | --- | --- |
-| `sonucKodu` | string |  | — |  | Result code; 0000 means success, any other value is an error. |
+| `sonucKodu` | string |  | — |  | Result code; 0000 means success, any other value is an error. The guide prints the length 4 (Tablo 4.1.1.b, s.161). |
 | `sonucMesaji` | string |  | — |  | Human-readable result message accompanying the result code. |
 | `takipNo` | string |  | — |  | Primary tracking number generated on successful admission; null on failure. |
 | `hastaBilgileri` | object |  | — |  | The patient's information registered in the GSS system (HastaBilgileriDVO, Tablo 4.1.1.c, s.162). Synthetic placeholders only. |
@@ -2084,7 +2084,7 @@ Domain: `hasta-kabul` · Direction: `input` · Status: `reviewed` · Source refs
 | `maluliyetSevkTarihi` | date |  | — |  | Referral date printed on the "e-MALULIYET SEVK FORMU" issued by the provincial directorate / social security centre, "dd.mm.yyyy" format (s.160). The guide's required column says Evet and qualifies it in the description to institution-referred takips, so it is modelled as conditionally required. |
 | `vakaIl` | integer |  | — |  | Province of the traffic accident, forensic case or work accident, sent for those provisions (s.160) |
 | `vakaIlce` | integer |  | — |  | District of the case as a Mernis district code, sent for traffic accident, forensic case and work accident provisions (s.160) |
-| `ekdsYontemGerekce` | enum |  | ekds-yontem-gerekce |  | EKDS verification method justification codes; Integer[] in the guide, modeled as an array of ekds-yontem-gerekce codes (s.167, changelog s.13). |
+| `ekdsYontemGerekce` | enum |  | ekds-yontem-gerekce |  | EKDS verification method justification codes (s.160, changelog s.13). The guide prints the column as Integer[] - a list of codes - while this registry carries one ekds-yontem-gerekce code: an array cannot bind an enum, so the cardinality stays open until a WSDL settles it. |
 | `doktorTescilNo` | string |  | — |  | Registration number of the admitting doctor. Verification finding - this field does not appear in Tablo 4.1.1.a; kept for PRD 13.4 compatibility and slated for removal in 0.2.0. |
 
 ## `RaporBilgisiDVO`
@@ -2151,7 +2151,7 @@ Domain: `rapor` · Direction: `input` · Status: `reviewed` · Source refs: medu
 | `teshisler` | array |  | — |  | Diagnosis details; item shape Tablo 4.4.1.v (TeshisBilgisiDVO) — deferred to G43d; NOT sent for drug reports (s.264). |
 | `ilacTeshisler` | array |  | — |  | Drug diagnoses; item shape Tablo 4.4.1.gg (IlacTeshisBilgiDVO, this registry); MANDATORY for drug reports (s.264). |
 | `takipNo` | string |  | — |  | GSS-generated tracking number from the admission; filled when TakipNoileRaporBilgisiKaydet is used (s.265). |
-| `klinikTani` | string |  | — |  | Clinical diagnosis (s.265; parameter name row-wrapped in the guide). |
+| `klinikTani` | string |  | — |  | Clinical diagnosis (s.265; parameter name row-wrapped in the guide). Guide prints this name as "klinikTanı" with a dotless ı (Tablo 4.4.1.k); the registry carries the ASCII spelling. |
 | `ozelDurum` | integer |  | — |  | Special-case code; 0 when none. 1 = surgery/botulinum for mobility, 2-3 = 3713-law disability categories (s.265). Full catalogue in Tablo 5.1 OzelDurumVO per the changelog. |
 
 ## `RaporEtkinMaddeDVO`
@@ -2249,8 +2249,8 @@ Domain: `imzali-rapor` · Direction: `output` · Status: `reviewed` · Source re
 | --- | --- | --- | --- | --- | --- |
 | `sonucKodu` | string |  | — |  | Result code; "0000" means success (s.340). |
 | `sonucMesaji` | string |  | — |  | Result description (s.340). |
-| `uyariMesaji` | string |  | — |  | Warning message (s.340). |
-| `raporBilgileri` | array |  | — |  | Signed reports; item shape ImzaliRaporDVO (this registry) (s.340). |
+| `uyariMesaji` | string |  | — |  | Warning message (s.340). Tablo 4.9.5.b marks the column Evet; the guide leaves the Gerekli cell blank for this row in Tablo 4.9.6.b and 4.9.7.b - a blank is not a "Hayır", so the registry keeps the flag. |
+| `raporBilgileri` | array |  | — |  | Signed reports; item shape ImzaliRaporDVO (this registry) (s.340). Tablo 4.9.7.b marks the column Evet (s.343) - the only print of the table that flags it; Tablo 4.9.5.b and 4.9.6.b leave the cell blank. |
 
 ## `RaporSorguDVO`
 
@@ -2560,7 +2560,7 @@ Domain: `hasta-kabul` · Direction: `shared` · Status: `reviewed` · Source ref
 | `hastaAdres` | string |  | — |  | Patient address (s.167). Synthetic placeholders only. |
 | `kurumSevkTalepNo` | string |  | — |  | Request number printed on the "e-MALULIYET SEVK FORMU" issued by the provincial directorate / social security centre (s.167) |
 | `maluliyetSevkTarihi` | date |  | — |  | Referral date printed on the "e-MALULIYET SEVK FORMU" issued by the provincial directorate / social security centre (s.167); the table prints String without a length |
-| `ekdsYontemGerekce` | enum |  | ekds-yontem-gerekce |  | EKDS verification method justification codes; Integer[] in the guide, modeled as an array of ekds-yontem-gerekce codes (s.167, changelog s.13). |
+| `ekdsYontemGerekce` | enum |  | ekds-yontem-gerekce |  | EKDS verification method justification codes (s.167, changelog s.13). The guide prints the column as Integer[] - a list of codes - while this registry carries one ekds-yontem-gerekce code: an array cannot bind an enum, so the cardinality stays open until a WSDL settles it. |
 
 ## `TakipFormuAliskanlikDVO`
 
@@ -2577,7 +2577,7 @@ Domain: `takip-formu` · Direction: `input` · Status: `reviewed` · Source refs
 | Field | Type | Required | Enum ref | Sensitive | Description |
 | --- | --- | --- | --- | --- | --- |
 | `bireyselEgitimSayisi` | integer |  | — |  | Individual DM education count (s.319). |
-| `grupEgitimSayisi` | integer |  | — |  | Group DM education count (s.319). |
+| `grupEgitimiSayisi` | integer |  | — |  | Group DM education count (s.319). The guide prints the parameter as "grupEgitimiSayisi"; the registry had dropped an "i" until the attribute audit (v0.17.0). |
 | `dmEgitimiAlmisMi` | enum |  | evet-hayir |  | E/H (s.319). |
 
 ## `TakipFormuDoktorBilgisiDVO`
@@ -2841,7 +2841,7 @@ Domain: `yardimci-islemler` · Direction: `output` · Status: `reviewed` · Sour
 | `yatakKodu` | string |  | — |  | Bed code (s.300). |
 | `turu` | enum |  | yatak-turu |  | Adult / neonatal / palliative (s.300). |
 | `tescilTuru` | enum |  | tescil-turu |  | Registration state (s.300). |
-| `seviye` | enum |  | yatak-seviyesi |  | Intensive-care level (s.301). |
+| `seviye` | enum |  | yatak-seviyesi |  | Intensive-care level (s.301). Guide prints this name as "Seviye" (capital S, Tablo 4.5.13.c); the registry keeps the lowercase spelling. |
 | `gecerlilikBaslangicTarihi` | string |  | — |  | Validity start date (s.301). |
 | `gecerlilikBitisTarihi` | string |  | — |  | Validity end date (s.301). |
 
@@ -2918,8 +2918,8 @@ Domain: `hasta-kabul` · Direction: `output` · Status: `reviewed` · Source ref
 
 | Field | Type | Required | Enum ref | Sensitive | Description |
 | --- | --- | --- | --- | --- | --- |
-| `yesilKartliHastaSevkBilgileriDVO` | array |  | — |  | Green-card patient referral rows as YesilKartliHastaSevkBilgileriDVO (Tablo 4.1.12.c, s.176) |
-| `hastaBilgileriDVO` | object |  | — |  | Patient information (HastaBilgileriDVO, Tablo 4.1.1.c, s.176) |
+| `yesilKartliHastaSevkBilgileriDVO` | array |  | — |  | Green-card patient referral rows as YesilKartliHastaSevkBilgileriDVO (Tablo 4.1.12.c, s.176). Tablo 4.1.12.b prints no parameter name for this column: its name cell carries the type with its brackets ("YesilKartliHastaSevkBilgileriDVO[]Bkz. Tablo 4.1.11.c") and its type cell says String - the brackets and the reference decide. Guide prints this name as "YesilKartliHastaSevkBilgileriDVO" (capital Y); the registry keeps its lowercase yesilKart family. |
+| `hastaBilgileriDVO` | object |  | — |  | Patient information (HastaBilgileriDVO, Tablo 4.1.1.c, s.176). Tablo 4.1.12.b prints no parameter name for this column: its name cell carries the type ("HastaBilgileriDVO Bkz. Tablo 4.1.1.c") and its type cell says String - the reference decides. Guide prints this name as "HastaBilgileriDVO" (capital H); the registry keeps its lowercase hastaBilgileri family. |
 | `sonucKodu` | string |  | — |  | Result code; 0000 means success, any other value is an error (s.176) |
 | `sonucMesaji` | string |  | — |  | Human-readable result message accompanying the result code (s.176) |
 

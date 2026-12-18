@@ -6,7 +6,76 @@ Format: [Keep a Changelog](https://keepachangelog.com); versioning: SemVer
 
 ## [Unreleased]
 
-_Nothing yet — v0.16.0 scope is complete._
+_Nothing yet — v0.17.0 scope is complete._
+
+## [0.17.0] — 2026-12-18
+
+Seventeenth release: **the attribute audit.** The field audit (G63) could
+only tell that a column was missing; whether a registered column carried the
+right name, type, length and required flag had been checked by hand, and
+only for the §4.3 tables. This release reads those four cells of every
+guide table and compares them with the registry — 1,365 of the 1,377
+registered fields (99%) — and corrects what the comparison found. Each
+correction was checked against the guide text and the rendered page.
+
+### Added
+
+- `tools/extract/audit-attributes.mjs` — the registry-wide attribute audit.
+  Its row parser (`tools/extract/lib/table-rows.mjs`, 37 unit tests) reads
+  what the PDF text does to a table: names wrapped onto the next line or
+  cut before their suffix, type cells split across tokens ("DisBilgisiDVO[
+  ]", "String [] array") or run into the neighbouring cell ("taString"),
+  required columns printed before or after the description, and the guide's
+  own slips ("Strign", "İntager", "Date"). A DVO printed in several tables
+  is judged on all of them. The 20 hits reviewed in this release stay
+  listed in the script with their reasons, so a re-run reports only what is
+  new — the current run is clean.
+- The field audit (`audit-fields.mjs`) uses the same name resolution. Of the
+  30 candidates it reported for v0.16.0, 13 were artifacts: six came from
+  captions resolved to the wrong DVO (the signed-report response among
+  them), one from a date-led description line that ended a table early, and
+  six were wrapped or cut names. 17 candidates remain in 10 tables.
+
+### Fixed
+
+- **Three lengths** — `ProvizyonCevapDVO.sonucKodu` is String(4) (Tablo
+  4.1.1.b), `MajistralHamMaddeDVO.hamMaddeBirimi` is String(1) (Tablo
+  4.2.1.f.1.1), and `HizmetDVO.odemeSorguDurum` carries no length (the
+  guide prints N/A, Tablo 4.2.2.c).
+- **Four required flags.** `RaporSorguCevapDVO.raporBilgileri` and
+  `ImzaliRaporDVO.maluliyetRaporu` / `engellilikRaporu` are **required**:
+  Tablo 4.9.7 marks them Evet, the only print of these tables that does.
+  `AnalikRaporDVO.isKontTarihi` is **optional** — the guide marks it
+  "hayır" and makes it mandatory only while the hospital stay continues
+  (`yatisDevam` H), now carried as its condition (Tablo 4.4.1.f).
+- `ImzaliRaporDVO` no longer describes its three report objects as
+  "deferred": all three are registered.
+
+### Changed
+
+- **Two parameter names change on the wire** — use the guide's spelling:
+  - `MajistralHamMaddeDVO.majistralHamMaddeKodu` is **`majistralHamMadde`**.
+    The guide's parameter is `majistralHamMadde`; "kodu" belongs to its
+    plain-language column ("Majistral Ham madde kodu", Tablo 4.2.1.f.1.1,
+    s.201) and had been appended to the name.
+  - `TakipFormuDiabetEgitimiDVO.grupEgitimSayisi` is
+    **`grupEgitimiSayisi`** (Tablo 4.6.1.f, s.319); the registry had dropped
+    an "i".
+- Fourteen fields the guide prints in another case or with a Turkish letter
+  (`Euroscore`, `Seviye`, `Tanilar`, `SaglikKuruluRaporTarihi`,
+  `klinikTanı`, `periferikSensoryalNöropati`, `İnsulinPompasi`,
+  `BKDSDogrulamaDetayDVO`, `EKDSBelgeGerekenTakipDVO`, and the two names
+  Tablo 4.1.12.b prints as a type and the `Üyeler` of Tablo 4.9.1.c) keep
+  the registry's ASCII camelCase; each description now says what the guide
+  prints. Whether the fourteen should follow `TakipDVO.HastaBilgileri` (kept
+  verbatim in v0.15.0) is left to a WSDL — see the page map, section E.
+- `ekdsYontemGerekce` (ProvizyonGirisDVO, TakipDVO): the description no
+  longer calls the field "an array of codes" — the registry carries one
+  code while the guide prints `Integer[]`; the cardinality is open.
+- A blank Gerekli cell is not treated as "Hayır": twelve required fields
+  stand on rows the guide leaves unflagged (among them `takipNo` in Tablo
+  4.2.1.a, which no request can do without). The audit lists them; nothing
+  was changed on a blank.
 
 ## [0.16.0] — 2026-12-11
 

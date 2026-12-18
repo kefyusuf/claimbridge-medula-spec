@@ -221,7 +221,7 @@ describe("rapor branch composites (G43c, guide s.257-278)", () => {
     );
     expect(
       String(field("isgoremezlik-rapor-ek-dvo", "tanilar")["description"]),
-    ).toContain("capitalized");
+    ).toContain('Guide prints this name as "Tanilar"');
   });
 
   it("registers the ten new code-list enums", () => {
