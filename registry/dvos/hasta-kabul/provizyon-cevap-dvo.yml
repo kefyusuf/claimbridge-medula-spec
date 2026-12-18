@@ -19,8 +19,10 @@ fields:
     type: string
     enumRef: null
     required: true
-    length: null
-    description: Result code; 0000 means success, any other value is an error.
+    length: 4
+    description: >-
+      Result code; 0000 means success, any other value is an error. The
+      guide prints the length 4 (Tablo 4.1.1.b, s.161).
     sensitive: false
     syntheticOnlyRecommended: false
     sourceRefs:

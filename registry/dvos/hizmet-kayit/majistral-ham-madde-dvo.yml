@@ -29,14 +29,20 @@ fields:
     introducedIn: "0.2.0"
     deprecatedIn: null
 
-  - name: majistralHamMaddeKodu
+  - name: majistralHamMadde
     displayName: Majistral Ham Madde Kodu
     type: enum
     enumRef: majistral-ham-madde
     codeSystem: null
     required: true
     length: null
-    description: Raw-material code (guide declares Integer; semantically a coded value) - codes 1-620 in the majistral-ham-madde registry enum (s.201)
+    description: >-
+      Raw-material code (guide declares int; semantically a coded value) -
+      codes 1-620 in the majistral-ham-madde registry enum (s.201). The
+      parameter is "majistralHamMadde"; "kodu" belongs to the guide's
+      plain-language column ("Majistral Ham madde kodu", Tablo 4.2.1.f.1.1)
+      - the registry had appended it to the name until the attribute audit
+      (v0.17.0).
     sensitive: false
     syntheticOnlyRecommended: false
     sourceRefs:
@@ -74,7 +80,7 @@ fields:
     enumRef: ham-madde-birimi
     codeSystem: null
     required: true
-    length: null
+    length: 1
     description: Raw-material unit - 1 Gram / 2 Miligram (s.201)
     sensitive: false
     syntheticOnlyRecommended: false

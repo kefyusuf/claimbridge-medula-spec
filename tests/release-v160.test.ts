@@ -4,28 +4,26 @@ import { describe, expect, it } from "vitest";
 
 const root = resolve(import.meta.dirname, "..");
 
-describe("release v0.16.0 (Group 65)", () => {
-  it("bumps SPEC_VERSION and package.json to 0.16.0", () => {
+describe("release v0.16.0 (Group 65, superseded by v0.17.0)", () => {
+  it("keeps the pre-0.17.0 version history coherent (release superseded)", () => {
     const specVersion = readFileSync(
       resolve(root, "SPEC_VERSION"),
       "utf8",
     ).trim();
-    expect(specVersion).toBe("0.16.0");
+    expect(specVersion).toBe("0.17.0");
     const pkg = JSON.parse(
       readFileSync(resolve(root, "package.json"), "utf8"),
     ) as { version: string };
-    expect(pkg.version).toBe("0.16.0");
+    expect(pkg.version).toBe("0.17.0");
   });
 
-  it("bumps CITATION.cff to 0.16.0", () => {
-    const citation = readFileSync(resolve(root, "CITATION.cff"), "utf8");
-    expect(citation).toContain("version: 0.16.0");
-    expect(citation).toContain('date-released: "2026-12-11"');
+  it("keeps the 0.16.0 release date in CITATION history", () => {
+    const changelog = readFileSync(resolve(root, "CHANGELOG.md"), "utf8");
+    expect(changelog).toContain("## [0.16.0] — 2026-12-11");
   });
 
   it("records the 0.16.0 release and the removal in the changelog", () => {
     const changelog = readFileSync(resolve(root, "CHANGELOG.md"), "utf8");
-    expect(changelog).toContain("## [0.16.0] — 2026-12-11");
     expect(changelog).toContain("FaturaCevapDVO");
     expect(changelog).toContain("FaturaHataDVO");
     // A removed registry entity is announced, never dropped silently.
@@ -40,7 +38,7 @@ describe("release v0.16.0 (Group 65)", () => {
         "utf8",
       ),
     ) as { specVersion: string; methods: unknown[]; dvos: unknown[] };
-    expect(bundle.specVersion).toBe("0.16.0");
+    expect(bundle.specVersion).toBe("0.17.0");
     expect(bundle.methods).toHaveLength(77);
     // Three invoice row DVOs registered, one placeholder dropped.
     expect(bundle.dvos).toHaveLength(227);

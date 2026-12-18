@@ -64,9 +64,12 @@ fields:
     type: string
     enumRef: null
     codeSystem: null
-    required: true
+    required: false
     length: 10
-    description: Return-to-work or control date, "dd.mm.yyyy" (s.260).
+    description: >-
+      Return-to-work or control date, "dd.mm.yyyy" (s.259). The guide marks
+      it "hayır" and makes it mandatory only while the hospital stay
+      continues (yatisDevam H).
     sensitive: false
     syntheticOnlyRecommended: false
     sourceRefs:
@@ -75,7 +78,9 @@ fields:
         guideVersion: 3.1.1
         page: 260
         confidence: extracted
-    conditionalRequired: []
+    conditionalRequired:
+      - condition: yatisDevam is H - the hospital stay continues
+        note: guide - "Yatış devam H ise zorunlu alan" (Tablo 4.4.1.f, s.259)
     introducedIn: 0.5.0
     deprecatedIn: null
   - name: hastaneYatisTarihi

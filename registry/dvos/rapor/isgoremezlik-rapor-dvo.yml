@@ -161,7 +161,10 @@ fields:
     codeSystem: null
     required: false
     length: 20
-    description: Health-board report date (s.255; parameter name row-wrapped in the guide).
+    description: >-
+      Health-board report date (s.255; parameter name row-wrapped in the
+      guide). Guide prints this name as "SaglikKuruluRaporTarihi" (capital
+      S, Tablo 4.4.1.c); the registry keeps the lowercase spelling.
     sensitive: false
     syntheticOnlyRecommended: false
     sourceRefs:

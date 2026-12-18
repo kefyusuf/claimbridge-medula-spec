@@ -145,7 +145,7 @@ describe("takip formu service (G45a, guide s.310-321)", () => {
     ).toBe(true);
     expect(
       field("diabet-takip-formu-kayit-dvo", "insulinPompasi")["description"],
-    ).toContain("Turkish capital İ");
+    ).toContain('Guide prints this name as "İnsulinPompasi"');
     expect(
       (
         field("diabet-takip-formu-kayit-dvo", "insulinPompasiVerTarihi")[

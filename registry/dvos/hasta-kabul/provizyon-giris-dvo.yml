@@ -559,7 +559,11 @@ fields:
     codeSystem: null
     required: false
     length: null
-    description: EKDS verification method justification codes; Integer[] in the guide, modeled as an array of ekds-yontem-gerekce codes (s.167, changelog s.13).
+    description: >-
+      EKDS verification method justification codes (s.160, changelog s.13).
+      The guide prints the column as Integer[] - a list of codes - while
+      this registry carries one ekds-yontem-gerekce code: an array cannot
+      bind an enum, so the cardinality stays open until a WSDL settles it.
     sensitive: false
     syntheticOnlyRecommended: false
     sourceRefs:

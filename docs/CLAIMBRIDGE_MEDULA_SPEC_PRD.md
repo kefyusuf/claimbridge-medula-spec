@@ -1761,6 +1761,22 @@ No real patient/credential data exists.
         during tests. 30 candidates left in 18 tables. v0.16.0 RELEASED.
         Registry: 9 services, 77 methods, 227 DVOs, 81 enums, 7 rule
         files, 9 scenarios, 429/429 tests (73 suites). -->
+   <!-- G66 + RELEASE (2026-12-18): the attribute audit — the name, type,
+        length and required cells of every guide table read and compared
+        with the registry (1,365 of 1,377 fields, 99%). Nine findings,
+        each checked against the page: three lengths (sonucKodu 4,
+        hamMaddeBirimi 1, odemeSorguDurum none), four required flags
+        (raporBilgileri, maluliyetRaporu and engellilikRaporu required;
+        isKontTarihi optional and conditional) and two parameter names
+        (majistralHamMadde — "kodu" belongs to the plain-language column —
+        and grupEgitimiSayisi). Fourteen names the guide prints in another
+        case or with a Turkish letter keep the registry's ASCII camelCase
+        and say so; a blank Gerekli cell is reported, never read as Hayır.
+        The field audit moved onto the same name resolution: 17 candidates
+        left in 10 tables. Open decisions (wire names, the EKDS reason
+        cardinality) are in the page map, section E. v0.17.0 RELEASED.
+        Registry: 9 services, 77 methods, 227 DVOs, 81 enums, 7 rule
+        files, 9 scenarios, 481/481 tests (76 suites). -->
 5. Add codegen prototype for TypeScript types.
 
 ### v0.4

@@ -302,7 +302,10 @@ fields:
     codeSystem: null
     required: false
     length: 255
-    description: Clinical diagnosis (s.265; parameter name row-wrapped in the guide).
+    description: >-
+      Clinical diagnosis (s.265; parameter name row-wrapped in the guide).
+      Guide prints this name as "klinikTanı" with a dotless ı (Tablo
+      4.4.1.k); the registry carries the ASCII spelling.
     sensitive: false
     syntheticOnlyRecommended: false
     sourceRefs:
