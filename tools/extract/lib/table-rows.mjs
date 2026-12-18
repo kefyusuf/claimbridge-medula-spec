@@ -4,8 +4,8 @@
  * writes a file - the callers hand over the line stream and take back rows.
  *
  * Heuristic by design. The PDF text wraps and scrambles cells across lines,
- * so a row is only read when its first token is a registered field name of
- * the table's DVO; everything else (code lists, notes, wrapped description
+ * so a row is only read when its first token names a registered field of the
+ * table's DVO; everything else (code lists, notes, wrapped description
  * cells) is skipped. Every hit of an audit built on this is a candidate for
  * review against the cited page, not a finding.
  */
@@ -26,6 +26,10 @@ const normalize = (token) =>
     .replace(/İ/g, "I")
     .replace(/\u0307/g, "");
 const letters = (token) => normalize(token).toLowerCase();
+// Matching a printed name to a registry name ignores case and folds the
+// Turkish letters the guide prints in some names ("Üyeler" / "uyeler").
+const TURKISH = { ü: "u", ö: "o", ş: "s", ı: "i", ğ: "g", ç: "c" };
+const fold = (token) => letters(token).replace(/[üöşığç]/g, (c) => TURKISH[c]);
 
 // The guide's type words, with its own slips ("Strign", "İntager").
 const KEYWORDS = [
@@ -68,13 +72,13 @@ const keywordOf = (token) => {
   );
 };
 
-// `names` holds lowercased field names of the table's DVO.
+// `names` holds the folded field names of the table's DVO.
 const isTypeToken = (token, names = NO_NAMES) =>
   keywordOf(token) !== null ||
   DVO_NAME.test(baseOf(token)) ||
   (CUT_DVO.test(token) &&
     token.length >= MIN_CUT_LENGTH &&
-    !names.has(letters(token)));
+    !names.has(fold(token)));
 
 const FAMILY = {
   string: "string",
@@ -95,7 +99,7 @@ const FAMILY = {
 // a PascalCase name, or a registered name the guide prints in plain
 // lowercase ("tarih").
 const looksLikeName = (token, names) =>
-  names.has(letters(token)) ||
+  names.has(fold(token)) ||
   (/^[a-z][A-Za-z0-9_]*$/.test(token) && /[A-Z0-9_]/.test(token.slice(1))) ||
   (/^[A-Z][a-z0-9]+(?:[A-Z][A-Za-z0-9_]*)+$/.test(token) &&
     !isTypeToken(token, names));
@@ -230,8 +234,10 @@ export function readAttributeCells(
     } else if (scalarToken) {
       const k = keywordOf(scalarToken);
       const bare = stripBrackets(scalarToken);
+      // "String Array" is the guide's two-word print of an array.
+      const plural = bracket || arrayWord !== undefined;
       row.type = bare.slice(bare.length - k.length);
-      row.family = bracket
+      row.family = plural
         ? FAMILY[k] === "string"
           ? "string[]"
           : FAMILY[k] === "integer"
@@ -276,7 +282,7 @@ export function readAttributeCells(
 /**
  * Reads one parameter row ({ name, type, family, itemType?, length,
  * required }), or null for lines that are not parameter rows. `names` holds
- * the field names of the table's DVO, lowercased.
+ * the folded field names of the table's DVO.
  */
 export function parseAttributeRow(
   text,
@@ -292,49 +298,152 @@ export function parseAttributeRow(
 
 // A wrapped parameter name: its tail opens the next line ("...EdilenTak" /
 // "ipTipi", "...EdilenBra" / "ns Kodu"), whatever the case of the tail.
-const TAIL = /^[\p{Lu}\p{Ll}]{1,16}$/u;
+const TAIL = /^[\p{Lu}\p{Ll}]{1,16}[\[\]]*$/u;
+// A parameter name cell: a letter, then letters, digits, underscores.
+const NAME_CELL = /^\p{L}[\p{L}\p{N}_[\]]*$/u;
+// A cell that can only be a type ("TakipBilgisiListDVO[]").
+const DVO_CELL = /^[A-Z][A-Za-z0-9]*DVO[\[\]]*$/;
+const NEAR_MIN_LENGTH = 8;
+const PLAIN_WORD = /^[A-Z]?[a-zçğıöşü]{1,6}$/;
+
+// Edit distance, for a printed name that is a near miss of a registry name.
+const distance = (a, b) => {
+  const row = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    let previous = row[0];
+    row[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const old = row[j];
+      row[j] = Math.min(
+        row[j] + 1,
+        row[j - 1] + 1,
+        previous + (a[i - 1] === b[j - 1] ? 0 : 1),
+      );
+      previous = old;
+    }
+  }
+  return row[b.length];
+};
+
+/**
+ * Matches a printed parameter name to the registered fields of a table:
+ * exactly; else uniquely, ignoring case and Turkish letters; else as the
+// tail of a name whose head the PDF lost ("no" → "raporNo"); else as a
+ * near miss of one registry name. printedAs is set when the print differs
+ * in spelling or case - a lost head is a print artifact, not a difference.
+ */
+function nameMatcher(fieldNames) {
+  const fields = [...fieldNames];
+  const exact = new Set(fields);
+  const byFold = new Map();
+  for (const field of fields) {
+    byFold.set(fold(field), [...(byFold.get(fold(field)) ?? []), field]);
+  }
+  const unique = (candidates) =>
+    candidates.length === 1 ? candidates[0] : null;
+  return {
+    fields,
+    folded: byFold,
+    match(printed) {
+      const bare = stripBrackets(printed);
+      if (exact.has(bare)) return { name: bare, printedAs: undefined };
+      const folded = unique(byFold.get(fold(bare)) ?? []);
+      if (folded) return { name: folded, printedAs: bare };
+      // Only a plain short word can be a lost head ("no", "Turu"); a
+      // camelCase token is another column ("islemKodu").
+      const headless = PLAIN_WORD.test(bare)
+        ? unique(
+            fields.filter(
+              (f) => f.length > bare.length && fold(f).endsWith(fold(bare)),
+            ),
+          )
+        : null;
+      if (headless) {
+        return { name: headless, printedAs: undefined };
+      }
+      return null;
+    },
+    // A print one or two edits away from a single registry name ("grupEgitimiSayisi"
+    // / "grupEgitimSayisi"); a fragment of a longer name is a wrap, not a miss.
+    near(printed) {
+      const bare = stripBrackets(printed);
+      if (bare.length < NEAR_MIN_LENGTH) return null;
+      const near = unique(
+        fields.filter(
+          (f) =>
+            f.length >= NEAR_MIN_LENGTH &&
+            !f.startsWith(bare) &&
+            distance(bare, f) <=
+              (Math.min(bare.length, f.length) <= 12 ? 1 : 2),
+        ),
+      );
+      return near ? { name: near, printedAs: bare } : null;
+    },
+  };
+}
 
 /**
  * Reads every row of one table that names a registered field of
- * `fieldNames`, rejoins a parameter name the PDF wrapped onto the next
- * line (printedAs carries the rejoined print when its case differs from
- * the registry name), and - in tables that print the description before
- * the required column - takes the flag from the wrapped description line.
+ * `fieldNames`. Handles what the PDF text does to a name cell - wrapped
+ * onto the next line, its head lost, printed after its type cell, printed
+ * twice (the registry carries the second occurrence under a name that
+ * extends the first) - and, in tables that print the description before
+ * the required column, takes the flag from the wrapped description line.
+ * printedAs carries the print when its spelling or case differs from the
+ * registry name.
  */
 export function tableAttributes(table, fieldNames) {
   const order = columnOrderOf((table.header ?? []).join(" "));
-  const registryName = new Map([...fieldNames].map((f) => [letters(f), f]));
+  const matcher = nameMatcher(fieldNames);
+  const names = matcher.folded;
   const lines = table.rows;
   const rows = [];
+  const read = new Set();
   let rewrapped = 0;
   for (let i = 0; i < lines.length; i++) {
     const page = lines[i].page;
-    const tokens = tokensOf(lines[i].text);
+    let tokens = tokensOf(lines[i].text);
+    if (!tokens[0] || !NAME_CELL.test(tokens[0])) continue;
+    // The type cell printed before the name cell ("TakipBilgisiListDVO[]"
+    // "takipBilgisiListDVO Integer N/A").
+    if (DVO_CELL.test(tokens[0]) && tokens[1] && matcher.match(tokens[1])) {
+      tokens = [tokens[1], tokens[0], ...tokens.slice(2)];
+    }
     const first = tokens[0];
-    if (!first || !/^[A-Za-z][A-Za-z0-9_]*$/.test(first)) continue;
-    let printed = registryName.has(letters(first)) ? first : null;
+    let hit = matcher.match(first);
     let wrapped = 0;
-    if (!printed) {
+    if (!hit) {
       const rest = tokensOf(lines[i + 1]?.text ?? "");
-      const tail = rest[0] ?? "";
+      // The tail can carry the type's brackets and the next cell's first
+      // word ("gileriDVO[]Bkz.").
+      const tail = (rest[0] ?? "").replace(/\].*$/, "]");
       if (TAIL.test(tail)) {
         const two = `${first}${tail}`;
         const three = rest[1] && TAIL.test(rest[1]) ? `${two}${rest[1]}` : null;
-        printed =
-          [two, three].find(
-            (c) => c !== null && registryName.has(letters(c)),
-          ) ?? null;
-        if (printed) wrapped = 1;
+        const joined = [two, three].find((c) => c !== null && matcher.match(c));
+        hit = joined ? matcher.match(joined) : null;
+        if (hit) wrapped = 1;
       }
+      if (!hit) hit = matcher.near(first);
     }
-    if (!printed) continue;
-    const cells = readAttributeCells(tokens.slice(1), order, registryName);
+    if (!hit) continue;
+    if (read.has(hit.name)) {
+      // Printed twice: the registry carries the second occurrence under a
+      // name that extends the first ("adres" / "adresDetay").
+      const second = matcher.fields.filter(
+        (f) => f !== hit.name && f.startsWith(hit.name),
+      );
+      if (second.length !== 1 || read.has(second[0])) continue;
+      hit = { name: second[0], printedAs: undefined };
+    }
+    const cells = readAttributeCells(tokens.slice(1), order, names);
     if (!cells) continue;
+    read.add(hit.name);
     i += wrapped;
     if (wrapped) rewrapped += 1;
     if (order === "required-last" && cells.required === undefined) {
       const next = lines[i + 1];
-      if (next && parseAttributeRow(next.text, "none", registryName) === null) {
+      if (next && parseAttributeRow(next.text, "none", names) === null) {
         const flag = flagOf(tokensOf(next.text).at(-1));
         if (flag !== undefined) {
           cells.required = flag;
@@ -342,11 +451,10 @@ export function tableAttributes(table, fieldNames) {
         }
       }
     }
-    const name = registryName.get(letters(printed));
     rows.push({
       ...cells,
-      name,
-      ...(printed === name ? {} : { printedAs: printed }),
+      name: hit.name,
+      ...(hit.printedAs === undefined ? {} : { printedAs: hit.printedAs }),
       page,
     });
   }
@@ -371,12 +479,17 @@ const TEXT_TYPES = ["string", "date", "enum"];
 
 /**
  * Compares one registry field with the row read for it. Returns the
- * differing attributes ({ attribute, guide, registry, explained? }); a
- * required column the registry models as conditional is marked explained,
- * not wrong. What the guide did not print is not judged.
+ * differing attributes ({ attribute, guide, registry, explained? }): the
+ * printed name when it differs from the registry name, the type, the
+ * length and the required flag. A required column the registry models as
+ * conditional is marked explained, not wrong. What the guide did not print
+ * is not judged.
  */
 export function diffAttributes(field, row) {
   const diffs = [];
+  if (row.printedAs !== undefined && row.printedAs !== row.name) {
+    diffs.push({ attribute: "name", guide: row.printedAs, registry: row.name });
+  }
   const accepted = ACCEPTED_TYPES[row.family];
   if (accepted && !accepted.includes(field.type)) {
     diffs.push({ attribute: "type", guide: row.type, registry: field.type });

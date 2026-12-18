@@ -599,7 +599,32 @@ describe("guide table row parser (Group 66)", () => {
       family: undefined,
       required: true,
     });
-    expect(parseAttributeRow("uyariMesaji Uyarı Mesajı")).toBeNull();
+    // A flag cell the guide left blank is read as such, not as a flag.
+    expect(parseAttributeRow("uyariMesaji Uyarı Mesajı")).toMatchObject({
+      name: "uyariMesaji",
+      family: undefined,
+      required: undefined,
+      flagMissing: true,
+    });
+    expect(parseAttributeRow("aciklama Açıklama Açıklama", "none")).toBeNull();
+  });
+
+  it("marks a typed row whose flag cell the guide left blank", () => {
+    expect(
+      parseAttributeRow("turu Rapor Türü Integer 1-Tedavi Raporu"),
+    ).toMatchObject({
+      name: "turu",
+      family: "integer",
+      required: undefined,
+      flagMissing: true,
+    });
+    // A table without the column has no blank to report.
+    expect(
+      parseAttributeRow(
+        "kapsamTuru Kapsam Türü Integer N/A Müstehaklık Kapsam Türü bilgileri",
+        "none",
+      ),
+    ).not.toHaveProperty("flagMissing");
   });
 
   it("rejoins wrapped names whatever the case of the tail", () => {
@@ -638,7 +663,7 @@ describe("guide table row parser (Group 66)", () => {
 
   it("keeps two fields that differ only by case apart", () => {
     const table = {
-      header: ["Parametre Adı Açık Adı Tipi Uzunluk Açıklama"],
+      header: ["Parametre Adı Açık Adı Tipi Uzunluk Gerekli mi? Açıklama"],
       rows: [
         {
           text: "baglibulunanbirim Bağlı Bulunan Birim String Kişinin bağlı bulunduğu birim",
@@ -712,7 +737,7 @@ describe("guide table row parser (Group 66)", () => {
       tableAttributes(table, ["raporNo", "raporTarih", "raporTuru"]),
     ).toMatchObject({
       rows: [
-        { name: "raporNo", length: 20, required: true, printedAs: undefined },
+        { name: "raporNo", length: 20, required: true },
         { name: "raporTarih", length: 10, required: true },
         { name: "raporTuru", length: 1, required: true },
       ],
@@ -761,6 +786,22 @@ describe("guide table row parser (Group 66)", () => {
     });
   });
 
+  it("reports a required field whose flag cell the guide left blank", () => {
+    const blank = {
+      name: "uyariMesaji",
+      type: undefined,
+      family: undefined,
+      required: undefined,
+      flagMissing: true,
+    };
+    expect(diffAttributes({ type: "string", required: true }, blank)).toEqual([
+      { attribute: "required", guide: "(blank)", registry: true },
+    ]);
+    expect(diffAttributes({ type: "string", required: false }, blank)).toEqual(
+      [],
+    );
+  });
+
   it("reports a printed name that differs from the registry name", () => {
     expect(
       diffAttributes(
@@ -805,6 +846,40 @@ describe("guide table row parser (Group 66)", () => {
     ]);
     expect(SECTION.test("4.2.2 hizmetOku Metodu")).toBe(true);
     expect(SECTION.test("01.10.2014 ve sonrası kodsuz malzeme")).toBe(false);
+  });
+  it("reads the guide's two-word array type", () => {
+    expect(
+      parseAttributeRow(
+        "islemSiraNumaralari İşlem Sıra Numaraları String Array N/A Hayır İslemSiraNo’ ları üzerinden sadece belirlenen",
+      ),
+    ).toEqual({
+      name: "islemSiraNumaralari",
+      type: "String",
+      family: "string[]",
+      length: null,
+      required: false,
+    });
+  });
+
+  it("does not take another column for a lost name head", () => {
+    // The response table prints an "islemKodu" column the registry lacks;
+    // it is not the head of "yeniIslemKodu".
+    const table = {
+      header: ["Parametre Adı Açık Adı Tipi Uzunluk Açıklama"],
+      rows: [
+        {
+          text: "islemKodu Sut İşlem Kodu String N/A Planlanan işleme ait Sut işlem kodu",
+          page: 184,
+        },
+        {
+          text: "yeniIslemKodu Yeni (Değiştirilen) Sut String 10 Planlanan işleme ait Yeni (Değiştirilen) Sut işlem kodu",
+          page: 184,
+        },
+      ],
+    };
+    expect(tableAttributes(table, ["yeniIslemKodu"])).toMatchObject({
+      rows: [{ name: "yeniIslemKodu", length: 10 }],
+    });
   });
 });
 
