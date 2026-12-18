@@ -21,14 +21,17 @@ fields:
     conditionalRequired: []
     introducedIn: 0.5.0
     deprecatedIn: null
-  - name: grupEgitimSayisi
+  - name: grupEgitimiSayisi
     displayName: Grup Egitim Sayisi
     type: integer
     enumRef: null
     codeSystem: null
     required: true
     length: null
-    description: Group DM education count (s.319).
+    description: >-
+      Group DM education count (s.319). The guide prints the parameter as
+      "grupEgitimiSayisi"; the registry had dropped an "i" until the
+      attribute audit (v0.17.0).
     sensitive: false
     syntheticOnlyRecommended: false
     sourceRefs:

@@ -230,7 +230,10 @@ fields:
     codeSystem: null
     required: true
     length: 1
-    description: Euroscore risk code (s.191); codes 0-3 in the euroscore registry enum.
+    description: >-
+      Euroscore risk code (s.191); codes 0-3 in the euroscore registry enum.
+      Guide prints this name as "Euroscore" (capital E, Tablo 4.2.1.c); the
+      registry keeps the lowercase spelling.
     sensitive: false
     syntheticOnlyRecommended: false
     sourceRefs:

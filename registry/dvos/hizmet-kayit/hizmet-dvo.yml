@@ -270,8 +270,10 @@ fields:
     enumRef: odeme-sorgu-durum
     codeSystem: null
     required: false
-    length: 1
-    description: Payment-inquiry state of the registered services (s.238); codes 0-6 and X.
+    length: null
+    description: >-
+      Payment-inquiry state of the registered services (s.238); codes 0-6
+      and X. The guide prints no length for the column (N/A, Tablo 4.2.2.c).
     sensitive: false
     syntheticOnlyRecommended: false
     sourceRefs:

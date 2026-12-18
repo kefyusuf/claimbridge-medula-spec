@@ -750,7 +750,10 @@ fields:
     codeSystem: null
     required: true
     length: 1
-    description: V/Y/B (s.313).
+    description: >-
+      V/Y/B (s.313). Guide prints this name as
+      "periferikSensoryalNöropati" with an ö (Tablo 4.6.1.d); the registry
+      carries the ASCII spelling.
     sensitive: false
     syntheticOnlyRecommended: false
     sourceRefs:
@@ -864,7 +867,10 @@ fields:
     codeSystem: null
     required: true
     length: 1
-    description: Pump presence; the guide's parameter name carries the Turkish capital İ (İnsulinPompasi) — preserved verbatim (s.314).
+    description: >-
+      Pump presence (s.314). Guide prints this name as "İnsulinPompasi"
+      with a capital İ (Tablo 4.6.1.d); the registry carries the ASCII
+      camelCase spelling.
     sensitive: false
     syntheticOnlyRecommended: false
     sourceRefs:

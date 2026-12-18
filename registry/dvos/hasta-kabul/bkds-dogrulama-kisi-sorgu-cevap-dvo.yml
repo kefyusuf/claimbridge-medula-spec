@@ -16,7 +16,11 @@ fields:
     enumRef: null
     required: false
     length: null
-    description: Verification records (BKDSDogrulamaDetayDVO[], Tablo 4.1.21.c), expanded as a registry entity (s.186)
+    description: >-
+      Verification records (BKDSDogrulamaDetayDVO[], Tablo 4.1.21.c),
+      expanded as a registry entity (s.186). Guide prints this name as
+      "BKDSDogrulamaDetayDVO" (the type, in capitals, in the name column);
+      the registry keeps its camelCase family.
     sensitive: false
     syntheticOnlyRecommended: false
     sourceRefs:

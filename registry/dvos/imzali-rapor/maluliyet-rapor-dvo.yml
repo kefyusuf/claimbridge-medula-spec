@@ -313,7 +313,11 @@ fields:
     codeSystem: null
     required: true
     length: null
-    description: Board members; item shape Tablo 4.9.1.f (ImzaliDoktorBilgisiDVO, this registry) (s.331).
+    description: >-
+      Board members; item shape Tablo 4.9.1.f (ImzaliDoktorBilgisiDVO, this
+      registry) (s.331). Guide prints this name as "Üyeler" - the Turkish
+      word itself, capital Ü; the registry carries the ASCII spelling, wire
+      name to be confirmed against a WSDL.
     sensitive: false
     syntheticOnlyRecommended: false
     sourceRefs:
