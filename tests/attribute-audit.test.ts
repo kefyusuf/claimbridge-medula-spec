@@ -1,0 +1,499 @@
+import { describe, expect, it } from "vitest";
+import {
+  columnOrderOf,
+  diffAttributes,
+  parseAttributeRow,
+  segmentTables,
+  tableAttributes,
+} from "../tools/extract/lib/table-rows.mjs";
+
+// Every row and header text below is copied from guide edition 3.1.1
+// (pages 159-337); descriptions are cut where they wrap.
+describe("guide table row parser (Group 66)", () => {
+  it("reads a required-first input row", () => {
+    expect(
+      parseAttributeRow(
+        "faturaTarihi Fatura Tarihi String 10 Evet Tarih “dd.mm.yyyy” formatında.",
+      ),
+    ).toEqual({
+      name: "faturaTarihi",
+      type: "String",
+      family: "string",
+      length: 10,
+      required: true,
+    });
+  });
+
+  it("leaves the length undefined when the guide prints none", () => {
+    expect(
+      parseAttributeRow(
+        "ktsHbysKodu KTS HBYS Kodu String Evet Yazılım firması KTS kodu",
+      ),
+    ).toEqual({
+      name: "ktsHbysKodu",
+      type: "String",
+      family: "string",
+      length: undefined,
+      required: true,
+    });
+  });
+
+  it("reads N/A and NA as an explicit no-length", () => {
+    expect(
+      parseAttributeRow(
+        "hastaBasvuruNo Hastanın Başvuru String N/A Evet Sağlık tesisi tarafından hastaya verilmiş olan başvuru",
+      ),
+    ).toMatchObject({ name: "hastaBasvuruNo", length: null, required: true });
+    expect(
+      parseAttributeRow(
+        "ilkRaporTakipNo İlk Rapor takip no Long NA Hayır Devamı olarak verilen raporun medula sistemin",
+      ),
+    ).toEqual({
+      name: "ilkRaporTakipNo",
+      type: "Long",
+      family: "integer",
+      length: null,
+      required: false,
+    });
+    expect(
+      parseAttributeRow(
+        "hataliKayitlar Hatalı kayıtlar array FaturaHataDVO[ ] NA Faturanın hatalı olan kayıtlarının döndürüldüğü nesne",
+      ),
+    ).toEqual({
+      name: "hataliKayitlar",
+      type: "array",
+      family: "array",
+      itemType: "FaturaHataDVO",
+      length: null,
+      required: undefined,
+    });
+  });
+
+  it("reads the guide's other integer and decimal prints", () => {
+    expect(
+      parseAttributeRow(
+        "yesilKartSevkEdenTesisKodu Yeşil kartlı hasta sevk int Hayır Yeşil kartlı hasta sevklerinde , özel ve üniversite",
+      ),
+    ).toEqual({
+      name: "yesilKartSevkEdenTesisKodu",
+      type: "int",
+      family: "integer",
+      length: undefined,
+      required: false,
+    });
+    // The guide's own spelling slip ("İntager", Tablo 4.1.2.a).
+    expect(
+      parseAttributeRow(
+        "yeniTedaviTipi Yeni tedavi tipi İntager Hayır Tedavi tipini değiştirmek için ilgili metot çağırıldığında kullanılır.",
+      ),
+    ).toMatchObject({ name: "yeniTedaviTipi", family: "integer", required: false });
+    expect(
+      parseAttributeRow(
+        "ilaveUcret İlave Ücret Double Evet Hastadan alınan ilave fark ücreti",
+      ),
+    ).toMatchObject({ name: "ilaveUcret", family: "decimal", required: true });
+  });
+
+  it("reads composite columns split across tokens", () => {
+    expect(
+      parseAttributeRow(
+        "HastaBilgileri Hastanın GSS sisteminde HastaBilgileriDVO N/A Bkz. Tablo 4.1.1.c",
+      ),
+    ).toEqual({
+      name: "HastaBilgileri",
+      type: "HastaBilgileriDVO",
+      family: "object",
+      length: null,
+      required: undefined,
+    });
+    expect(
+      parseAttributeRow(
+        "disBilgileri Diş Bilgileri array DisBilgisiDVO[ ] N/A Hayır Bkz. Tablo 4.2.1.e",
+      ),
+    ).toEqual({
+      name: "disBilgileri",
+      type: "array",
+      family: "array",
+      itemType: "DisBilgisiDVO",
+      length: null,
+      required: false,
+    });
+    // No "array" keyword: the brackets alone make it an array.
+    expect(
+      parseAttributeRow(
+        "konsultasyonBilgileri Konsültasyon KonsultasyonBilgisiDVO[ ] N/A Hayır Bkz. Tablo 4.2.1.g",
+      ),
+    ).toEqual({
+      name: "konsultasyonBilgileri",
+      type: "KonsultasyonBilgisiDVO",
+      family: "array",
+      length: null,
+      required: false,
+    });
+    expect(
+      parseAttributeRow(
+        "hizmetDetaylari Hizmet Detayları array HizmetDetayDVO[] N/A Evet Bkz. Tablo 4.3.1.c",
+      ),
+    ).toMatchObject({
+      name: "hizmetDetaylari",
+      family: "array",
+      itemType: "HizmetDetayDVO",
+      length: null,
+      required: true,
+    });
+    expect(
+      parseAttributeRow(
+        "isKazasiRaporu İş kazası raporu IsKazasiRaporDVO NA Hayır isGoremezlikRaporTuru 1 ise zorunlu.",
+      ),
+    ).toMatchObject({
+      name: "isKazasiRaporu",
+      family: "object",
+      length: null,
+      required: false,
+    });
+  });
+
+  it("reads scalar arrays, binary columns and the asterisked flag", () => {
+    expect(
+      parseAttributeRow(
+        "cokluOzelDurum Çoklu Özel Durum String[] N/A Hayır Özel durumda gönderilen tekil tüm özel durumlar bu",
+      ),
+    ).toEqual({
+      name: "cokluOzelDurum",
+      type: "String",
+      family: "string[]",
+      length: null,
+      required: false,
+    });
+    expect(
+      parseAttributeRow(
+        "ekdsYontemGerekce EKDS yöntem Gerekçe Integer[] N/A EKDS yöntemi gerekçeleri bu alanda gönderilecektir.",
+      ),
+    ).toEqual({
+      name: "ekdsYontemGerekce",
+      type: "Integer",
+      family: "integer[]",
+      length: null,
+      required: undefined,
+    });
+    expect(
+      parseAttributeRow(
+        "faturaTeslimNo Fatura teslim numarası String [] array N/A Evet Silinecek fatura(lar)ın teslim numarası",
+      ),
+    ).toEqual({
+      name: "faturaTeslimNo",
+      type: "String",
+      family: "string[]",
+      length: null,
+      required: true,
+    });
+    expect(
+      parseAttributeRow(
+        "faturaTeslimNo Fatura teslim numarası String Evet * Okunacak faturanın teslim numarası ,",
+      ),
+    ).toEqual({
+      name: "faturaTeslimNo",
+      type: "String",
+      family: "string",
+      length: undefined,
+      required: true,
+    });
+    expect(
+      parseAttributeRow(
+        "taahhutCikti Taahhüt çıktısı byte[] PDF formatında taahhüt çıktısı. Bu çıktı dışındaki herhangi bir çıktının",
+      ),
+    ).toEqual({
+      name: "taahhutCikti",
+      type: "byte",
+      family: "binary",
+      length: undefined,
+      required: undefined,
+    });
+    expect(
+      parseAttributeRow("fotograf Fotoğraf byte [] Evet Hasta vesikalık fotoğrafı"),
+    ).toEqual({
+      name: "fotograf",
+      type: "byte",
+      family: "binary",
+      length: undefined,
+      required: true,
+    });
+  });
+
+  it("reads the required flag from the last token when the description comes first", () => {
+    const row = "tcKimlikNo TcKimlikNo String 11 Hasta TCK No Evet";
+    expect(parseAttributeRow(row, "required-last")).toMatchObject({
+      name: "tcKimlikNo",
+      length: 11,
+      required: true,
+    });
+    // Under the default order the flag is a description word.
+    expect(parseAttributeRow(row)).toMatchObject({ required: undefined });
+    // "Tarih" is the description here, not the type.
+    expect(
+      parseAttributeRow("tarih Tarih String 10 Tarih Evet", "required-last", new Set(["tarih"])),
+    ).toEqual({
+      name: "tarih",
+      type: "String",
+      family: "string",
+      length: 10,
+      required: true,
+    });
+  });
+
+  it("reads tables that print only the required column", () => {
+    expect(parseAttributeRow("evrakRefNo Evrak Referans No Integer Evet", "required-only")).toEqual({
+      name: "evrakRefNo",
+      type: "Integer",
+      family: "integer",
+      length: undefined,
+      required: true,
+    });
+    // A code list follows the length; there is no flag to read.
+    expect(parseAttributeRow("grupTuru GrupTuru String 1 A-Ayaktan", "required-only")).toMatchObject({
+      name: "grupTuru",
+      length: 1,
+      required: undefined,
+    });
+    expect(parseAttributeRow("kisiNo Yurt dışı kişi no String Evet", "required-only")).toMatchObject({
+      required: true,
+    });
+  });
+
+  it("never reads a required flag from an output table", () => {
+    expect(
+      parseAttributeRow("sonucKodu Sonuç kodu String 4 Takip okuma işleminin sonucu. 0000(sıfır) ise işlem hatasız"),
+    ).toEqual({
+      name: "sonucKodu",
+      type: "String",
+      family: "string",
+      length: 4,
+      required: undefined,
+    });
+    expect(
+      parseAttributeRow("tesisKodu Tesis Kodu Integer 8 Evet", "none"),
+    ).toMatchObject({ name: "tesisKodu", family: "integer", length: undefined, required: undefined });
+  });
+
+  it("ignores lines that are not parameter rows", () => {
+    for (const text of [
+      "N : Normal",
+      "Not : Takip No alanı dolu iken bu bilginin",
+      "dd.MM.yyyy formatında",
+      "du branş kodu",
+      "verilmiş kodu",
+      '12, "Diş Tedavisi"',
+      "olarak gönderilir",
+      "Numarası gönderilmesi gerekmektedir. Donör takipleri Alıcı",
+    ]) {
+      expect(parseAttributeRow(text, "required-last", new Set(["tarih", "aciklama"]))).toBeNull();
+    }
+  });
+
+  it("detects the column order from the table header", () => {
+    expect(columnOrderOf("Parametre Adı Açık Adı Tipi Uzunluk Gerekli Açıklama")).toBe("required-first");
+    expect(columnOrderOf("Parametre Adı Açık Adı Tipi Uzunl Gerekli Açıklama uk mi?")).toBe("required-first");
+    expect(columnOrderOf("Parametre Adı Açık Adı Tipi Uzunluk Gerekli mi? Açıklama")).toBe("required-first");
+    expect(columnOrderOf("Parametre Açık Adı Tipi Uzunluk Gerekli mi? Açıklama")).toBe("required-first");
+    expect(columnOrderOf("Parametre Adı Açık Adı Tipi Uzunluk Gere Açıklama")).toBe("required-first");
+    expect(columnOrderOf("Parametre Adı Açık Adı Tipi Uzunluk Açıklama Gerekli mi?")).toBe("required-last");
+    expect(columnOrderOf("Parametre Adı Açık Adı Tipi Uzunluk Gerekli mi?")).toBe("required-only");
+    expect(columnOrderOf("Parametre Adı Açık Adı Tipi Uzunluk Açıklama")).toBe("none");
+    expect(columnOrderOf("Parametre Adı Açık Adı Tipi Uz Açıklama")).toBe("none");
+    expect(columnOrderOf("Parametre Adı Kodu")).toBe("none");
+    expect(columnOrderOf("")).toBe("none");
+  });
+
+  it("segments the line stream at captions and keeps header lines apart", () => {
+    const lines = [
+      { text: "4.1.15 getMustehaklikKodu Metodu", page: 179 },
+      { text: "Tablo – 4.1.15.a : MustehaklikGirisDVO", page: 179 },
+      { text: "Parametre Adı Açık Adı Tipi Uzunluk Açıklama Gerekli mi?", page: 179 },
+      { text: "tcKimlikNo TcKimlikNo String 11 Hasta TCK No Evet", page: 179 },
+      { text: "Tablo – 4.1.15.b : MustehaklikCevapDVO", page: 179 },
+      { text: "Parametre Adı Açık Adı Tipi Uzunluk Açıklama", page: 179 },
+      { text: "kapsamTuru Kapsam Türü Integer N/A Müstehaklık Kapsam Türü bilgileri", page: 179 },
+      { text: "4.1.16 sonrakiMetot Metodu", page: 180 },
+      { text: "Parametre Adı Açık Adı Tipi Uzunluk Gerekli Açıklama", page: 180 },
+    ];
+    const tables = segmentTables(lines);
+    expect(tables.map((t) => [t.table, t.dvo, t.page])).toEqual([
+      ["4.1.15.a", "MustehaklikGirisDVO", 179],
+      ["4.1.15.b", "MustehaklikCevapDVO", 179],
+    ]);
+    expect(tables[0]!.header).toEqual([
+      "Parametre Adı Açık Adı Tipi Uzunluk Açıklama Gerekli mi?",
+    ]);
+    expect(tables[0]!.rows.map((r) => r.text)).toEqual([
+      "tcKimlikNo TcKimlikNo String 11 Hasta TCK No Evet",
+    ]);
+    expect(tables[1]!.rows).toHaveLength(1);
+  });
+
+  it("keeps a wrapped header line out of the rows", () => {
+    const tables = segmentTables([
+      { text: "Tablo – 4.3.1.a: FaturaGirisDVO", page: 240 },
+      { text: "Parametre Adı Açık Adı Tipi Uzunl Gerekli Açıklama", page: 240 },
+      { text: "uk mi?", page: 240 },
+      { text: "saglikTesisKodu Tesis kodu Integer Evet Sağlık tesisinin GSS tarafından verilmiş kodu", page: 240 },
+    ]);
+    expect(tables[0]!.header).toHaveLength(2);
+    expect(tables[0]!.rows.map((r) => r.text.split(" ")[0])).toEqual(["saglikTesisKodu"]);
+    expect(columnOrderOf(tables[0]!.header.join(" "))).toBe("required-first");
+  });
+
+  it("reads the attributes of every registered column a table prints", () => {
+    const table = {
+      table: "4.3.1.a",
+      dvo: "FaturaGirisDVO",
+      page: 240,
+      header: ["Parametre Adı Açık Adı Tipi Uzunl Gerekli Açıklama", "uk mi?"],
+      rows: [
+        { text: "hizmetDetaylari Hizmet Detayları array HizmetDetayDVO[] N/A Evet Bkz. Tablo 4.3.1.c", page: 240 },
+        { text: "olarak", page: 240 },
+        // A parameter name the PDF wrapped onto the next line.
+        { text: "yesilKartSevkEdilenBransKo Yeşil kart sevk edilen String N/A Hayır Sevk edilen yeşil kartlının sevk edildiği branş", page: 240 },
+        { text: "du branş kodu", page: 240 },
+        { text: "yesilKartSevkEdilenTesisAdi Yeşil kart sevk edilen String Hayır Yeşil kart sevk edilen tesis adı", page: 240 },
+        { text: "tesis adı", page: 240 },
+        { text: "trafikKazasiOdemeYuzdesi Trafik kazası ödeme Integer Evet Trafik kazası faturalarının", page: 240 },
+        { text: "N : Normal", page: 240 },
+      ],
+    };
+    const names = new Set([
+      "hizmetDetaylari",
+      "yesilKartSevkEdilenBransKodu",
+      "yesilKartSevkEdilenTesisAdi",
+      "faturaTarihi",
+    ]);
+    expect(tableAttributes(table, names)).toEqual({
+      order: "required-first",
+      rewrapped: 1,
+      rows: [
+        {
+          name: "hizmetDetaylari",
+          type: "array",
+          family: "array",
+          itemType: "HizmetDetayDVO",
+          length: null,
+          required: true,
+          page: 240,
+        },
+        {
+          name: "yesilKartSevkEdilenBransKodu",
+          type: "String",
+          family: "string",
+          length: null,
+          required: false,
+          page: 240,
+        },
+        {
+          name: "yesilKartSevkEdilenTesisAdi",
+          type: "String",
+          family: "string",
+          length: undefined,
+          required: false,
+          page: 240,
+        },
+      ],
+    });
+  });
+
+  it("takes a required-last flag from the wrapped description line", () => {
+    const table = {
+      header: ["Parametre Adı Açık Adı Tipi Uzunluk Açıklama Gerekli mi?"],
+      rows: [
+        { text: "takipNo Takip Numarası String N/A Takip numarası kontrol", page: 179 },
+        { text: "amacı ile geri döndürülmektedir. Evet", page: 179 },
+        { text: "ilkTakipNo İlk Takip Numarası String N/A Sorgulanan takip bağlı takip ise", page: 179 },
+        { text: "başka bir takip üzerinden üretilmiş ise Hayır", page: 179 },
+      ],
+    };
+    expect(tableAttributes(table, new Set(["takipNo", "ilkTakipNo"]))).toMatchObject({
+      order: "required-last",
+      rewrapped: 0,
+      rows: [
+        { name: "takipNo", required: true },
+        { name: "ilkTakipNo", required: false },
+      ],
+    });
+  });
+});
+
+describe("attribute comparison (Group 66)", () => {
+  const printed = (overrides: Record<string, unknown>) => ({
+    type: "String",
+    family: "string",
+    length: 10,
+    required: true,
+    ...overrides,
+  });
+
+  it("reports a wrong required flag", () => {
+    expect(diffAttributes({ type: "string", length: 10, required: false }, printed({}))).toEqual([
+      { attribute: "required", guide: true, registry: false },
+    ]);
+    expect(diffAttributes({ type: "string", length: 10, required: true }, printed({ required: false }))).toEqual([
+      { attribute: "required", guide: false, registry: true },
+    ]);
+  });
+
+  it("accepts a conditional requirement as explained", () => {
+    const field = {
+      type: "string",
+      required: false,
+      conditionalRequired: [{ condition: "uncontracted institutions", note: "guide" }],
+    };
+    expect(diffAttributes(field, printed({ length: undefined }))).toEqual([
+      { attribute: "required", guide: true, registry: false, explained: true },
+    ]);
+  });
+
+  it("reports a wrong, missing or spurious length", () => {
+    expect(diffAttributes({ type: "string", length: 20, required: true }, printed({}))).toEqual([
+      { attribute: "length", guide: 10, registry: 20 },
+    ]);
+    expect(diffAttributes({ type: "string", required: true }, printed({}))).toEqual([
+      { attribute: "length", guide: 10, registry: null },
+    ]);
+    expect(
+      diffAttributes({ type: "string", length: 10, required: true }, printed({ length: null })),
+    ).toEqual([{ attribute: "length", guide: "N/A", registry: 10 }]);
+  });
+
+  it("accepts the registry's date and enum types for a printed String", () => {
+    expect(diffAttributes({ type: "date", length: 10, required: true }, printed({}))).toEqual([]);
+    expect(diffAttributes({ type: "enum", length: 1, required: true }, printed({ length: 1 }))).toEqual([]);
+    expect(
+      diffAttributes({ type: "integer", required: true }, printed({ type: "Integer", family: "integer", length: undefined })),
+    ).toEqual([]);
+  });
+
+  it("reports a clear type mismatch", () => {
+    expect(
+      diffAttributes({ type: "string", required: true }, printed({ type: "Integer", family: "integer", length: undefined })),
+    ).toEqual([{ attribute: "type", guide: "Integer", registry: "string" }]);
+    expect(
+      diffAttributes(
+        { type: "object", required: true },
+        printed({ type: "array", family: "array", itemType: "HizmetDetayDVO", length: null }),
+      ),
+    ).toEqual([{ attribute: "type", guide: "array", registry: "object" }]);
+    expect(
+      diffAttributes({ type: "string", required: false }, printed({ type: "Integer", family: "integer[]", length: null, required: false })),
+    ).toEqual([{ attribute: "type", guide: "Integer", registry: "string" }]);
+  });
+
+  it("does not judge what the guide left model-dependent", () => {
+    // A binary column, a length the guide did not print, a table without a
+    // required column, a numeric length the registry does not carry.
+    expect(
+      diffAttributes({ type: "array", required: false }, printed({ type: "byte", family: "binary", length: undefined, required: undefined })),
+    ).toEqual([]);
+    expect(diffAttributes({ type: "string", length: 11, required: true }, printed({ length: undefined }))).toEqual([]);
+    expect(diffAttributes({ type: "string", length: 10, required: true }, printed({ required: undefined }))).toEqual([]);
+    expect(
+      diffAttributes({ type: "string", length: 10, required: true }, printed({ type: "Integer", family: "integer", length: 11 })),
+    ).toEqual([{ attribute: "type", guide: "Integer", registry: "string" }]);
+  });
+});
