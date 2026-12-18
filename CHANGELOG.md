@@ -34,7 +34,7 @@ correction was checked against the guide text and the rendered page.
   30 candidates it reported for v0.16.0, 13 were artifacts: six came from
   captions resolved to the wrong DVO (the signed-report response among
   them), one from a date-led description line that ended a table early, and
-  six were wrapped or cut names. 17 candidates remain in 10 tables.
+  six were wrapped or cut names. 17 candidates remain in 8 tables.
 
 ### Fixed
 
