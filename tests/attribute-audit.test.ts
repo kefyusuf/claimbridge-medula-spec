@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   columnOrderOf,
   diffAttributes,
+  diffField,
   parseAttributeRow,
   SECTION,
   segmentTables,
@@ -56,9 +57,11 @@ describe("guide table row parser (Group 66)", () => {
       length: null,
       required: false,
     });
+    // Tablo 4.3.1.b: an output table, no required column.
     expect(
       parseAttributeRow(
         "hataliKayitlar Hatalı kayıtlar array FaturaHataDVO[ ] NA Faturanın hatalı olan kayıtlarının döndürüldüğü nesne",
+        "none",
       ),
     ).toEqual({
       name: "hataliKayitlar",
@@ -100,9 +103,11 @@ describe("guide table row parser (Group 66)", () => {
   });
 
   it("reads composite columns split across tokens", () => {
+    // Tablo 4.1.2.b: an output table, no required column.
     expect(
       parseAttributeRow(
         "HastaBilgileri Hastanın GSS sisteminde HastaBilgileriDVO N/A Bkz. Tablo 4.1.1.c",
+        "none",
       ),
     ).toEqual({
       name: "HastaBilgileri",
@@ -170,9 +175,11 @@ describe("guide table row parser (Group 66)", () => {
       length: null,
       required: false,
     });
+    // Tablo 4.1.2.b: an output table, no required column.
     expect(
       parseAttributeRow(
         "ekdsYontemGerekce EKDS yöntem Gerekçe Integer[] N/A EKDS yöntemi gerekçeleri bu alanda gönderilecektir.",
+        "none",
       ),
     ).toEqual({
       name: "ekdsYontemGerekce",
@@ -203,9 +210,11 @@ describe("guide table row parser (Group 66)", () => {
       length: undefined,
       required: true,
     });
+    // An output table (s.322), no required column.
     expect(
       parseAttributeRow(
         "taahhutCikti Taahhüt çıktısı byte[] PDF formatında taahhüt çıktısı. Bu çıktı dışındaki herhangi bir çıktının",
+        "none",
       ),
     ).toEqual({
       name: "taahhutCikti",
@@ -293,6 +302,7 @@ describe("guide table row parser (Group 66)", () => {
     expect(
       parseAttributeRow(
         "sonucKodu Sonuç kodu String 4 Takip okuma işleminin sonucu. 0000(sıfır) ise işlem hatasız",
+        "none",
       ),
     ).toEqual({
       name: "sonucKodu",
@@ -611,7 +621,11 @@ describe("guide table row parser (Group 66)", () => {
 
   it("marks a typed row whose flag cell the guide left blank", () => {
     expect(
-      parseAttributeRow("turu Rapor Türü Integer 1-Tedavi Raporu"),
+      parseAttributeRow(
+        "turu Rapor Türü Integer 1-Tedavi Raporu",
+        "required-first",
+        new Set(["turu"]),
+      ),
     ).toMatchObject({
       name: "turu",
       family: "integer",
@@ -800,6 +814,104 @@ describe("guide table row parser (Group 66)", () => {
     expect(diffAttributes({ type: "string", required: false }, blank)).toEqual(
       [],
     );
+  });
+
+  it("weighs every table a DVO is printed in", () => {
+    const row = (table, extra) => ({
+      table,
+      type: "String",
+      family: "string",
+      ...extra,
+    });
+    // Tablo 4.9.5.b prints the flag for uyariMesaji, 4.9.7.b leaves it blank.
+    expect(
+      diffField({ type: "string", required: true }, [
+        row("4.9.5.b", { required: true, length: undefined }),
+        row("4.9.7.b", { required: undefined, flagMissing: true }),
+      ]),
+    ).toEqual([]);
+    // An explicit Evet outranks a blank cell elsewhere.
+    expect(
+      diffField({ type: "array", required: false }, [
+        row("4.9.5.b", {
+          required: undefined,
+          flagMissing: true,
+          family: "object",
+        }),
+        row("4.9.7.b", { required: true, family: "array" }),
+      ]),
+    ).toEqual([{ attribute: "required", guide: true, registry: false }]);
+    // Sibling tables that print both answers leave the question open.
+    expect(
+      diffField({ type: "string", required: true }, [
+        row("4.1.1.a", { required: true }),
+        row("4.1.8.a", { required: false }),
+      ]),
+    ).toEqual([
+      {
+        attribute: "required",
+        guide: "Evet/Hayır",
+        registry: true,
+        explained: true,
+      },
+    ]);
+    // Only blank cells: reported as weak, never as a finding.
+    expect(
+      diffField({ type: "integer", required: true }, [
+        row("4.9.5.b.1", {
+          required: undefined,
+          flagMissing: true,
+          family: "integer",
+        }),
+        row("4.9.7.c", {
+          required: undefined,
+          flagMissing: true,
+          family: "integer",
+        }),
+      ]),
+    ).toEqual([
+      { attribute: "required", guide: "(blank)", registry: true, weak: true },
+    ]);
+    // A length one table prints and another omits is the printed one.
+    expect(
+      diffField({ type: "string", length: 4, required: true }, [
+        row("4.9.5.b", {
+          required: undefined,
+          flagMissing: true,
+          length: undefined,
+        }),
+        row("4.9.7.b", { required: true, length: 4 }),
+      ]),
+    ).toEqual([]);
+    // A type cell only one of two tables gets wrong is not a finding ...
+    expect(
+      diffField({ type: "object", required: false }, [
+        row("4.1.1.b", {
+          type: "HastaBilgileriDVO",
+          family: "object",
+          length: null,
+        }),
+        row("4.1.12.b", { type: "String", family: "string", length: null }),
+      ]),
+    ).toEqual([]);
+    // ... in the only table that prints it, it is still a candidate.
+    expect(
+      diffField({ type: "object", required: false }, [
+        row("4.1.12.b", {
+          type: "String",
+          family: "string",
+          length: null,
+          printedAs: "HastaBilgileriDVO",
+        }),
+      ]),
+    ).toEqual([
+      {
+        attribute: "name",
+        guide: ["HastaBilgileriDVO"],
+        registry: "hastaBilgileriDVO",
+      },
+      { attribute: "type", guide: ["String"], registry: "object" },
+    ]);
   });
 
   it("reports a printed name that differs from the registry name", () => {

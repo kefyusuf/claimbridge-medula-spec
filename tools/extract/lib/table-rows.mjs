@@ -104,13 +104,16 @@ const looksLikeName = (token, names) =>
   (/^[A-Z][a-z0-9]+(?:[A-Z][A-Za-z0-9_]*)+$/.test(token) &&
     !isTypeToken(token, names));
 
-// "Evet", "Evet *", "Evet." → true; "Hayır" → false; anything else is text.
+// "Evet", "Evet *", "Evet.", "evet", "Evet(02.07.2018)" → true; "Hayır",
+// "hayır" → false; a cell printing both ("Evet/Hayır") or anything else is
+// not a flag - the first two are text, the last leaves the question open.
 const flagOf = (token) => {
   if (token === undefined) return undefined;
-  if (/^Evet\*?\.?$/.test(token)) return true;
-  if (/^Hay[ıi]r\*?\.?$/.test(token)) return false;
+  if (/^evet(?![a-zçğıöşü])/i.test(token)) return true;
+  if (/^hay[ıi]r(?![a-zçğıöşü])/i.test(token)) return false;
   return undefined;
 };
+const OPEN_FLAG = /^evet\s*\/\s*hay[ıi]r$/i;
 
 /**
  * Column order of a table header: where the required column stands relative
@@ -183,6 +186,13 @@ const blankTypeStart = (cells, order) => {
   return -1;
 };
 
+// A name followed by nothing but a short plain-language column.
+const plainOnly = (cells, order) =>
+  order !== "none" &&
+  cells.length > 0 &&
+  cells.length <= 4 &&
+  cells.every((c) => /^[\p{Lu}\p{Ll}.,;:’'“”()-]+$/u.test(c));
+
 /**
  * Reads the cells of one parameter row after its name: type, family,
  * itemType?, length (number | null for an explicit N/A | undefined when the
@@ -201,7 +211,19 @@ export function readAttributeCells(
   const offset = cells.slice(0, 9).findIndex((t) => isTypeToken(t, names));
   if (offset < 0) {
     i = blankTypeStart(cells, order);
-    if (i < 0) return null;
+    if (i < 0) {
+      // Neither a type nor a flag: the guide printed the row as its name
+      // and plain-language column only ("uyariMesaji Uyarı Mesajı").
+      return plainOnly(cells, order)
+        ? {
+            type: undefined,
+            family: undefined,
+            length: undefined,
+            required: undefined,
+            flagMissing: true,
+          }
+        : null;
+    }
     row.type = undefined;
     row.family = undefined;
   } else {
@@ -275,6 +297,17 @@ export function readAttributeCells(
     row.required = flagOf(cells[i]);
   } else if (order === "required-last") {
     row.required = flagOf(cells[i]) ?? flagOf(cells.at(-1));
+  }
+  // In a table with the column, a typed row that carries no flag prints the
+  // flag cell blank - unless the cell prints both answers, which leaves the
+  // question open.
+  if (
+    row.type !== undefined &&
+    row.required === undefined &&
+    order !== "none" &&
+    !OPEN_FLAG.test(cells[i] ?? "")
+  ) {
+    row.flagMissing = true;
   }
   return row;
 }
@@ -447,6 +480,7 @@ export function tableAttributes(table, fieldNames) {
         const flag = flagOf(tokensOf(next.text).at(-1));
         if (flag !== undefined) {
           cells.required = flag;
+          cells.flagMissing = undefined;
           i += 1;
         }
       }
@@ -510,6 +544,9 @@ export function diffAttributes(field, row) {
     }
   }
   const required = field.required === true;
+  if (row.flagMissing && required) {
+    diffs.push({ attribute: "required", guide: "(blank)", registry: true });
+  }
   if (row.required !== undefined && row.required !== required) {
     const diff = {
       attribute: "required",
