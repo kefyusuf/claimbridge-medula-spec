@@ -636,6 +636,152 @@ describe("guide table row parser (Group 66)", () => {
     });
   });
 
+  it("keeps two fields that differ only by case apart", () => {
+    const table = {
+      header: ["Parametre Adı Açık Adı Tipi Uzunluk Açıklama"],
+      rows: [
+        {
+          text: "baglibulunanbirim Bağlı Bulunan Birim String Kişinin bağlı bulunduğu birim",
+          page: 272,
+        },
+        {
+          text: "bagliBulunanBirim Sigortalının bağlı String 50 Hayır Sigortalının bağlı olduğu birim",
+          page: 272,
+        },
+      ],
+    };
+    expect(
+      tableAttributes(table, ["baglibulunanbirim", "bagliBulunanBirim"]),
+    ).toMatchObject({
+      rows: [
+        { name: "baglibulunanbirim" },
+        { name: "bagliBulunanBirim", length: 50, required: false },
+      ],
+    });
+  });
+
+  it("pairs a name the table prints twice with its second-occurrence field", () => {
+    const table = {
+      header: ["Parametre Adı Açık Adı Tipi Uzunluk Gerekli mi? Açıklama"],
+      rows: [
+        { text: "adres Adres String Kişinin adresi", page: 271 },
+        { text: "telefon Telefon String Kişinin telefonu", page: 271 },
+        {
+          text: "adres Sigortalının adresi String 100 Hayır Sigortalının adresi",
+          page: 272,
+        },
+        {
+          text: "telefon Sigortalının telefonu String 50 Hayır Sigortalının telefonu",
+          page: 272,
+        },
+      ],
+    };
+    expect(
+      tableAttributes(table, [
+        "adres",
+        "telefon",
+        "adresDetay",
+        "telefonDetay",
+      ]),
+    ).toMatchObject({
+      rows: [
+        { name: "adres", length: undefined },
+        { name: "telefon", length: undefined },
+        { name: "adresDetay", length: 100, required: false },
+        { name: "telefonDetay", length: 50, required: false },
+      ],
+    });
+  });
+
+  it("completes a name whose head the PDF lost, and one folded to ASCII", () => {
+    const table = {
+      header: ["Parametre Adı Açık Adı Tipi Uzunl Gerekli Açıklama", "uk mi?"],
+      rows: [
+        {
+          text: "no Rapor Numarası String 20 Evet Raporun numarası",
+          page: 280,
+        },
+        {
+          text: "tarih Rapor Tarihi String 10 Evet “dd.mm.yyyy” formatında olmalıdır.",
+          page: 280,
+        },
+        { text: "Turu Raporun Türü String 1 Evet Raporun türü", page: 280 },
+      ],
+    };
+    expect(
+      tableAttributes(table, ["raporNo", "raporTarih", "raporTuru"]),
+    ).toMatchObject({
+      rows: [
+        { name: "raporNo", length: 20, required: true, printedAs: undefined },
+        { name: "raporTarih", length: 10, required: true },
+        { name: "raporTuru", length: 1, required: true },
+      ],
+    });
+    const signed = {
+      header: ["Parametre Adı Açık Adı Tipi Uzunluk Gerekli Açıklama", "mi?"],
+      rows: [
+        {
+          text: "Üyeler Üyeler DoktorBilgisiDVO[] Evet DoktorBilgisiDVO (bkz. Tablo 4.9.1.f)",
+          page: 331,
+        },
+      ],
+    };
+    expect(tableAttributes(signed, ["uyeler"])).toMatchObject({
+      rows: [
+        {
+          name: "uyeler",
+          printedAs: "Üyeler",
+          family: "array",
+          required: true,
+        },
+      ],
+    });
+  });
+
+  it("reads a row whose printed name is a near miss of the registry name", () => {
+    const table = {
+      header: ["Parametre Adı Açık Adı Tipi Uzunluk Gerekli mi? Açıklama"],
+      rows: [
+        {
+          text: "grupEgitimiSayisi Grup Eğitim Sayısı Integer Evet Hastanın grup olarak aldığı DM eğitim sayısı",
+          page: 319,
+        },
+      ],
+    };
+    expect(
+      tableAttributes(table, ["bireyselEgitimSayisi", "grupEgitimSayisi"]),
+    ).toMatchObject({
+      rows: [
+        {
+          name: "grupEgitimSayisi",
+          printedAs: "grupEgitimiSayisi",
+          required: true,
+        },
+      ],
+    });
+  });
+
+  it("reports a printed name that differs from the registry name", () => {
+    expect(
+      diffAttributes(
+        { type: "integer", required: true },
+        {
+          name: "grupEgitimSayisi",
+          printedAs: "grupEgitimiSayisi",
+          type: "Integer",
+          family: "integer",
+          required: true,
+        },
+      ),
+    ).toEqual([
+      {
+        attribute: "name",
+        guide: "grupEgitimiSayisi",
+        registry: "grupEgitimSayisi",
+      },
+    ]);
+  });
+
   it("does not end a table at a description line that starts with a date", () => {
     const tables = segmentTables([
       { text: "Tablo – 4.2.1.h: MalzemeBilgisiDVO", page: 224 },
@@ -649,13 +795,16 @@ describe("guide table row parser (Group 66)", () => {
       },
       { text: "01.10.2014 ve sonrası kodsuz malzeme", page: 226 },
       { text: "ikNoAlimNo IK No Alım No String Evet IK no alim no", page: 226 },
-      { text: "4.2.1.i Takip Kayıt Metodu", page: 226 },
+      { text: "4.2.2 hizmetOku Metodu", page: 226 },
+      { text: "Parametre Adı Açık Adı Tipi Uzunluk Açıklama", page: 226 },
     ]);
     expect(tables[0]!.rows.map((r) => r.text.split(" ")[0])).toEqual([
       "hizmetSunucuRefNo",
+      "01.10.2014",
       "ikNoAlimNo",
     ]);
-    expect(SECTION.test("4.2.1.k Takip Kayıt Metodu")).toBe(true);
+    expect(SECTION.test("4.2.2 hizmetOku Metodu")).toBe(true);
+    expect(SECTION.test("01.10.2014 ve sonrası kodsuz malzeme")).toBe(false);
   });
 });
 

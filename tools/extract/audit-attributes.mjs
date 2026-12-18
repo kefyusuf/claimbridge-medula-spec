@@ -51,7 +51,10 @@ for (const table of tables) {
   const dvo = resolveDvo(byId, table);
   if (!dvo) continue; // unregistered table: tracked by the caption audit
   const byName = new Map(dvo.fields.map((f) => [f.name, f]));
-  const { order, rewrapped, rows } = tableAttributes(table, byName);
+  const { order, rewrapped, rows } = tableAttributes(
+    table,
+    dvo.fields.map((f) => f.name),
+  );
 
   totals.tables += 1;
   totals.fields += dvo.fields.length;

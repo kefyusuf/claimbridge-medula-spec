@@ -45,16 +45,28 @@ const RENAMED = {
   MalzemeBilgisiDVO: ["MalzemeBilgisiDVO", "MalzemeBilgisiRaporDVO"],
 };
 
-/** The registry DVO a caption's table was registered as, or null. */
+const pagesOf = (dvo) =>
+  (dvo.sourceRefs ?? [])
+    .map((ref) => ref.page)
+    .filter((p) => Number.isInteger(p));
+
+/**
+ * The registry DVO a caption's table was registered as, or null. A caption
+ * printed under another name ("Tablo 4.9.1.b: RaporCevapDVO" is the signed
+ * report response) resolves to the candidate that cites the table, else the
+ * one registered from the page the caption stands on, else the nearest.
+ */
 export function resolveDvo(byId, table) {
   const ids = RENAMED[table.dvo] ?? [table.dvo];
+  const candidates = ids.map((id) => byId.get(id)).filter(Boolean);
+  const distance = (dvo) =>
+    Math.min(...pagesOf(dvo).map((page) => Math.abs(page - table.page)));
   return (
-    ids
-      .map((id) => byId.get(id))
-      .find(
-        (d) => d && JSON.stringify(d.sourceRefs ?? []).includes(table.table),
-      ) ??
-    ids.map((id) => byId.get(id)).find(Boolean) ??
+    candidates.find((dvo) =>
+      JSON.stringify(dvo.sourceRefs ?? []).includes(table.table),
+    ) ??
+    candidates.find((dvo) => pagesOf(dvo).includes(table.page)) ??
+    [...candidates].sort((a, b) => distance(a) - distance(b))[0] ??
     null
   );
 }
