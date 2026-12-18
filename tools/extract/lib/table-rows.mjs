@@ -204,6 +204,7 @@ export function readAttributeCells(
   cells,
   order = "required-first",
   names = NO_NAMES,
+  name = "",
 ) {
   const row = {};
   let i;
@@ -237,6 +238,9 @@ export function readAttributeCells(
       run.push(cells[k]);
     }
     i = offset + run.length;
+    // The description column can open with an echo of the name ("ICD10Kodu
+    // Tanı Listesi TaniBilgisiDVO[] ICD10Kodu Evet").
+    if (cells[i] === name) i += 1;
 
     const dvoToken = run.find((t) => DVO_NAME.test(baseOf(t)));
     const arrayWord = run.find((t) => /^array$/i.test(keywordOf(t) ?? ""));
@@ -325,15 +329,17 @@ export function parseAttributeRow(
   const tokens = tokensOf(text);
   const name = tokens[0];
   if (!name || !looksLikeName(name, names)) return null;
-  const cells = readAttributeCells(tokens.slice(1), order, names);
+  const cells = readAttributeCells(tokens.slice(1), order, names, name);
   return cells ? { name, ...cells } : null;
 }
 
 // A wrapped parameter name: its tail opens the next line ("...EdilenTak" /
 // "ipTipi", "...EdilenBra" / "ns Kodu"), whatever the case of the tail.
 const TAIL = /^[\p{Lu}\p{Ll}]{1,16}[\[\]]*$/u;
-// A parameter name cell: a letter, then letters, digits, underscores.
-const NAME_CELL = /^\p{L}[\p{L}\p{N}_[\]]*$/u;
+// A parameter name cell: a letter, then letters, digits, underscores - and
+// the semicolon one print carries after the name ("devammi;").
+const NAME_CELL = /^\p{L}[\p{L}\p{N}_[\]]*[;,.:]?$/u;
+const SPACED_NAME = /^[A-Z][a-zçğıöşü]+$/;
 // A cell that can only be a type ("TakipBilgisiListDVO[]").
 const DVO_CELL = /^[A-Z][A-Za-z0-9]*DVO[\[\]]*$/;
 const NEAR_MIN_LENGTH = 8;
@@ -365,7 +371,7 @@ const distance = (a, b) => {
  * near miss of one registry name. printedAs is set when the print differs
  * in spelling or case - a lost head is a print artifact, not a difference.
  */
-function nameMatcher(fieldNames) {
+export function createNameMatcher(fieldNames) {
   const fields = [...fieldNames];
   const exact = new Set(fields);
   const byFold = new Map();
@@ -383,16 +389,20 @@ function nameMatcher(fieldNames) {
       const folded = unique(byFold.get(fold(bare)) ?? []);
       if (folded) return { name: folded, printedAs: bare };
       // Only a plain short word can be a lost head ("no", "Turu"); a
-      // camelCase token is another column ("islemKodu").
-      const headless = PLAIN_WORD.test(bare)
-        ? unique(
-            fields.filter(
+      // camelCase token is another column ("islemKodu"). Two names can end
+      // in the same head ("no" → raporNo, raporSiraNo): the shorter is meant.
+      const heads = PLAIN_WORD.test(bare)
+        ? fields
+            .filter(
               (f) => f.length > bare.length && fold(f).endsWith(fold(bare)),
-            ),
-          )
-        : null;
-      if (headless) {
-        return { name: headless, printedAs: undefined };
+            )
+            .sort((a, b) => a.length - b.length)
+        : [];
+      if (
+        heads.length > 0 &&
+        (heads.length === 1 || heads[0].length < heads[1].length)
+      ) {
+        return { name: heads[0], printedAs: undefined };
       }
       return null;
     },
@@ -416,6 +426,54 @@ function nameMatcher(fieldNames) {
 }
 
 /**
+ * Resolves the name the row line `i` prints to a registered field. Returns
+ * null when the line carries no name cell; otherwise the line's tokens
+ * (with a type-first or spaced name cell put in reading order), where the
+ * attribute cells start, whether the name's tail was wrapped onto the next
+ * line, and the match ({ name, printedAs? }).
+ */
+export function resolveRowName(lines, i, matcher) {
+  let tokens = tokensOf(lines[i].text);
+  if (!tokens[0] || !NAME_CELL.test(tokens[0])) return null;
+  tokens[0] = tokens[0].replace(/[;,.:]$/, "");
+  // The type cell printed before the name cell ("TakipBilgisiListDVO[]"
+  // "takipBilgisiListDVO Integer N/A").
+  if (DVO_CELL.test(tokens[0]) && tokens[1] && matcher.match(tokens[1])) {
+    tokens = [tokens[1], tokens[0], ...tokens.slice(2)];
+  }
+  const first = tokens[0];
+  let hit = matcher.match(first);
+  let cellsFrom = 1;
+  let wrapped = 0;
+  // A name the guide prints with a space: "Vaka Tarihi" → vakaTarihi, the
+  // registry's one documented exception to guide-verbatim names.
+  if (!hit && tokens[1] && SPACED_NAME.test(first)) {
+    const spaced = matcher.match(
+      `${first.charAt(0).toLowerCase()}${first.slice(1)}${tokens[1]}`,
+    );
+    if (spaced) {
+      hit = spaced;
+      cellsFrom = 2;
+    }
+  }
+  if (!hit) {
+    const rest = tokensOf(lines[i + 1]?.text ?? "");
+    // The tail can carry the type's brackets and the next cell's first
+    // word ("gileriDVO[]Bkz.").
+    const tail = (rest[0] ?? "").replace(/\].*$/, "]");
+    if (TAIL.test(tail)) {
+      const two = `${first}${tail}`;
+      const three = rest[1] && TAIL.test(rest[1]) ? `${two}${rest[1]}` : null;
+      const joined = [two, three].find((c) => c !== null && matcher.match(c));
+      hit = joined ? matcher.match(joined) : null;
+      if (hit) wrapped = 1;
+    }
+    if (!hit) hit = matcher.near(first);
+  }
+  return hit ? { tokens, cellsFrom, wrapped, hit } : null;
+}
+
+/**
  * Reads every row of one table that names a registered field of
  * `fieldNames`. Handles what the PDF text does to a name cell - wrapped
  * onto the next line, its head lost, printed after its type cell, printed
@@ -427,7 +485,7 @@ function nameMatcher(fieldNames) {
  */
 export function tableAttributes(table, fieldNames) {
   const order = columnOrderOf((table.header ?? []).join(" "));
-  const matcher = nameMatcher(fieldNames);
+  const matcher = createNameMatcher(fieldNames);
   const names = matcher.folded;
   const lines = table.rows;
   const rows = [];
@@ -435,31 +493,10 @@ export function tableAttributes(table, fieldNames) {
   let rewrapped = 0;
   for (let i = 0; i < lines.length; i++) {
     const page = lines[i].page;
-    let tokens = tokensOf(lines[i].text);
-    if (!tokens[0] || !NAME_CELL.test(tokens[0])) continue;
-    // The type cell printed before the name cell ("TakipBilgisiListDVO[]"
-    // "takipBilgisiListDVO Integer N/A").
-    if (DVO_CELL.test(tokens[0]) && tokens[1] && matcher.match(tokens[1])) {
-      tokens = [tokens[1], tokens[0], ...tokens.slice(2)];
-    }
-    const first = tokens[0];
-    let hit = matcher.match(first);
-    let wrapped = 0;
-    if (!hit) {
-      const rest = tokensOf(lines[i + 1]?.text ?? "");
-      // The tail can carry the type's brackets and the next cell's first
-      // word ("gileriDVO[]Bkz.").
-      const tail = (rest[0] ?? "").replace(/\].*$/, "]");
-      if (TAIL.test(tail)) {
-        const two = `${first}${tail}`;
-        const three = rest[1] && TAIL.test(rest[1]) ? `${two}${rest[1]}` : null;
-        const joined = [two, three].find((c) => c !== null && matcher.match(c));
-        hit = joined ? matcher.match(joined) : null;
-        if (hit) wrapped = 1;
-      }
-      if (!hit) hit = matcher.near(first);
-    }
-    if (!hit) continue;
+    const line = resolveRowName(lines, i, matcher);
+    if (!line) continue;
+    const { tokens, cellsFrom, wrapped } = line;
+    let hit = line.hit;
     if (read.has(hit.name)) {
       // Printed twice: the registry carries the second occurrence under a
       // name that extends the first ("adres" / "adresDetay").
@@ -469,7 +506,12 @@ export function tableAttributes(table, fieldNames) {
       if (second.length !== 1 || read.has(second[0])) continue;
       hit = { name: second[0], printedAs: undefined };
     }
-    const cells = readAttributeCells(tokens.slice(1), order, names);
+    const cells = readAttributeCells(
+      tokens.slice(cellsFrom),
+      order,
+      names,
+      hit.name,
+    );
     if (!cells) continue;
     read.add(hit.name);
     i += wrapped;

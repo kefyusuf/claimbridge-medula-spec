@@ -766,7 +766,6 @@ describe("guide table row parser (Group 66)", () => {
           name: "ICD10Kodu",
           family: "array",
           required: true,
-          flagMissing: undefined,
         },
       ],
     });
