@@ -5,8 +5,8 @@ message: >-
   metadata.
 authors:
   - alias: kefyusuf
-version: 0.19.0
-date-released: "2026-12-25"
+version: 0.19.1
+date-released: "2026-12-26"
 license: MIT
 repository-code: "https://github.com/kefyusuf/claimbridge-medula-spec"
 keywords:

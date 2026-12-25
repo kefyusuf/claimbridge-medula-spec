@@ -6,7 +6,52 @@ Format: [Keep a Changelog](https://keepachangelog.com); versioning: SemVer
 
 ## [Unreleased]
 
-_Nothing yet — v0.19.0 scope is complete._
+_Nothing yet — v0.19.1 scope is complete._
+
+## [0.19.1] — 2026-12-26
+
+First patch release: **every sensitive field now recommends synthetic-only
+values.** A metadata correction — no method, DVO, field or wire shape
+changes, so SemVer calls it a patch: 33 flags flip from `false` to `true`.
+
+### Fixed
+
+- 33 of the 67 fields flagged `sensitive: true` carried
+  `syntheticOnlyRecommended: false`, against the rule in
+  `docs/01-domain-model.md` and the synthetic-only requirements of PRD 17.
+  They were every sensitive field of the rapor (6), imzali-rapor (11),
+  yardimci-islemler (8), ortodonti (3), takip-formu (3) and taahhut (2)
+  groups — citizen-ID, phone and address columns. The published bundle
+  told consumers that synthetic-only values were NOT recommended on them.
+  All 33 now say `true`: 180 of the 1,389 fields recommend synthetic-only
+  values (147 before).
+- Cause removed: the eleven G43–G45 generator scripts defaulted the flag
+  to `false`; they now default it to the field's own `sensitive` value.
+- **The rule is now enforced.** `pnpm validate` rejects a field that is
+  `sensitive: true` without `syntheticOnlyRecommended: true` — the third
+  tooling-enforced field contract, next to `enumRef`. The rule runs one
+  way: a non-sensitive key such as `takipNo` may recommend synthetic-only
+  values too.
+
+### Changed
+
+- Two guide slips are annotated where they occur (descriptions only):
+  - Tablo 4.5.8.b (s.295), `TakipBilgisiCevapDVO`, ends with `evrakRefNo`
+    and `saglikTesisKodu` — two rows that repeat the first two rows of
+    Tablo 4.5.8.a verbatim, required flag included, although a response
+    table has no Gerekli column. Both stay as printed since v0.5.0; their
+    descriptions and page map section E record the open WSDL question.
+  - Tablo 4.1.20.b (s.184) says "Bkz. Tablo 4.1.19.b" for
+    `KemikIligiOkuCevapDVO[]`; that table is the düzeltme response. The
+    item table is Tablo 4.1.18.b (s.182).
+- `docs/01-domain-model.md` states the rule as a contract and its
+  direction.
+
+No consumer action is needed: the flags are advisory metadata that no
+generated code reads. The generated PHP package keeps its shape (227 DTO
+classes, 129 rule classes); the docblocks of `KemikIligiTCIleOkuCevapDVO`
+and `TakipBilgisiCevapDVO` carry the two notes. Registry: 9 services, 77
+methods, 227 DVOs, 81 enums.
 
 ## [0.19.0] — 2026-12-25
 

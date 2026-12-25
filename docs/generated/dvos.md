@@ -1543,7 +1543,7 @@ Domain: `hasta-kabul` · Direction: `output` · Status: `reviewed` · Source ref
 
 | Field | Type | Required | Enum ref | Sensitive | Description |
 | --- | --- | --- | --- | --- | --- |
-| `kemikIligiCevapDVO` | array |  | — |  | Bone-marrow admission records (KemikIligiOkuCevapDVO[], Tablo 4.1.19.b), expanded as a registry entity (s.184) |
+| `kemikIligiCevapDVO` | array |  | — |  | Bone-marrow admission records (KemikIligiOkuCevapDVO[]), expanded as a registry entity (s.184). The guide says "Bkz. Tablo 4.1.19.b" — a slip: that table is the düzeltme response (KemikIligiIslemDuzeltmeCevapDVO); the item table is Tablo 4.1.18.b (s.182). |
 | `sonucKodu` | string |  | — |  | Result code; 0000 means success (s.184) |
 | `sonucMesaji` | string |  | — |  | Result explanation (s.184) |
 
@@ -2513,8 +2513,8 @@ Domain: `yardimci-islemler` · Direction: `output` · Status: `reviewed` · Sour
 | `sonucKodu` | string |  | — |  | Result code; "0000" means success (s.295). |
 | `sonucMesaji` | string |  | — |  | Result description (s.295). |
 | `takipBilgisiListDVO` | array |  | — |  | Takips of the given document id; the guide's TYPE column says Integer while the name is TakipBilgisiListDVO[] — extraction artifact, the array-of-DVO reading is authoritative (s.295); item shape Tablo 4.5.8.c (TakipBilgisiListDVO, this registry). |
-| `evrakRefNo` | integer |  | — |  | Document reference number (s.295). |
-| `saglikTesisKodu` | integer |  | — |  | Code of the calling facility (s.295). |
+| `evrakRefNo` | integer |  | — |  | Document reference number (s.295). Tablo 4.5.8.b ends with two rows that repeat the first two rows of Tablo 4.5.8.a verbatim, required flag included, although a response table has no Gerekli column; kept as printed since v0.5.0 — whether the response echoes them awaits a production WSDL. |
+| `saglikTesisKodu` | integer |  | — |  | Code of the calling facility (s.295). Tablo 4.5.8.b ends with two rows that repeat the first two rows of Tablo 4.5.8.a verbatim, required flag included, although a response table has no Gerekli column; kept as printed since v0.5.0 — whether the response echoes them awaits a production WSDL. |
 
 ## `TakipBilgisiGirisDVO`
 
