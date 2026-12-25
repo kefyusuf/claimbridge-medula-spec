@@ -526,7 +526,7 @@ Domain: `imzali-rapor` · Direction: `input` · Status: `reviewed` · Source ref
 
 ## `EngellilikRaporDVO`
 
-Domain: `imzali-rapor` · Direction: `input` · Status: `reviewed` · Source refs: medula-hastane-guide-3-1-1-2026-10-19
+Domain: `imzali-rapor` · Direction: `input` · Status: `reviewed` · Source refs: medula-hastane-guide-3-1-1-2026-10-19, medula-hastane-guide-3-1-1-2026-10-19, medula-hastane-guide-3-1-1-2026-10-19, medula-hastane-guide-3-1-1-2026-10-19
 
 | Field | Type | Required | Enum ref | Sensitive | Description |
 | --- | --- | --- | --- | --- | --- |
@@ -535,6 +535,9 @@ Domain: `imzali-rapor` · Direction: `input` · Status: `reviewed` · Source ref
 | `fotograf` | array |  | — |  | Patient ID photograph as a byte array (s.333). |
 | `tesisKodu` | integer |  | — |  | Facility code (s.333). |
 | `takipNo` | string |  | — |  | Tracking number (s.333). |
+| `muracaatTarihi` | date |  | — |  | Application (muracaat) date, dd.MM.yyyy (s.333). |
+| `raporTarihi` | date |  | — |  | Report date, dd.MM.yyyy (s.333). |
+| `raporBitisTarihi` | date |  | — |  | Report end date, dd.MM.yyyy (s.333). |
 | `raporNo` | string |  | — |  | Report number (s.334). |
 | `muracaatTuru` | enum |  | muracaat-turu |  | Institution or personal application (s.334). |
 | `muracaatNedeni` | enum |  | muracaat-nedeni |  | Three-value admission reason (s.334). |
@@ -1400,14 +1403,14 @@ Domain: `hizmet-kayit` · Direction: `input` · Status: `reviewed` · Source ref
 
 ## `KatilimPayiCevapDVO`
 
-Domain: `yardimci-islemler` · Direction: `output` · Status: `reviewed` · Source refs: medula-hastane-guide-3-1-1-2026-10-19
+Domain: `yardimci-islemler` · Direction: `output` · Status: `reviewed` · Source refs: medula-hastane-guide-3-1-1-2026-10-19, medula-hastane-guide-3-1-1-2026-10-19, medula-hastane-guide-3-1-1-2026-10-19
 
 | Field | Type | Required | Enum ref | Sensitive | Description |
 | --- | --- | --- | --- | --- | --- |
 | `sonucKodu` | string |  | — |  | Result code; "0000" means success (s.293). |
 | `sonucMesaji` | string |  | — |  | Result description (s.294). |
 | `evrakRefNo` | integer |  | — |  | Document reference number of the deducted document (s.294). |
-| `KatilimPayiDVO` | array |  | — |  | Co-payment records; the guide uses the TYPE name as the PARAMETER name here — preserved verbatim; item shape Tablo 4.5.7.c (KatilimPayiDVO, this registry) (s.294). |
+| `KatilimPayiDVO` | array |  | — |  | Co-payment records; the guide uses the TYPE name as the PARAMETER name here — preserved verbatim. The plain-language cell reads "Katılım Payı alınan işlemler array olarak gönderilir" — "islemler" is its wrapped tail, not a column — and the type cell prints String[] while the rows are Tablo 4.5.7.c (KatilimPayiDVO, this registry) (s.294). |
 
 ## `KatilimPayiDVO`
 
@@ -1460,16 +1463,17 @@ Domain: `hasta-kabul` · Direction: `input` · Status: `reviewed` · Source refs
 
 ## `KemikIligiIslemDuzeltmeCevapDVO`
 
-Domain: `hasta-kabul` · Direction: `output` · Status: `reviewed` · Source refs: medula-hastane-guide-3-1-1-2026-10-19
+Domain: `hasta-kabul` · Direction: `output` · Status: `reviewed` · Source refs: medula-hastane-guide-3-1-1-2026-10-19, medula-hastane-guide-3-1-1-2026-10-19
 
 | Field | Type | Required | Enum ref | Sensitive | Description |
 | --- | --- | --- | --- | --- | --- |
 | `hastaTcNo` | string |  | — |  | Patient T.C. identity number of the corrected admission (s.183) |
-| `islemTarihi` | date |  | — |  | Date of the corrected admission (continues on s.184 with the result fields) (s.183) |
-| `sonucKodu` | string |  | — |  | Result code; 0000 means success (standard result pattern) (s.183) |
-| `sonucMesaji` | string |  | — |  | Result explanation (standard result pattern) (s.183) |
+| `islemTarihi` | date |  | — |  | Date of the corrected admission (s.183) |
+| `islemKodu` | string |  | — |  | SUT operation code of the procedure being corrected - the old code, echoed by the response. The guide prints no length (N/A). Its description column repeats the new code's wording ("Planlanan isleme ait Sut islem kodu"); Tablo 4.1.19.a names the column "Degistirilecek isleme ait Sut Islem Kodu" (s.184). |
 | `yeniIslemKodu` | string |  | — |  | New (corrected) SUT operation code (s.184) |
 | `bildirimNo` | integer |  | — |  | Notification number of the registered admission (s.184) |
+| `sonucKodu` | string |  | — |  | Result code; 0000 means success (standard result pattern) (s.184) |
+| `sonucMesaji` | string |  | — |  | Result explanation (standard result pattern) (s.184) |
 
 ## `KemikIligiIslemDuzeltmeGirisDVO`
 

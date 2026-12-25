@@ -1792,6 +1792,17 @@ No real patient/credential data exists.
         3 tables. v0.18.0 RELEASED. Registry: 9 services, 77 methods, 227
         DVOs, 81 enums, 7 rule files, 9 scenarios, 504/504 tests (78
         suites). -->
+   <!-- G68 + RELEASE (2026-12-25): the FIELD AUDIT'S CANDIDATE LIST CLOSED —
+        the last five candidates in three tables: four real columns
+        (KemikIligiIslemDuzeltmeCevapDVO +islemKodu, now in the guide's
+        column order with its result pair cited on s.184;
+        EngellilikRaporDVO 27/30 → 30/30, +muracaatTarihi, raporTarihi,
+        raporBitisTarihi) and one artifact of the text layer (Tablo 4.5.7.b
+        prints the row type KatilimPayiDVO in the parameter name cell;
+        "islemler" is a wrapped tail). The audit learned to set such a line
+        aside as prose and reports 0 candidates. v0.19.0 RELEASED.
+        Registry: 9 services, 77 methods, 227 DVOs, 81 enums, 7 rule
+        files, 9 scenarios, 523/523 tests (80 suites). -->
 5. Add codegen prototype for TypeScript types.
 
 ### v0.4

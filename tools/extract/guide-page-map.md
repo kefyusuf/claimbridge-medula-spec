@@ -20,14 +20,17 @@ Since G62 the page map is backed by two machine checks (v0.13 suite):
   group that completes that table. G64 taught it the guide's "İntager" type
   slip (s.165) and parameter names printed with a capital first letter; G67
   taught it a capitalized name with no inner capital ("Adet", Tablo 4.2.1.j,
-  s.227), read as a name only when the registry carries that word.
+  s.227), read as a name only when the registry carries that word. G68
+  taught it that a lowercase plain word right after a type word is prose,
+  not a row ("… islemler array olarak", Tablo 4.5.7.b, s.294); `--all`
+  lists the lines it sets aside.
 - `node tools/extract/audit-attributes.mjs` (G66) — reads the name, type,
   length and required cells of every guide table row (37 unit tests on the
   row parser, `tools/extract/lib/table-rows.mjs`) and compares them with
   the registry, field by field across every table a DVO is printed in. A
   re-run reports only what is new: the 20 hits reviewed in G66 are listed
   with their reasons in the script's `REVIEWED` table. It also reads 99% of
-  the registered fields (1,378 of 1,385); the rest are listed under "not
+  the registered fields (1,382 of 1,389); the rest are listed under "not
   read" with `--all`.
 
 ## Hasta Kabul (section 4.1)
@@ -140,6 +143,7 @@ and the §4.9 E-İmzalı Rapor branch types listed below.
 | G65 fatura contract completion | 240-246 | RESOLVED for Tablo 4.3.1.a-f and 4.3.2.a-c: research found four faults, not just missing columns. FaturaGirisDVO carried 11 of 16 columns (+yesilKartSevkEdilen×5) and three wrong attributes (ktsHbysKodu is Evet, muvafakatVar is Hayir — mandatory only for uncontracted institutions — and three lengths); FaturaCevapDVO had stayed draft with 4 of 8 columns (completed, reviewed); FaturaIptalCevapDVO carried three columns of its ROW table flattened onto the response — FaturaIptalHataliKayitDVO registered, the response is the guide's 3 columns; FaturaHizmetDetayDVO was a v0.1 placeholder with no table in 3.1.1 (the invoice's service lines are HizmetDetayDVO) and was removed. FaturaHataDVO and FaturaDetayDVO registered. SevkBildirGirisDVO's candidate was a wrapped-name artifact (the tool now rejoins such names) |
 | G66 registry-wide attribute audit | 154-349 | RESOLVED for every registered table: the name, type, length and required cells of all 243 registered tables were read and compared with the registry (99% of the fields). Nine findings, each checked against the page: three lengths (ProvizyonCevapDVO.sonucKodu 4, MajistralHamMaddeDVO.hamMaddeBirimi 1, HizmetDVO.odemeSorguDurum none), four required flags (RaporSorguCevapDVO.raporBilgileri and ImzaliRaporDVO.maluliyetRaporu/engellilikRaporu are Evet in Tablo 4.9.7; AnalikRaporDVO.isKontTarihi is "hayır", mandatory only while the stay continues) and two parameter names (the guide prints `majistralHamMadde` — "kodu" belongs to its plain-language column — and `grupEgitimiSayisi`). Fourteen names the guide prints in another case or with a Turkish letter keep the registry's ASCII camelCase and now say so in their descriptions; three fields the registry models as conditional and four type cells the guide gets wrong are explained in the script. The field audit moved onto the same name resolution: 6 of its 30 candidates were artifacts of captions resolved to the wrong DVO or of a date-led line ending a table, and 7 were wrapped or cut names — 17 candidates remain in 8 tables (section D) |
 | G67 hizmet-kayit column completion | 193-195, 199, 227-231, 234 | RESOLVED for Tablo 4.2.1.e, 4.2.1.f.1, 4.2.1.j, 4.2.1.j.1 and 4.2.1.o: twelve of the seventeen candidates the field audit reported, and a thirteenth column the audit had skipped. DisBilgisiDVO carried 21 of its 25 columns (ozelDurum, disTaahhutNo, cokluOzelDurum and raporTakipNo recovered; ayniFarkliKesi is bound to the enum its five printed values match — the list had been cut in extraction); MajistralIlacDVO +preparatAdet; HastaYatisBilgisiDVO +yatakKodu. TahlilBilgisiDVO carried the five result columns of Tablo 4.2.1.j.1 on the wrong DVO and lacked tahlilSonuclari and the quantity column the guide prints as "Adet": the five moved to TahlilSonucDVO, which is a row of tahlilSonuclari and is now an input composite, and the two were recovered. The field audit learned the capitalized plain-word name that hid "Adet". 5 candidates remain in 3 tables |
+| G68 the last candidate columns | 183-184, 294, 333-334 | RESOLVED — the field audit's candidate list is closed. Tablo 4.1.19.b KemikIligiIslemDuzeltmeCevapDVO carried 6 of its 7 columns (islemKodu, the old SUT code, recovered; the response now follows the guide's column order and its result pair cites s.184). Tablo 4.9.1.g EngellilikRaporDVO carried 27 of 30 (muracaatTarihi, raporTarihi and raporBitisTarihi recovered, between takipNo and raporNo). The fifth candidate was an artifact: Tablo 4.5.7.b prints the row type KatilimPayiDVO in the parameter name cell, and "islemler" is the wrapped tail of its plain-language cell — no column was added. The field audit learned not to read such a line as a row. 0 candidates remain |
 
 **Guide method-catalogue status as of v0.13.0: every method of the §3
 process list (s.149) is registered — 77 methods across §4.1-4.9.** The
@@ -160,7 +164,9 @@ PDF wraps, cuts or prints in another spelling (section D; its report lists
 ten tables, two of which only carry such a name). The column status
 as of v0.18.0: the hizmet-kayit tables are complete as well and 5 candidate
 lines remain in 3 tables (section D; the report lists fourteen tables,
-eleven of which only carry such a name or a code list).
+eleven of which only carry such a name or a code list). The column status
+as of v0.19.0: the field audit reads a candidate missing column in no
+registered table — its list is closed (section D).
 
 **Attribute status as of v0.17.0: every registered table's name, type,
 length and required cells have been compared with the registry** (G66). The
@@ -170,7 +176,7 @@ guide leaves blank while the registry says required (informational — the
 guide leaves that cell blank even for `takipNo`, Tablo 4.2.1.a). Decisions
 the audit cannot make are in section E.
 
-## Not yet extracted (triaged at G62, updated at G66)
+## Not yet extracted (triaged at G62, updated at G68)
 
 The rows this list carried before G62 were stale: the nested entry
 composites, the remaining uzman rapor tabloları (G43d), the E-İmzalı Rapor
@@ -259,20 +265,21 @@ This list used to carry a sixth entry, FaturaHizmetDetayDVO, "for" Tablo
 4.3.1.c — that was wrong: the table is registered as HizmetDetayDVO and the
 placeholder had no table in 3.1.1 at all. It was removed in G65.
 
-### D. Candidate missing columns in registered tables (G63 field audit, 5 left)
+### D. Candidate missing columns in registered tables (G63 field audit, list closed in G68)
 
 `node tools/extract/audit-fields.mjs` compares the parameter-name column of
-every guide table with the fields of the registered DVO. The entries below
-are CANDIDATES: an entry is checked against its page by the group that
-completes that table. G63 completed Tablo 4.1.1.a, 4.1.1.b and 4.2.1.h and
-registered the three admission composites; G64 completed Tablo 4.1.2.a/b;
-G65 completed the fatura tables 4.3.1.a/b and 4.3.2.b; G67 completed the
-hizmet-kayit tables 4.2.1.e, 4.2.1.f.1, 4.2.1.j, 4.2.1.j.1 and 4.2.1.o. A
-`{code-list columns}` entry marks result rows that are code values. Since
-G66 the audit resolves a name the way the attribute audit does — wrapped
-onto the next line, its head lost in the text ("no" → raporNo), cut before
-its DVO suffix — and reports a name the guide prints under another spelling
-as such instead of as a missing column; that removed thirteen of the thirty
+every guide table with the fields of the registered DVO. An entry is a
+CANDIDATE, checked against its page by the group that completes that table.
+G63 completed Tablo 4.1.1.a, 4.1.1.b and 4.2.1.h and registered the three
+admission composites; G64 completed Tablo 4.1.2.a/b; G65 completed the
+fatura tables 4.3.1.a/b and 4.3.2.b; G67 completed the hizmet-kayit tables
+4.2.1.e, 4.2.1.f.1, 4.2.1.j, 4.2.1.j.1 and 4.2.1.o; G68 completed Tablo
+4.1.19.b and 4.9.1.g and settled 4.5.7.b as printed. A `{code-list
+columns}` entry marks result rows that are code values. Since G66 the
+audit resolves a name the way the attribute audit does — wrapped onto the
+next line, its head lost in the text ("no" → raporNo), cut before its DVO
+suffix — and reports a name the guide prints under another spelling as
+such instead of as a missing column; that removed thirteen of the thirty
 entries G65 left (six were captions resolved to the wrong DVO, among them
 the signed-report response, or a table a date-led description line had cut
 short). Since G67 it also reads a parameter name the guide prints with a
@@ -280,12 +287,15 @@ capital first letter and no inner capital, but only when the registry
 carries that word: "Adet" (Tablo 4.2.1.j, s.227) had been skipped as a
 plain-language word, which hid the column. The same rule now reports ten
 names of the kind section E lists, which the audit had been skipping —
-twelve report lines, none of them a candidate.
+twelve report lines, none of them a candidate. Since G68 it sets a line
+aside as prose when a lowercase plain word follows the type word:
+"islemler array olarak" (Tablo 4.5.7.b, s.294) is the wrapped tail of the
+KatilimPayiDVO row's plain-language cell and was the last candidate;
+`--all` lists the three lines set aside, all of that kind.
 
-- 4.1.19.b KemikIligiIslemDuzeltmeCevapDVO — islemKodu (s.184);
-  4.5.7.b KatilimPayiCevapDVO — islemler (s.294).
-- Rapor: 4.9.1.g EngellilikRaporDVO — muracaatTarihi, raporTarihi,
-  raporBitisTarihi (s.333).
+**No candidate remains.** The audit reads what the PDF text layer prints;
+a wrapped or scrambled cell can still hide a row (see the limits below), so
+this closes the audit's list, not the guide.
 
 Registry fields the attribute audit found no guide column for (printed
 under "not read" with `--all`; each needs its provenance checked):
@@ -322,6 +332,9 @@ is only listed, not resolved.
   all sixteen: confirm against a production WSDL, then either rename the
   fourteen or map the two verbatim names to camelCase. `IlacBilgisiDVO.seriNo`
   is the guide's `SN` (Tablo 4.2.1.f, s.199): the same decision.
+  `KatilimPayiCevapDVO.KatilimPayiDVO` — kept verbatim since v0.5.0, because
+  Tablo 4.5.7.b prints the row type in the parameter name cell (s.294) —
+  is of the three names printed as a type: the same decision.
 - **`ekdsYontemGerekce` cardinality.** Tablo 4.1.1.a and 4.1.2.b print
   `Integer[]`; the registry carries one `ekds-yontem-gerekce` code because
   an array cannot bind an enum (PRD 12.4 amendment). Changing the column

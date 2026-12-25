@@ -4,17 +4,17 @@ import { describe, expect, it } from "vitest";
 
 const root = resolve(import.meta.dirname, "..");
 
-describe("release v0.17.0 (Group 66, superseded by v0.18.0)", () => {
-  it("keeps the pre-0.18.0 version history coherent (release superseded)", () => {
+describe("release v0.17.0 (Group 66, superseded by v0.19.0)", () => {
+  it("keeps the pre-0.19.0 version history coherent (release superseded)", () => {
     const specVersion = readFileSync(
       resolve(root, "SPEC_VERSION"),
       "utf8",
     ).trim();
-    expect(specVersion).toBe("0.18.0");
+    expect(specVersion).toBe("0.19.0");
     const pkg = JSON.parse(
       readFileSync(resolve(root, "package.json"), "utf8"),
     ) as { version: string };
-    expect(pkg.version).toBe("0.18.0");
+    expect(pkg.version).toBe("0.19.0");
   });
 
   it("keeps the 0.17.0 release date in the changelog", () => {
@@ -37,7 +37,7 @@ describe("release v0.17.0 (Group 66, superseded by v0.18.0)", () => {
         "utf8",
       ),
     ) as { specVersion: string; methods: unknown[]; dvos: unknown[] };
-    expect(bundle.specVersion).toBe("0.18.0");
+    expect(bundle.specVersion).toBe("0.19.0");
     expect(bundle.methods).toHaveLength(77);
     // An audit changes attributes, not the number of DVOs.
     expect(bundle.dvos).toHaveLength(227);

@@ -17,12 +17,18 @@
  * registry carries that word (looksLikeFieldName). Until v0.18.0 such a row
  * was skipped as a plain-language word, which hid the column.
  *
- * Usage: node tools/extract/audit-fields.mjs
+ * A wrapped plain-language cell can continue with a lowercase word and a
+ * type word - "... islemler array olarak", Tablo 4.5.7.b, s.294 - and that
+ * line is not a row (readsAsRowAfterType). Until v0.19.0 it was reported as
+ * a missing column; --all lists the lines set aside as prose.
+ *
+ * Usage: node tools/extract/audit-fields.mjs [--all]
  */
 import {
   createNameMatcher,
   foldName,
   looksLikeFieldName,
+  readsAsRowAfterType,
   resolveRowName,
   segmentTables,
 } from "./lib/table-rows.mjs";
@@ -64,10 +70,12 @@ const tokensOf = (row) => row.text.split(/\s+/);
 const hasType = (tokens) => tokens.slice(1, 9).some(isTypeToken);
 
 const tables = segmentTables(loadGuideLines());
+const all = process.argv.includes("--all");
 
 let candidates = 0;
 let spellings = 0;
 let codeColumns = 0;
+const prose = [];
 const report = [];
 for (const t of tables) {
   const dvo = resolveDvo(byId, t);
@@ -83,6 +91,10 @@ for (const t of tables) {
     const tokens = tokensOf(row);
     const token = tokens[0];
     if (!token || !hasType(tokens)) return;
+    if (!readsAsRowAfterType(tokens)) {
+      prose.push(`${t.table}: ${row.text} (s.${row.page})`);
+      return;
+    }
     if (CODE_LIKE.test(token)) {
       if (!names.has(token)) codes.add(token);
       return;
@@ -119,3 +131,7 @@ console.log(`tables segmented: ${tables.length}`);
 console.log(`candidate missing columns: ${candidates}`);
 console.log(`names the guide prints under another spelling: ${spellings}`);
 console.log(report.join("\n"));
+console.log(`lines with a type word set aside as prose: ${prose.length}`);
+if (all) {
+  console.log(prose.join("\n"));
+}

@@ -6,7 +6,52 @@ Format: [Keep a Changelog](https://keepachangelog.com); versioning: SemVer
 
 ## [Unreleased]
 
-_Nothing yet — v0.18.0 scope is complete._
+_Nothing yet — v0.19.0 scope is complete._
+
+## [0.19.0] — 2026-12-25
+
+Nineteenth release: **the candidate list of the field audit is closed.**
+The audit pointed at five candidate columns in three tables outside the
+service-record section; four were real, and the fifth was an artifact of
+the PDF text layer. No registered table now lacks a column the audit can
+read.
+
+### Added
+
+- `KemikIligiIslemDuzeltmeCevapDVO` (Tablo 4.1.19.b) recovers `islemKodu` —
+  the SUT operation code of the procedure being corrected, echoed by the
+  response (String, no length). It had carried 6 of its 7 columns.
+- `EngellilikRaporDVO` (Tablo 4.9.1.g) recovers three dates between
+  `takipNo` and `raporNo`: `muracaatTarihi`, `raporTarihi` and
+  `raporBitisTarihi` — String(10), required, dd.MM.yyyy. It had carried 27
+  of its 30 columns.
+
+### Changed
+
+- **`KemikIligiIslemDuzeltmeCevapDVO` follows the guide's column order**:
+  `hastaTcNo`, `islemTarihi`, `islemKodu`, `yeniIslemKodu`, `bildirimNo`,
+  `sonucKodu`, `sonucMesaji`. The result pair had stood third and fourth,
+  ahead of the columns the guide prints first, and cited s.183; it is
+  printed on s.184.
+- `KatilimPayiCevapDVO.KatilimPayiDVO` (Tablo 4.5.7.b) stays as registered:
+  the guide prints the row type in the parameter name cell, and its
+  plain-language cell reads "Katılım Payı alınan işlemler array olarak
+  gönderilir". The field audit's candidate `islemler` was the wrapped tail
+  of that cell. The description and the table-level references say so.
+- The field audit sets a line aside as prose when a lowercase plain word
+  follows a type word — the wrapped plain-language cell above. It reports
+  **0 candidates** (5 in 3 tables before); `--all` lists the three lines it
+  sets aside. This closes the audit's list, not the guide: a wrapped or
+  scrambled cell can still hide a row.
+
+Note for consumers of the generated PHP DTOs: recovered columns are
+inserted in guide order, so positional constructor arguments of
+`KemikIligiIslemDuzeltmeCevapDVO` and `EngellilikRaporDVO` shift — use
+named arguments or `fromArray()`.
+
+No candidate missing column remains (page map, section D). Registry: 9
+services, 77 methods, **227 DVOs**, 81 enums; the generated PHP package
+carries 227 DTO classes and 129 rule classes.
 
 ## [0.18.0] — 2026-12-25
 
