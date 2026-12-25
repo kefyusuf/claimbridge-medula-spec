@@ -4,17 +4,17 @@ import { describe, expect, it } from "vitest";
 
 const root = resolve(import.meta.dirname, "..");
 
-describe("release v0.16.0 (Group 65, superseded by v0.17.0)", () => {
-  it("keeps the pre-0.17.0 version history coherent (release superseded)", () => {
+describe("release v0.16.0 (Group 65, superseded by v0.18.0)", () => {
+  it("keeps the pre-0.18.0 version history coherent (release superseded)", () => {
     const specVersion = readFileSync(
       resolve(root, "SPEC_VERSION"),
       "utf8",
     ).trim();
-    expect(specVersion).toBe("0.17.0");
+    expect(specVersion).toBe("0.18.0");
     const pkg = JSON.parse(
       readFileSync(resolve(root, "package.json"), "utf8"),
     ) as { version: string };
-    expect(pkg.version).toBe("0.17.0");
+    expect(pkg.version).toBe("0.18.0");
   });
 
   it("keeps the 0.16.0 release date in CITATION history", () => {
@@ -38,13 +38,13 @@ describe("release v0.16.0 (Group 65, superseded by v0.17.0)", () => {
         "utf8",
       ),
     ) as { specVersion: string; methods: unknown[]; dvos: unknown[] };
-    expect(bundle.specVersion).toBe("0.17.0");
+    expect(bundle.specVersion).toBe("0.18.0");
     expect(bundle.methods).toHaveLength(77);
     // Three invoice row DVOs registered, one placeholder dropped.
     expect(bundle.dvos).toHaveLength(227);
   });
 
-  it("ships the generated PHP package for 227 DVOs and 128 rules", () => {
+  it("ships the generated PHP package for 227 DVOs and 129 rules", () => {
     const dtoDir = resolve(root, "dist", "php", "src", "Dto");
     const dtoFiles: string[] = [];
     for (const d of readdirSync(dtoDir, { withFileTypes: true })) {
@@ -80,6 +80,6 @@ describe("release v0.16.0 (Group 65, superseded by v0.17.0)", () => {
     }
     // The row DVOs are output rows and the dropped DVO was shared: the
     // rule-class count stays.
-    expect(ruleFiles.length).toBe(128);
+    expect(ruleFiles.length).toBe(129);
   });
 });

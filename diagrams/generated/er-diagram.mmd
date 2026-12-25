@@ -245,7 +245,11 @@ erDiagram
     string solAltCeneAnomaliDis
     string solUstCeneAnomaliDis
     string sutKodu
-    string ayniFarkliKesi
+    enum ayniFarkliKesi
+    string ozelDurum
+    integer disTaahhutNo
+    array cokluOzelDurum
+    string raporTakipNo
   }
   DiyalizRaporBilgisiDVO {
     enum refakatVarMi
@@ -579,6 +583,7 @@ erDiagram
     string ozelDurum
     string aciklama
     array cokluOzelDurum
+    string yatakKodu
   }
   HastaYatisBilgisiRaporDVO {
     string yatisTarihi
@@ -1082,6 +1087,7 @@ erDiagram
     string islemSiraNo
     enum preparatTuru
     string bolunmusTozTuru
+    string preparatAdet
     enum ambalajTuru
     enum ambalajBoyutu
     string ambalajAdet
@@ -1538,20 +1544,22 @@ erDiagram
     string hizmetSunucuRefNo
     string islemSiraNo
     date islemTarihi
+    integer Adet
     string ozelDurum
+    array tahlilSonuclari
     array cokluOzelDurum
     string raporTakipNo
     string istemYapanDrBrans
     array genBilgisi
+  }
+  TahlilSonucDVO {
+    string islemSiraNo
+    string sonuc
     enum tahlilTipi
     string birim
     string sagSol
     enum ayniFarkliKesi
     string aciklama
-  }
-  TahlilSonucDVO {
-    string islemSiraNo
-    string sonuc
   }
   TakipAraCevapDVO {
     string sonucKodu
@@ -2027,6 +2035,7 @@ erDiagram
   DiabetTakipFormuKayitDVO }o--|| akut_komplikasyon : enumRef
   DiabetTakipFormuKayitDVO }o--|| var_yok_bilinmiyor : enumRef
   DigerIslemBilgisiDVO }o--|| ayni_farkli_kesi : enumRef
+  DisBilgisiDVO }o--|| ayni_farkli_kesi : enumRef
   DiyalizRaporBilgisiDVO }o--|| evet_hayir : enumRef
   DoktorBilgisiDVO }o--|| doktor_tipi : enumRef
   ESWLRaporBilgisiDVO }o--|| bobrek_tarafi : enumRef
@@ -2117,8 +2126,8 @@ erDiagram
   RaporOkuTCKimlikNodanDVO }o--|| rapor_turu : enumRef
   SigortaliAdliGecmisDVO }o--|| provizyon_tipi : enumRef
   SutFiyatDVO }o--|| sut_hizmet_turu : enumRef
-  TahlilBilgisiDVO }o--|| tahlil_tipi : enumRef
-  TahlilBilgisiDVO }o--|| ayni_farkli_kesi : enumRef
+  TahlilSonucDVO }o--|| tahlil_tipi : enumRef
+  TahlilSonucDVO }o--|| ayni_farkli_kesi : enumRef
   TakipAraGirisDVO }o--|| evet_hayir : enumRef
   TakipBilgisiGirisDVO }o--|| grup_turu : enumRef
   TakipDVO }o--|| takip_tipi : enumRef

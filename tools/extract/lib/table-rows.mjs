@@ -96,13 +96,20 @@ const FAMILY = {
 };
 
 // camelCase with a capital, a digit or an underscore after the first letter,
-// a PascalCase name, or a registered name the guide prints in plain
-// lowercase ("tarih").
-const looksLikeName = (token, names) =>
-  names.has(fold(token)) ||
+// a PascalCase name, or a word the registry carries as a field name in any
+// case - the guide prints some names with a capital first letter ("Adet",
+// Tablo 4.2.1.j, s.227; "Euroscore", Tablo 4.2.1.c). `foldedNames` holds
+// field names under foldName.
+export const looksLikeFieldName = (token, foldedNames) =>
+  foldedNames.has(fold(token)) ||
   (/^[a-z][A-Za-z0-9_]*$/.test(token) && /[A-Z0-9_]/.test(token.slice(1))) ||
   (/^[A-Z][a-z0-9]+(?:[A-Z][A-Za-z0-9_]*)+$/.test(token) &&
-    !isTypeToken(token, names));
+    !isTypeToken(token, foldedNames));
+
+// The key a field name is matched under: lowercased, Turkish letters folded.
+export const foldName = fold;
+
+const looksLikeName = looksLikeFieldName;
 
 // "Evet", "Evet *", "Evet.", "evet", "Evet(02.07.2018)" → true; "Hayır",
 // "hayır" → false; a cell printing both ("Evet/Hayır") or anything else is

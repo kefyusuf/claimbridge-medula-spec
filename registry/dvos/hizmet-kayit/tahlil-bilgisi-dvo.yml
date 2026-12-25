@@ -9,6 +9,12 @@ sourceRefs:
     page: 227
     section: Tablo 4.2.1.j - TahlilBilgisiDVO (ilk kisim)
     confidence: extracted
+    notes: >-
+      Completed in 0.18.0 against edition 3.1.1 (fourteen columns). The
+      quantity column is registered guide-verbatim as "Adet" (capital A,
+      s.227) and tahlilSonuclari (TahlilSonucDVO[], s.227-228) had been
+      missing. The tahlilTipi, birim, sagSol, ayniFarkliKesi and aciklama
+      rows belong to Tablo 4.2.1.j.1 and moved to TahlilSonucDVO.
   - id: medula-hastane-guide-3-1-1-2026-10-19
     sourceType: official-guide
     guideVersion: "3.1.1"
@@ -151,6 +157,29 @@ fields:
     introducedIn: "0.2.0"
     deprecatedIn: null
 
+  - name: Adet
+    displayName: Adet
+    type: integer
+    enumRef: null
+    required: true
+    length: null
+    description: >-
+      Quantity of the lab test (s.227). The guide prints the parameter with
+      a capital first letter ("Adet", Tablo 4.2.1.j) while sibling tables
+      print "adet"; the registry keeps the guide's print (page map, section
+      E).
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 227
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.18.0"
+    deprecatedIn: null
+
   - name: ozelDurum
     displayName: Ozel Durum
     type: string
@@ -168,6 +197,29 @@ fields:
         confidence: extracted
     conditionalRequired: []
     introducedIn: "0.2.0"
+    deprecatedIn: null
+
+  - name: tahlilSonuclari
+    displayName: Tahlil Sonuclari
+    type: array
+    enumRef: null
+    required: false
+    length: null
+    description: >-
+      The results of the lab tests, TahlilSonucDVO rows (Tablo 4.2.1.j.1,
+      s.228-231). The guide's Gerekli cell prints a condition, not a flag.
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 227
+        confidence: extracted
+    conditionalRequired:
+      - condition: tedaviTuru is "yatarak tedavi" (inpatient), or "ayaktan tedavi" (outpatient) with an EK10C or molecular genetics procedure
+        note: guide - "tedaviTuru 'yatarak tedavi' olanlarda ve tedavi turu 'ayaktan tedavi' olup EK10C veya molekuler genetik islemi olanlarda Evet" (s.227-228)
+    introducedIn: "0.18.0"
     deprecatedIn: null
 
   - name: cokluOzelDurum
@@ -241,103 +293,6 @@ fields:
         sourceType: official-guide
         guideVersion: "3.1.1"
         page: 228
-        confidence: extracted
-    conditionalRequired: []
-    introducedIn: "0.2.0"
-    deprecatedIn: null
-
-  - name: tahlilTipi
-    displayName: Tahlil Tipi
-    type: enum
-    enumRef: tahlil-tipi
-    codeSystem: null
-    required: true
-    length: 6
-    description: Lab-type code - codes 0, HEM102-121, IDR102-128, KGAZ01-17, OGTT01-08 in the tahlil-tipi registry enum
-    sensitive: false
-    syntheticOnlyRecommended: false
-    sourceRefs:
-      - id: medula-hastane-guide-3-1-1-2026-10-19
-        sourceType: official-guide
-        guideVersion: "3.1.1"
-        page: 229
-        confidence: extracted
-    conditionalRequired: []
-    introducedIn: "0.2.0"
-    deprecatedIn: null
-
-  - name: birim
-    displayName: Birim
-    type: string
-    enumRef: null
-    required: true
-    length: 15
-    description: Result unit (s.231)
-    sensitive: false
-    syntheticOnlyRecommended: false
-    sourceRefs:
-      - id: medula-hastane-guide-3-1-1-2026-10-19
-        sourceType: official-guide
-        guideVersion: "3.1.1"
-        page: 231
-        confidence: extracted
-    conditionalRequired: []
-    introducedIn: "0.2.0"
-    deprecatedIn: null
-
-  - name: sagSol
-    displayName: Sag Sol Bilgisi
-    type: string
-    enumRef: null
-    required: false
-    length: 1
-    description: R (Sag) / L (Sol) side code (s.231)
-    sensitive: false
-    syntheticOnlyRecommended: false
-    sourceRefs:
-      - id: medula-hastane-guide-3-1-1-2026-10-19
-        sourceType: official-guide
-        guideVersion: "3.1.1"
-        page: 231
-        confidence: extracted
-    conditionalRequired: []
-    introducedIn: "0.2.0"
-    deprecatedIn: null
-
-  - name: ayniFarkliKesi
-    displayName: Kesi Bilgisi
-    type: enum
-    enumRef: ayni-farkli-kesi
-    codeSystem: null
-    required: false
-    length: 1
-    description: Incision/session relation; codes 1-5 match the ayni-farkli-kesi enum (s.231)
-    sensitive: false
-    syntheticOnlyRecommended: false
-    sourceRefs:
-      - id: medula-hastane-guide-3-1-1-2026-10-19
-        sourceType: official-guide
-        guideVersion: "3.1.1"
-        page: 231
-        confidence: extracted
-    conditionalRequired: []
-    introducedIn: "0.2.0"
-    deprecatedIn: null
-
-  - name: aciklama
-    displayName: Aciklama
-    type: string
-    enumRef: null
-    required: false
-    length: null
-    description: Lab description (s.231)
-    sensitive: false
-    syntheticOnlyRecommended: false
-    sourceRefs:
-      - id: medula-hastane-guide-3-1-1-2026-10-19
-        sourceType: official-guide
-        guideVersion: "3.1.1"
-        page: 231
         confidence: extracted
     conditionalRequired: []
     introducedIn: "0.2.0"

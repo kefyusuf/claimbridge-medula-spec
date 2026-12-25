@@ -22,7 +22,8 @@ describe("php validation rules codegen (Group 48)", () => {
       (acc, d) => (d.isDirectory() ? acc + listRules(d.name).length : acc),
       0,
     );
-    expect(total).toBe(128);
+    // One rule class per input DVO; the lab result row became input in v0.18.0.
+    expect(total).toBe(129);
   });
 
   it("generates the ProvizyonGirisDVO rules from guide data", () => {

@@ -16,6 +16,18 @@ sourceRefs:
     page: 194
     section: Tablo 4.2.1.e - DisBilgisiDVO (devam)
     confidence: extracted
+  - id: medula-hastane-guide-3-1-1-2026-10-19
+    sourceType: official-guide
+    guideVersion: "3.1.1"
+    fetchedAt: "2026-11-15"
+    page: 195
+    section: Tablo 4.2.1.e - DisBilgisiDVO (devam)
+    confidence: extracted
+    notes: >-
+      Completed in 0.18.0 against edition 3.1.1 (twenty-five columns): the
+      ozelDurum, disTaahhutNo, cokluOzelDurum and raporTakipNo columns were
+      recovered, and ayniFarkliKesi is bound to the enum its five printed
+      values match (the list had been cut in extraction).
 fields:
   - name: drTescilNo
     displayName: Doktor Tescil No
@@ -400,11 +412,12 @@ fields:
 
   - name: ayniFarkliKesi
     displayName: Kesi Bilgisi
-    type: string
-    enumRef: null
+    type: enum
+    enumRef: ayni-farkli-kesi
+    codeSystem: null
     required: false
     length: 1
-    description: Incision/session relation; values diverge from the ameliyat table (cut in extraction, s.194) (s.194)
+    description: Incision/session relation; codes 1-5 match the ayni-farkli-kesi enum (s.194)
     sensitive: false
     syntheticOnlyRecommended: false
     sourceRefs:
@@ -415,6 +428,88 @@ fields:
         confidence: extracted
     conditionalRequired: []
     introducedIn: "0.2.0"
+    deprecatedIn: null
+
+  - name: ozelDurum
+    displayName: Ozel Durum
+    type: string
+    enumRef: null
+    required: false
+    length: 1
+    description: Special condition code, Tablo 5.1 OzelDurumVO (s.194)
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 194
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.18.0"
+    deprecatedIn: null
+
+  - name: disTaahhutNo
+    displayName: Dis Taahhut Numarasi
+    type: integer
+    enumRef: null
+    required: false
+    length: null
+    description: >-
+      Commitment (taahhut) number of a denture procedure (s.194). The guide
+      marks the row "Hayır." and states the column becomes mandatory once
+      the system goes live for denture procedures that have a commitment
+      record.
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 194
+        confidence: extracted
+    conditionalRequired:
+      - condition: denture (dis protez) procedures with a commitment record, once the system goes live
+        note: guide - "Taahhut kaydi yapilan dis protez islemleri icin sistem devreye alindiktan sonra zorunlu olacaktir" (s.194)
+    introducedIn: "0.18.0"
+    deprecatedIn: null
+
+  - name: cokluOzelDurum
+    displayName: Coklu Ozel Durum
+    type: array
+    enumRef: null
+    required: false
+    length: null
+    description: Multiple special-condition codes (s.194)
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 194
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.18.0"
+    deprecatedIn: null
+
+  - name: raporTakipNo
+    displayName: Rapor Takip Numarasi
+    type: string
+    enumRef: null
+    required: false
+    length: null
+    description: Report tracking number (s.195)
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 195
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.18.0"
     deprecatedIn: null
 
 status: reviewed

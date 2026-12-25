@@ -6,7 +6,69 @@ Format: [Keep a Changelog](https://keepachangelog.com); versioning: SemVer
 
 ## [Unreleased]
 
-_Nothing yet — v0.17.0 scope is complete._
+_Nothing yet — v0.18.0 scope is complete._
+
+## [0.18.0] — 2026-12-25
+
+Eighteenth release: **the hizmet-kayit columns completed.** The field audit
+pointed at twelve candidate columns in five tables of the service-record
+section (§4.2, s.193-234). Checking each against the rendered page found a
+thirteenth column the audit itself had skipped, and one table carrying the
+columns of another.
+
+### Added
+
+- `DisBilgisiDVO` (Tablo 4.2.1.e) recovers four columns: `ozelDurum`
+  (String 1), `disTaahhutNo` (Integer — optional now, mandatory once the
+  commitment system goes live for denture procedures), `cokluOzelDurum`
+  (String[]) and `raporTakipNo`. It had carried 21 of its 25 columns.
+- `MajistralIlacDVO` (Tablo 4.2.1.f.1) recovers `preparatAdet` — String(4),
+  required when `preparatTuru` is 3 or 4.
+- `TahlilBilgisiDVO` (Tablo 4.2.1.j) recovers two columns: `tahlilSonuclari`,
+  the `TahlilSonucDVO[]` list of the test's results — required for an
+  inpatient stay, or for an outpatient EK10C or molecular genetics
+  procedure, exactly as the Gerekli cell prints it — and the quantity column
+  the guide prints as **`Adet`** (see Changed).
+- `HastaYatisBilgisiDVO` (Tablo 4.2.1.o) recovers `yatakKodu` (String 15,
+  required).
+
+### Changed
+
+- **Five columns change DVO: `tahlilTipi`, `birim`, `sagSol`,
+  `ayniFarkliKesi` and `aciklama` move from `TahlilBilgisiDVO` to
+  `TahlilSonucDVO`** (Tablo 4.2.1.j.1, s.228-231). The table runs from
+  s.228 to s.231 — its caption stands on s.228 and its last four rows on
+  s.231 — and the v0.2 extraction had put its rows on the parent lab test.
+  Read and send them on each result row; nothing else about them changes.
+- **`TahlilSonucDVO` is an input composite.** It is a row of
+  `TahlilBilgisiDVO.tahlilSonuclari`; it had been registered as an output
+  DVO. The generated PHP package gains its rule class (129 rule classes).
+- `DisBilgisiDVO.ayniFarkliKesi` is bound to the `ayni-farkli-kesi` enum:
+  the five values Tablo 4.2.1.e prints (s.194) are those of Tablo 4.2.1.c.
+  The registry had kept a plain string because the list was cut in the
+  extraction.
+- **`TahlilBilgisiDVO.Adet` is guide-verbatim.** The guide prints the
+  parameter with a capital first letter (s.227); every sibling table prints
+  `adet`. The registry keeps the guide's print, as it does for
+  `TakipDVO.HastaBilgileri`, and the description says so. Whether the names
+  the guide prints in another case should follow one rule is left to a WSDL
+  — see the page map, section E, which now also records that
+  `IlacBilgisiDVO.seriNo` is the guide's `SN` (s.199).
+- The field audit reads a parameter name the guide prints with a capital
+  first letter and no inner capital, when the registry carries that word —
+  `Adet` had been skipped as a plain-language word. It now also reports ten
+  names of the kind section E lists, which it had been skipping, as
+  spellings rather than candidates: **5 candidates remain in 3 tables**
+  (`islemKodu`, `islemler`, and the three dates of `EngellilikRaporDVO`).
+
+Note for consumers of the generated PHP DTOs: `TahlilSonucDVO` gains five
+properties and `TahlilBilgisiDVO` loses them, so positional constructor
+arguments of both shift — use named arguments or `fromArray()`.
+`DisBilgisiDVO::$ayniFarkliKesi` is typed `AyniFarkliKesi` (was `string`).
+
+5 candidate missing columns remain in 3 tables (page map, section D).
+Registry: 9 services, 77 methods, **227 DVOs**, 81 enums; the generated PHP
+package carries 227 DTO classes and 129 rule classes.
 
 ## [0.17.0] — 2026-12-18
 

@@ -77,6 +77,27 @@ fields:
     introducedIn: "0.2.0"
     deprecatedIn: null
 
+  - name: preparatAdet
+    displayName: Preparat Adedi
+    type: string
+    enumRef: null
+    required: true
+    length: 4
+    description: Preparation quantity (s.199)
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 199
+        confidence: extracted
+    conditionalRequired:
+      - condition: preparatTuru is 3 (Bolunmus tozlar) or 4 (Sert kapsul ve pastiller)
+        note: 'guide marks this field required in that case (s.199) - "*Preparat Turu : 3, 4 ise Preparat Adet zorunlu"'
+    introducedIn: "0.18.0"
+    deprecatedIn: null
+
   - name: ambalajTuru
     displayName: Ambalaj Turu
     type: enum
