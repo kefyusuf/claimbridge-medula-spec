@@ -1803,6 +1803,21 @@ No real patient/credential data exists.
         aside as prose and reports 0 candidates. v0.19.0 RELEASED.
         Registry: 9 services, 77 methods, 227 DVOs, 81 enums, 7 rule
         files, 9 scenarios, 523/523 tests (80 suites). -->
+   <!-- G69 + RELEASE (2026-12-26): SENSITIVE FIELDS RECOMMEND SYNTHETIC-ONLY
+        VALUES — a registry rule (§17), not a guide finding. 33 of the 67
+        fields flagged sensitive carried syntheticOnlyRecommended false
+        against docs/01-domain-model.md: every sensitive field of the
+        rapor, imzali-rapor, yardimci-islemler, ortodonti, takip-formu and
+        taahhut groups, because the eleven G43–G45 generator scripts
+        defaulted the flag to false. All 33 say true, the generator default
+        follows the sensitive flag, and the reference validator rejects
+        the reverse — the third tooling-enforced field contract. Two guide
+        slips are annotated in their descriptions (Tablo 4.5.8.b repeats
+        two input rows; Tablo 4.1.20.b cross-references the düzeltme
+        response for KemikIligiOkuCevapDVO[]). First patch release under
+        SemVer: no contract changes. v0.19.1 RELEASED. Registry: 9
+        services, 77 methods, 227 DVOs, 81 enums, 7 rule files, 9
+        scenarios, 538/538 tests (82 suites). -->
 5. Add codegen prototype for TypeScript types.
 
 ### v0.4

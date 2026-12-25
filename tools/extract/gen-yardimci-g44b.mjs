@@ -38,7 +38,7 @@ const FIELD = (
   length,
   description,
   sensitive: extra.sensitive ?? false,
-  syntheticOnlyRecommended: extra.syntheticOnly ?? false,
+  syntheticOnlyRecommended: extra.syntheticOnly ?? extra.sensitive ?? false,
   sourceRefs: [
     { ...GUIDE_REF(page), ...(extra.notes ? { notes: extra.notes } : {}) },
   ],

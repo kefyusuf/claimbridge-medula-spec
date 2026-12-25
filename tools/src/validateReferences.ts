@@ -1,7 +1,8 @@
 /**
  * Reference validation (PRD 20.2): id resolution across the registry,
  * the draft-only null-contract rule (amended PRD 12.2), the field enumRef
- * contract (amended PRD 12.4), WSDL manifest resolution (PRD 16.2), and
+ * contract (amended PRD 12.4), the sensitive-field synthetic-only contract
+ * (PRD 17), WSDL manifest resolution (PRD 16.2), and
  * source-reference id resolution (PRD 20.2 rule 8).
  *
  * Sandbox-design sources are self-registered: their ids carry the reserved
@@ -214,6 +215,15 @@ export function validateReferences(reg: Registry): ValidationIssue[] {
         issues.push({
           file,
           message: `field "${name}" has type "${type}" but a non-null enumRef "${enumRef}"`,
+        });
+      }
+      // A sensitive field must recommend synthetic-only values (domain
+      // model; PRD 17). The rule runs one way: a non-sensitive field may
+      // recommend them too.
+      if (f["sensitive"] === true && f["syntheticOnlyRecommended"] !== true) {
+        issues.push({
+          file,
+          message: `sensitive field "${name}" must set syntheticOnlyRecommended (PRD 17)`,
         });
       }
     }

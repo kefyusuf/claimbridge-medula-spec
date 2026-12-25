@@ -66,7 +66,7 @@ fields:
     codeSystem: null
     required: true
     length: null
-    description: Document reference number (s.295).
+    description: Document reference number (s.295). Tablo 4.5.8.b ends with two rows that repeat the first two rows of Tablo 4.5.8.a verbatim, required flag included, although a response table has no Gerekli column; kept as printed since v0.5.0 — whether the response echoes them awaits a production WSDL.
     sensitive: false
     syntheticOnlyRecommended: false
     sourceRefs:
@@ -85,7 +85,7 @@ fields:
     codeSystem: null
     required: true
     length: null
-    description: Code of the calling facility (s.295).
+    description: Code of the calling facility (s.295). Tablo 4.5.8.b ends with two rows that repeat the first two rows of Tablo 4.5.8.a verbatim, required flag included, although a response table has no Gerekli column; kept as printed since v0.5.0 — whether the response echoes them awaits a production WSDL.
     sensitive: false
     syntheticOnlyRecommended: false
     sourceRefs:
