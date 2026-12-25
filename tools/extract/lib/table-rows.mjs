@@ -111,6 +111,31 @@ export const foldName = fold;
 
 const looksLikeName = looksLikeFieldName;
 
+// A lowercase plain word: what a wrapped plain-language cell continues with
+// ("... islemler array olarak", Tablo 4.5.7.b, s.294).
+const PROSE_WORD = /^[\p{Ll}]+$/u;
+
+/**
+ * Whether a line that carries a type word reads as a parameter row after
+ * it: the type cell is followed by a length, a required flag, another type
+ * token or bracket, or a description - or ends the line. A run of lowercase
+ * plain words right after the type is prose that mentions a type word, not
+ * a row. A line without a type word is left to the other gates.
+ */
+export const readsAsRowAfterType = (tokens) => {
+  const offset = tokens.slice(1, 9).findIndex((t) => isTypeToken(t));
+  if (offset < 0) return true;
+  let i = 1 + offset;
+  while (
+    i < tokens.length &&
+    (BRACKET_PIECE.test(tokens[i]) || isTypeToken(tokens[i]))
+  ) {
+    i += 1;
+  }
+  if (i >= tokens.length) return true;
+  return !tokens.slice(i).every((t) => PROSE_WORD.test(t));
+};
+
 // "Evet", "Evet *", "Evet.", "evet", "Evet(02.07.2018)" → true; "Hayır",
 // "hayır" → false; a cell printing both ("Evet/Hayır") or anything else is
 // not a flag - the first two are text, the last leaves the question open.
