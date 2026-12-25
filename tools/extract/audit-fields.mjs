@@ -12,10 +12,17 @@
  * a missing column - the attribute audit (audit-attributes.mjs) tells the
  * two apart.
  *
+ * A parameter name the guide prints with a capital first letter and no
+ * inner capital ("Adet", Tablo 4.2.1.j, s.227) is read as a name when the
+ * registry carries that word (looksLikeFieldName). Until v0.18.0 such a row
+ * was skipped as a plain-language word, which hid the column.
+ *
  * Usage: node tools/extract/audit-fields.mjs
  */
 import {
   createNameMatcher,
+  foldName,
+  looksLikeFieldName,
   resolveRowName,
   segmentTables,
 } from "./lib/table-rows.mjs";
@@ -23,8 +30,11 @@ import { loadDvos, loadGuideLines, resolveDvo } from "./lib/source.mjs";
 
 const registry = loadDvos();
 const byId = new Map(registry.map((d) => [d.id, d]));
+// Every field name the registry carries, folded - a parameter name printed
+// with a capital first letter and no inner capital ("Adet", Tablo 4.2.1.j,
+// s.227) is a name only when the registry carries that word.
 const vocabulary = new Set(
-  registry.flatMap((d) => d.fields.map((f) => f.name)),
+  registry.flatMap((d) => d.fields.map((f) => foldName(f.name))),
 );
 
 // G64: the guide prints one type with a slip - "İntager" (Tablo 4.1.2.a,
@@ -52,14 +62,6 @@ const isTypeToken = (token) => {
 
 const tokensOf = (row) => row.text.split(/\s+/);
 const hasType = (tokens) => tokens.slice(1, 9).some(isTypeToken);
-const isPascalCaseName = (token) =>
-  /^[A-Z][a-z0-9]+(?:[A-Z][A-Za-z0-9]*)+$/.test(token) &&
-  !/(DVO|VO)(\[\])?$/.test(token) &&
-  !isTypeToken(token);
-const looksLikeName = (token) =>
-  (/^[a-z][A-Za-z0-9]*$/.test(token) &&
-    (/[A-Z0-9]/.test(token.slice(1)) || vocabulary.has(token))) ||
-  isPascalCaseName(token);
 
 const tables = segmentTables(loadGuideLines());
 
@@ -85,7 +87,7 @@ for (const t of tables) {
       if (!names.has(token)) codes.add(token);
       return;
     }
-    if (!looksLikeName(token)) return;
+    if (!looksLikeFieldName(token, vocabulary)) return;
     const line = resolveRowName(t.rows, i, matcher);
     if (line) {
       if (line.hit.printedAs !== undefined) {

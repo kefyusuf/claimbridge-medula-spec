@@ -294,9 +294,15 @@ describe("field audit name gate (Group 67)", () => {
   it("reads the names it read before", () => {
     expect(looksLikeFieldName("hizmetSunucuRefNo", vocabulary)).toBe(true);
     expect(looksLikeFieldName("tahlilTipi", vocabulary)).toBe(true);
-    // PascalCase names, with or without a registry match.
-    expect(looksLikeFieldName("Euroscore", new Set())).toBe(true);
+    // A PascalCase name, with or without a registry match.
     expect(looksLikeFieldName("HastaBilgileri", new Set())).toBe(true);
+  });
+
+  it("reads the other capitalized plain words the registry carries", () => {
+    // "Euroscore Euroscore String 1 Evet" (Tablo 4.2.1.c, s.191) and
+    // "Seviye Yatak Seviye int N/A" (s.301) are of the same class as "Adet".
+    expect(looksLikeFieldName("Euroscore", new Set(["euroscore"]))).toBe(true);
+    expect(looksLikeFieldName("Seviye", new Set(["seviye"]))).toBe(true);
   });
 
   it("does not read a capitalized word of a wrapped cell or a code list", () => {

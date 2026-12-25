@@ -1,13 +1,41 @@
 id: TahlilSonucDVO
 domain: hizmet-kayit
-direction: output
+direction: input
 sourceRefs:
   - id: medula-hastane-guide-3-1-1-2026-10-19
     sourceType: official-guide
     guideVersion: "3.1.1"
     fetchedAt: "2026-11-15"
     page: 228
-    section: Tablo 4.2.1.j.1 - TahlilSonucDVO
+    section: Tablo 4.2.1.j.1 - TahlilSonucDVO (ilk kisim)
+    confidence: extracted
+    notes: >-
+      Completed in 0.18.0 against edition 3.1.1. Tablo 4.2.1.j.1 runs from
+      s.228 to s.231; its tahlilTipi, birim, sagSol, ayniFarkliKesi and
+      aciklama rows had been registered since v0.2.0 on the parent
+      TahlilBilgisiDVO (Tablo 4.2.1.j). The DVO is a row of
+      TahlilBilgisiDVO.tahlilSonuclari, so it is an input composite (it had
+      been registered as output).
+  - id: medula-hastane-guide-3-1-1-2026-10-19
+    sourceType: official-guide
+    guideVersion: "3.1.1"
+    fetchedAt: "2026-11-15"
+    page: 229
+    section: Tablo 4.2.1.j.1 - TahlilSonucDVO (devam)
+    confidence: extracted
+  - id: medula-hastane-guide-3-1-1-2026-10-19
+    sourceType: official-guide
+    guideVersion: "3.1.1"
+    fetchedAt: "2026-11-15"
+    page: 230
+    section: Tablo 4.2.1.j.1 - TahlilSonucDVO (devam)
+    confidence: extracted
+  - id: medula-hastane-guide-3-1-1-2026-10-19
+    sourceType: official-guide
+    guideVersion: "3.1.1"
+    fetchedAt: "2026-11-15"
+    page: 231
+    section: Tablo 4.2.1.j.1 - TahlilSonucDVO (devam)
     confidence: extracted
 fields:
   - name: islemSiraNo
@@ -16,7 +44,10 @@ fields:
     enumRef: null
     required: true
     length: 15
-    description: Sequence number; null-on-input pattern while registering (s.228)
+    description: >-
+      Sequence number of the saved service (s.228). The guide marks the row
+      Evet while its description says the value is null when registering -
+      Medula fills it after the save and returns it in the response.
     sensitive: false
     syntheticOnlyRecommended: true
     sourceRefs:
@@ -43,6 +74,106 @@ fields:
         sourceType: official-guide
         guideVersion: "3.1.1"
         page: 228
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.2.0"
+    deprecatedIn: null
+
+  - name: tahlilTipi
+    displayName: Tahlil Tipi
+    type: enum
+    enumRef: tahlil-tipi
+    codeSystem: null
+    required: true
+    length: 6
+    description: Lab-type code of the result - codes 0, HEM102-121, IDR102-128, KGAZ01-17, OGTT01-08 in the tahlil-tipi registry enum (s.229-231)
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 229
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.2.0"
+    deprecatedIn: null
+
+  - name: birim
+    displayName: Birim
+    type: string
+    enumRef: null
+    required: true
+    length: 15
+    description: Unit of the result (s.231)
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 231
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.2.0"
+    deprecatedIn: null
+
+  - name: sagSol
+    displayName: Sag Sol Bilgisi
+    type: string
+    enumRef: null
+    required: false
+    length: 1
+    description: R (Sag) / L (Sol) side code (s.231)
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 231
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.2.0"
+    deprecatedIn: null
+
+  - name: ayniFarkliKesi
+    displayName: Kesi Bilgisi
+    type: enum
+    enumRef: ayni-farkli-kesi
+    codeSystem: null
+    required: false
+    length: 1
+    description: >-
+      Incision/session relation; codes 1-5 match the ayni-farkli-kesi enum.
+      This table words codes 4 and 5 as "farkli branş" where the enum's
+      labels (Tablo 4.2.1.c) say "farkli klinik kod" (s.231)
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 231
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.2.0"
+    deprecatedIn: null
+
+  - name: aciklama
+    displayName: Aciklama
+    type: string
+    enumRef: null
+    required: false
+    length: null
+    description: Lab result description; the guide prints no description for the column (s.231)
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 231
         confidence: extracted
     conditionalRequired: []
     introducedIn: "0.2.0"
