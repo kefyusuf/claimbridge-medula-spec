@@ -4,28 +4,26 @@ import { describe, expect, it } from "vitest";
 
 const root = resolve(import.meta.dirname, "..");
 
-describe("release v0.17.0 (Group 66)", () => {
-  it("bumps SPEC_VERSION and package.json to 0.17.0", () => {
+describe("release v0.17.0 (Group 66, superseded by v0.18.0)", () => {
+  it("keeps the pre-0.18.0 version history coherent (release superseded)", () => {
     const specVersion = readFileSync(
       resolve(root, "SPEC_VERSION"),
       "utf8",
     ).trim();
-    expect(specVersion).toBe("0.17.0");
+    expect(specVersion).toBe("0.18.0");
     const pkg = JSON.parse(
       readFileSync(resolve(root, "package.json"), "utf8"),
     ) as { version: string };
-    expect(pkg.version).toBe("0.17.0");
+    expect(pkg.version).toBe("0.18.0");
   });
 
-  it("bumps CITATION.cff to 0.17.0", () => {
-    const citation = readFileSync(resolve(root, "CITATION.cff"), "utf8");
-    expect(citation).toContain("version: 0.17.0");
-    expect(citation).toContain('date-released: "2026-12-18"');
+  it("keeps the 0.17.0 release date in the changelog", () => {
+    const changelog = readFileSync(resolve(root, "CHANGELOG.md"), "utf8");
+    expect(changelog).toContain("## [0.17.0] — 2026-12-18");
   });
 
   it("records the 0.17.0 release and the corrected names in the changelog", () => {
     const changelog = readFileSync(resolve(root, "CHANGELOG.md"), "utf8");
-    expect(changelog).toContain("## [0.17.0] — 2026-12-18");
     expect(changelog).toContain("### Fixed");
     // Two parameter names change on the wire: announced, never silently.
     expect(changelog).toContain("majistralHamMadde");
@@ -39,13 +37,13 @@ describe("release v0.17.0 (Group 66)", () => {
         "utf8",
       ),
     ) as { specVersion: string; methods: unknown[]; dvos: unknown[] };
-    expect(bundle.specVersion).toBe("0.17.0");
+    expect(bundle.specVersion).toBe("0.18.0");
     expect(bundle.methods).toHaveLength(77);
     // An audit changes attributes, not the number of DVOs.
     expect(bundle.dvos).toHaveLength(227);
   });
 
-  it("ships the generated PHP package for 227 DVOs and 128 rules", () => {
+  it("ships the generated PHP package for 227 DVOs and 129 rules", () => {
     const php = (dir: string) => {
       const files: string[] = [];
       for (const d of readdirSync(resolve(root, "dist", "php", "src", dir), {
@@ -61,7 +59,7 @@ describe("release v0.17.0 (Group 66)", () => {
       return files;
     };
     expect(php("Dto").length).toBe(227);
-    expect(php("Rules").length).toBe(128);
+    expect(php("Rules").length).toBe(129);
     expect(existsSync(resolve(root, "dist", "php", "src", "Enum"))).toBe(true);
   });
 });

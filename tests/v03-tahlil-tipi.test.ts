@@ -43,8 +43,9 @@ describe("v0.3 tahlil-tipi (Group 33)", () => {
     expect(notes).toContain("IDR124");
   });
 
-  it("binds TahlilBilgisiDVO tahlilTipi to the enum", () => {
-    const dvo = reg.dvos.find((d) => d.data["id"] === "TahlilBilgisiDVO");
+  it("binds TahlilSonucDVO tahlilTipi to the enum", () => {
+    // The catalog is printed in Tablo 4.2.1.j.1 (the row moved in v0.18.0).
+    const dvo = reg.dvos.find((d) => d.data["id"] === "TahlilSonucDVO");
     const tahlilTipi = (
       dvo?.data["fields"] as Array<Record<string, unknown>>
     ).find((f) => f["name"] === "tahlilTipi");

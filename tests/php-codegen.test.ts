@@ -139,8 +139,8 @@ describe("php package pruning (Group 65)", () => {
 
   it("builds the package as a pure path -> content map", () => {
     const files = buildPhp(loadRegistry(root));
-    // 81 enums + 227 DTOs + 128 rule classes (input DVOs only) + composer + README.
-    expect(files.size).toBe(81 + 227 + 128 + 2);
+    // 81 enums + 227 DTOs + 129 rule classes (input DVOs only) + composer + README.
+    expect(files.size).toBe(81 + 227 + 129 + 2);
     expect(files.has("src/Dto/FaturaKayit/FaturaHizmetDetayDVO.php")).toBe(
       false,
     );

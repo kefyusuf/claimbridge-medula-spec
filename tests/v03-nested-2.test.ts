@@ -60,8 +60,10 @@ describe("v0.3 nested 2 (Group 22)", () => {
     expect(JSON.stringify(islem?.data["sourceRefs"])).toContain('"page":243');
   });
 
-  it("enriches TahlilBilgisiDVO with the s.231 tail fields", () => {
-    const dvo = reg.dvos.find((d) => d.data["id"] === "TahlilBilgisiDVO");
+  it("carries the s.231 tail fields on TahlilSonucDVO (moved from TahlilBilgisiDVO in v0.18.0)", () => {
+    // Tablo 4.2.1.j.1 runs from s.228 to s.231; v0.3 had put its rows on
+    // the parent lab test DVO.
+    const dvo = reg.dvos.find((d) => d.data["id"] === "TahlilSonucDVO");
     const byName = new Map(
       (dvo?.data["fields"] as Array<Record<string, unknown>>).map((f) => [
         f["name"] as string,
