@@ -10,3 +10,6 @@ diagrams/generated/
 
 # Lockfile is machine-managed.
 pnpm-lock.yaml
+
+# Local code-graph tool cache (untracked, never committed).
+graft/
