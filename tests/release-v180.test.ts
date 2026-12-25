@@ -25,28 +25,26 @@ const rules = (domain: string, dvo: string): string =>
     "utf8",
   );
 
-describe("release v0.18.0 (Group 67)", () => {
-  it("bumps SPEC_VERSION and package.json to 0.18.0", () => {
+describe("release v0.18.0 (Group 67, superseded by v0.19.0)", () => {
+  it("keeps the pre-0.19.0 version history coherent (release superseded)", () => {
     const specVersion = readFileSync(
       resolve(root, "SPEC_VERSION"),
       "utf8",
     ).trim();
-    expect(specVersion).toBe("0.18.0");
+    expect(specVersion).toBe("0.19.0");
     const pkg = JSON.parse(
       readFileSync(resolve(root, "package.json"), "utf8"),
     ) as { version: string };
-    expect(pkg.version).toBe("0.18.0");
+    expect(pkg.version).toBe("0.19.0");
   });
 
-  it("bumps CITATION.cff to 0.18.0", () => {
-    const citation = readFileSync(resolve(root, "CITATION.cff"), "utf8");
-    expect(citation).toContain("version: 0.18.0");
-    expect(citation).toContain('date-released: "2026-12-25"');
+  it("keeps the 0.18.0 release date in the changelog", () => {
+    const changelog = readFileSync(resolve(root, "CHANGELOG.md"), "utf8");
+    expect(changelog).toContain("## [0.18.0] — 2026-12-25");
   });
 
   it("records the 0.18.0 release and the moved result columns in the changelog", () => {
     const changelog = readFileSync(resolve(root, "CHANGELOG.md"), "utf8");
-    expect(changelog).toContain("## [0.18.0] — 2026-12-25");
     expect(changelog).toContain("### Added");
     // Five columns change DVO on the wire: announced, never silently.
     expect(changelog).toContain("TahlilSonucDVO");
@@ -60,7 +58,7 @@ describe("release v0.18.0 (Group 67)", () => {
         "utf8",
       ),
     ) as { specVersion: string; methods: unknown[]; dvos: unknown[] };
-    expect(bundle.specVersion).toBe("0.18.0");
+    expect(bundle.specVersion).toBe("0.19.0");
     expect(bundle.methods).toHaveLength(77);
     // Columns are completed, no DVO is added or removed.
     expect(bundle.dvos).toHaveLength(227);

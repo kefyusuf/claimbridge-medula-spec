@@ -153,7 +153,9 @@ describe("imzali rapor kaydet composite (G45c-b, guide s.330-336)", () => {
   });
 
   it("verifies the EngellilikRaporDVO chain (4.9.1.g-i)", () => {
-    expect(fields("engellilik-rapor-dvo")).toHaveLength(27);
+    // Thirty columns since v0.19.0: the three dates of Tablo 4.9.1.g were
+    // recovered.
+    expect(fields("engellilik-rapor-dvo")).toHaveLength(30);
     expect(
       field("engellilik-rapor-dvo", "engelOrani")["description"],
     ).toContain("0 and 100");
