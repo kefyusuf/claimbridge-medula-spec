@@ -108,7 +108,7 @@ fields:
     length: null
     description: Citizen ID of the person receiving the orthodontic procedure; the guide types it long (s.326).
     sensitive: true
-    syntheticOnlyRecommended: false
+    syntheticOnlyRecommended: true
     sourceRefs:
       - id: medula-hastane-guide-3-1-1-2026-10-19
         sourceType: official-guide

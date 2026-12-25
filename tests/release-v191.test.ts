@@ -60,10 +60,24 @@ describe("release v0.19.1 (Group 69)", () => {
     expect(bundle.dvos).toHaveLength(227);
   });
 
-  it("ships the generated PHP package unchanged: 227 DVOs and 129 rules", () => {
+  it("keeps the PHP package's shape: 227 DVOs and 129 rule classes", () => {
     expect(php("Dto").length).toBe(227);
     expect(php("Rules").length).toBe(129);
     expect(existsSync(resolve(root, "dist", "php", "src", "Enum"))).toBe(true);
+  });
+
+  it("carries the two annotations into the PHP docblocks", () => {
+    const read = (domain: string, dvo: string): string =>
+      readFileSync(
+        resolve(root, "dist", "php", "src", "Dto", domain, `${dvo}.php`),
+        "utf8",
+      );
+    expect(read("HastaKabul", "KemikIligiTCIleOkuCevapDVO")).toContain(
+      "the item table is Tablo 4.1.18.b",
+    );
+    expect(read("YardimciIslemler", "TakipBilgisiCevapDVO")).toContain(
+      "repeat the first two rows of Tablo 4.5.8.a",
+    );
   });
 
   it("recommends synthetic-only values on all 67 sensitive fields", () => {

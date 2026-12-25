@@ -11,7 +11,7 @@ fields:
     length: 11
     description: Beneficiary citizen ID; mandatory when neither karneNo nor sosyalGuvenlikNo is provided (s.268).
     sensitive: true
-    syntheticOnlyRecommended: false
+    syntheticOnlyRecommended: true
     sourceRefs:
       - id: medula-hastane-guide-3-1-1-2026-10-19
         sourceType: official-guide
@@ -150,7 +150,7 @@ fields:
     length: null
     description: Beneficiary phone — first occurrence (s.271; lowercase guide row without a length).
     sensitive: true
-    syntheticOnlyRecommended: false
+    syntheticOnlyRecommended: true
     sourceRefs:
       - id: medula-hastane-guide-3-1-1-2026-10-19
         sourceType: official-guide
@@ -283,7 +283,7 @@ fields:
     length: 50
     description: Beneficiary phone — second occurrence with length 50 (s.272).
     sensitive: true
-    syntheticOnlyRecommended: false
+    syntheticOnlyRecommended: true
     sourceRefs:
       - id: medula-hastane-guide-3-1-1-2026-10-19
         sourceType: official-guide

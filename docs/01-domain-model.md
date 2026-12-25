@@ -39,11 +39,15 @@ or `shared`.
 
 A DVO member. Typed by eight allowed types (`string`, `integer`,
 `decimal`, `boolean`, `date`, `array`, `object`, `enum`). Fields flagged
-`sensitive: true` (identity, phone, address) must be `syntheticOnlyRecommended`
-in examples. Two contracts are enforced by tooling:
+`sensitive: true` (identity, phone, address) recommend synthetic-only
+values: examples and tests use `SYNTHETIC_*` placeholders for them.
+Three contracts are enforced by tooling:
 
 - `type: enum` fields **must** declare `enumRef` pointing at a registry
   enum; all other types must keep it `null`.
+- `sensitive: true` fields **must** carry `syntheticOnlyRecommended: true`
+  (since v0.19.1). The rule runs one way: a non-sensitive key such as
+  `takipNo` may recommend synthetic-only values too.
 - `conditionalRequired` records structured conditions (e.g. `takipNo`
   becomes required when `takipTipi` is `B`).
 

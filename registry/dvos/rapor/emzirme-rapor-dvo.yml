@@ -68,7 +68,7 @@ fields:
     length: 11
     description: Mother's citizen ID when the nursing report is issued on behalf of the father (s.261).
     sensitive: true
-    syntheticOnlyRecommended: false
+    syntheticOnlyRecommended: true
     sourceRefs:
       - id: medula-hastane-guide-3-1-1-2026-10-19
         sourceType: official-guide

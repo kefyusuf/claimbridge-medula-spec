@@ -30,7 +30,7 @@ fields:
     length: 11
     description: Board-head physician's citizen ID (s.347).
     sensitive: true
-    syntheticOnlyRecommended: false
+    syntheticOnlyRecommended: true
     sourceRefs:
       - id: medula-hastane-guide-3-1-1-2026-10-19
         sourceType: official-guide

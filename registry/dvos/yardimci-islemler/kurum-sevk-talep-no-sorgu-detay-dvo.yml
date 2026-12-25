@@ -30,7 +30,7 @@ fields:
     length: 11
     description: Patient citizen ID (s.308).
     sensitive: true
-    syntheticOnlyRecommended: false
+    syntheticOnlyRecommended: true
     sourceRefs:
       - id: medula-hastane-guide-3-1-1-2026-10-19
         sourceType: official-guide
@@ -144,7 +144,7 @@ fields:
     length: null
     description: Citizen ID of the applicant's insured person (s.308).
     sensitive: true
-    syntheticOnlyRecommended: false
+    syntheticOnlyRecommended: true
     sourceRefs:
       - id: medula-hastane-guide-3-1-1-2026-10-19
         sourceType: official-guide
