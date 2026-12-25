@@ -312,7 +312,7 @@ Domain: `hizmet-kayit` · Direction: `input` · Status: `reviewed` · Source ref
 
 ## `DisBilgisiDVO`
 
-Domain: `hizmet-kayit` · Direction: `input` · Status: `reviewed` · Source refs: medula-hastane-guide-3-1-1-2026-10-19, medula-hastane-guide-3-1-1-2026-10-19
+Domain: `hizmet-kayit` · Direction: `input` · Status: `reviewed` · Source refs: medula-hastane-guide-3-1-1-2026-10-19, medula-hastane-guide-3-1-1-2026-10-19, medula-hastane-guide-3-1-1-2026-10-19
 
 | Field | Type | Required | Enum ref | Sensitive | Description |
 | --- | --- | --- | --- | --- | --- |
@@ -336,7 +336,11 @@ Domain: `hizmet-kayit` · Direction: `input` · Status: `reviewed` · Source ref
 | `solAltCeneAnomaliDis` | string |  | — |  | E when an operation was performed on an anomalous tooth (s.194) |
 | `solUstCeneAnomaliDis` | string |  | — |  | E when an operation was performed on an anomalous tooth (s.194) |
 | `sutKodu` | string |  | — |  | SUT-defined operation code (s.194) |
-| `ayniFarkliKesi` | string |  | — |  | Incision/session relation; values diverge from the ameliyat table (cut in extraction, s.194) (s.194) |
+| `ayniFarkliKesi` | enum |  | ayni-farkli-kesi |  | Incision/session relation; codes 1-5 match the ayni-farkli-kesi enum (s.194) |
+| `ozelDurum` | string |  | — |  | Special condition code, Tablo 5.1 OzelDurumVO (s.194) |
+| `disTaahhutNo` | integer |  | — |  | Commitment (taahhut) number of a denture procedure (s.194). The guide marks the row "Hayır." and states the column becomes mandatory once the system goes live for denture procedures that have a commitment record. |
+| `cokluOzelDurum` | array |  | — |  | Multiple special-condition codes (s.194) |
+| `raporTakipNo` | string |  | — |  | Report tracking number (s.195) |
 
 ## `DiyalizRaporBilgisiDVO`
 
@@ -895,6 +899,7 @@ Domain: `hizmet-kayit` · Direction: `input` · Status: `reviewed` · Source ref
 | `ozelDurum` | string |  | — |  | Special condition code, Tablo 5.1 OzelDurumVO (s.234) |
 | `aciklama` | string |  | — |  | Hospitalization description (s.234) |
 | `cokluOzelDurum` | array |  | — |  | Multiple special-condition codes (s.234) |
+| `yatakKodu` | string |  | — |  | Bed code (s.234) |
 
 ## `HastaYatisBilgisiRaporDVO`
 
@@ -1718,6 +1723,7 @@ Domain: `hizmet-kayit` · Direction: `input` · Status: `reviewed` · Source ref
 | `islemSiraNo` | string |  | — |  | Sequence number; null-on-input pattern (s.199) |
 | `preparatTuru` | enum |  | preparat-turu |  | Preparation type - codes 1-8 in the preparat-turu registry enum (s.199) |
 | `bolunmusTozTuru` | string |  | — |  | Powder-division type; required when preparatTuru is 3 (s.199) |
+| `preparatAdet` | string |  | — |  | Preparation quantity (s.199) |
 | `ambalajTuru` | enum |  | ambalaj-turu |  | Packaging type - codes 1-3 in the ambalaj-turu registry enum (s.200) |
 | `ambalajBoyutu` | enum |  | ambalaj-boyutu |  | Packaging size code; the guide lists ~30 codes (1-19, 21-31) - enum candidate for v0.3 (s.200) |
 | `ambalajAdet` | string |  | — |  | Packaging quantity (s.200) |
@@ -2449,25 +2455,27 @@ Domain: `hizmet-kayit` · Direction: `input` · Status: `reviewed` · Source ref
 | `hizmetSunucuRefNo` | string |  | — |  | Institution reference paired with islemSiraNo (s.227) |
 | `islemSiraNo` | string |  | — |  | Sequence number; null-on-input pattern (s.227) |
 | `islemTarihi` | date |  | — |  | Lab test date, dd.mm.yyyy (s.228) |
+| `Adet` | integer |  | — |  | Quantity of the lab test (s.227). The guide prints the parameter with a capital first letter ("Adet", Tablo 4.2.1.j) while sibling tables print "adet"; the registry keeps the guide's print (page map, section E). |
 | `ozelDurum` | string |  | — |  | Special condition code, Tablo 5.1 OzelDurumVO (s.228) |
+| `tahlilSonuclari` | array |  | — |  | The results of the lab tests, TahlilSonucDVO rows (Tablo 4.2.1.j.1, s.228-231). The guide's Gerekli cell prints a condition, not a flag. |
 | `cokluOzelDurum` | array |  | — |  | Multiple special-condition codes (s.228) |
 | `raporTakipNo` | string |  | — |  | Report tracking number (s.228) |
 | `istemYapanDrBrans` | string |  | — |  | Branch code of the requesting doctor (s.228) |
 | `genBilgisi` | array |  | — |  | Gene details, expanded as the GenBilgisiDVO registry entity (Tablo 4.2.1.j.2, s.231) (s.228) |
-| `tahlilTipi` | enum |  | tahlil-tipi |  | Lab-type code - codes 0, HEM102-121, IDR102-128, KGAZ01-17, OGTT01-08 in the tahlil-tipi registry enum |
-| `birim` | string |  | — |  | Result unit (s.231) |
-| `sagSol` | string |  | — |  | R (Sag) / L (Sol) side code (s.231) |
-| `ayniFarkliKesi` | enum |  | ayni-farkli-kesi |  | Incision/session relation; codes 1-5 match the ayni-farkli-kesi enum (s.231) |
-| `aciklama` | string |  | — |  | Lab description (s.231) |
 
 ## `TahlilSonucDVO`
 
-Domain: `hizmet-kayit` · Direction: `output` · Status: `reviewed` · Source refs: medula-hastane-guide-3-1-1-2026-10-19
+Domain: `hizmet-kayit` · Direction: `input` · Status: `reviewed` · Source refs: medula-hastane-guide-3-1-1-2026-10-19, medula-hastane-guide-3-1-1-2026-10-19, medula-hastane-guide-3-1-1-2026-10-19, medula-hastane-guide-3-1-1-2026-10-19
 
 | Field | Type | Required | Enum ref | Sensitive | Description |
 | --- | --- | --- | --- | --- | --- |
-| `islemSiraNo` | string |  | — |  | Sequence number; null-on-input pattern while registering (s.228) |
+| `islemSiraNo` | string |  | — |  | Sequence number of the saved service (s.228). The guide marks the row Evet while its description says the value is null when registering - Medula fills it after the save and returns it in the response. |
 | `sonuc` | string |  | — |  | Lab result value; must be +, - or a numeric value (s.228) |
+| `tahlilTipi` | enum |  | tahlil-tipi |  | Lab-type code of the result - codes 0, HEM102-121, IDR102-128, KGAZ01-17, OGTT01-08 in the tahlil-tipi registry enum (s.229-231) |
+| `birim` | string |  | — |  | Unit of the result (s.231) |
+| `sagSol` | string |  | — |  | R (Sag) / L (Sol) side code (s.231) |
+| `ayniFarkliKesi` | enum |  | ayni-farkli-kesi |  | Incision/session relation; codes 1-5 match the ayni-farkli-kesi enum. This table words codes 4 and 5 as "farkli branş" where the enum's labels (Tablo 4.2.1.c) say "farkli klinik kod" (s.231) |
+| `aciklama` | string |  | — |  | Lab result description; the guide prints no description for the column (s.231) |
 
 ## `TakipAraCevapDVO`
 

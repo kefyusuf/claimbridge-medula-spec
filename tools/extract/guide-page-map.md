@@ -278,9 +278,9 @@ the signed-report response, or a table a date-led description line had cut
 short). Since G67 it also reads a parameter name the guide prints with a
 capital first letter and no inner capital, but only when the registry
 carries that word: "Adet" (Tablo 4.2.1.j, s.227) had been skipped as a
-plain-language word, which hid the column. The same rule now reports the
-section E names the audit had been skipping — twelve report lines, ten
-names, none of them a candidate.
+plain-language word, which hid the column. The same rule now reports ten
+names of the kind section E lists, which the audit had been skipping —
+twelve report lines, none of them a candidate.
 
 - 4.1.19.b KemikIligiIslemDuzeltmeCevapDVO — islemKodu (s.184);
   4.5.7.b KatilimPayiCevapDVO — islemler (s.294).

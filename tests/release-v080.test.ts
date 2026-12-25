@@ -34,7 +34,7 @@ describe("release v0.8.0 (Group 48, superseded by v0.18.0)", () => {
           .map((f) => `${d.name}/${f}`),
       );
     }
-    expect(files).toHaveLength(128);
+    expect(files).toHaveLength(129);
     expect(files).toContain("HastaKabul/ProvizyonGirisDVORules.php");
   });
 

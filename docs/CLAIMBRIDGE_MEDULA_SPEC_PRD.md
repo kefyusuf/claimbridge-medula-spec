@@ -1777,6 +1777,21 @@ No real patient/credential data exists.
         cardinality) are in the page map, section E. v0.17.0 RELEASED.
         Registry: 9 services, 77 methods, 227 DVOs, 81 enums, 7 rule
         files, 9 scenarios, 481/481 tests (76 suites). -->
+   <!-- G67 + RELEASE (2026-12-25): the HIZMET-KAYIT columns completed —
+        twelve of the field audit's candidates in five tables (§4.2), a
+        thirteenth column the audit had skipped, and one table carrying
+        another's columns. DisBilgisiDVO 21/25 → 25/25 (+ozelDurum,
+        disTaahhutNo, cokluOzelDurum, raporTakipNo; ayniFarkliKesi bound
+        to its enum); MajistralIlacDVO +preparatAdet; HastaYatisBilgisiDVO
+        +yatakKodu; TahlilBilgisiDVO +tahlilSonuclari and the quantity
+        column the guide prints as "Adet" (kept verbatim), while its five
+        result columns — tahlilTipi, birim, sagSol, ayniFarkliKesi,
+        aciklama — moved to TahlilSonucDVO (Tablo 4.2.1.j.1), now an input
+        row DVO (129 rule classes). The field audit learned the
+        capitalized plain-word name that hid "Adet". 5 candidates left in
+        3 tables. v0.18.0 RELEASED. Registry: 9 services, 77 methods, 227
+        DVOs, 81 enums, 7 rule files, 9 scenarios, 504/504 tests (78
+        suites). -->
 5. Add codegen prototype for TypeScript types.
 
 ### v0.4
