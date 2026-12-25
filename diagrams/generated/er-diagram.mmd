@@ -359,6 +359,9 @@ erDiagram
     array fotograf
     integer tesisKodu
     string takipNo
+    date muracaatTarihi
+    date raporTarihi
+    date raporBitisTarihi
     string raporNo
     enum muracaatTuru
     enum muracaatNedeni
@@ -940,10 +943,11 @@ erDiagram
   KemikIligiIslemDuzeltmeCevapDVO {
     string hastaTcNo
     date islemTarihi
-    string sonucKodu
-    string sonucMesaji
+    string islemKodu
     string yeniIslemKodu
     integer bildirimNo
+    string sonucKodu
+    string sonucMesaji
   }
   KemikIligiIslemDuzeltmeGirisDVO {
     string hastaTcNo
