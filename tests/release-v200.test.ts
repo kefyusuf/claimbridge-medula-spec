@@ -112,7 +112,8 @@ describe("release v0.20.0 (Group 70)", () => {
     expect(rules("FaturaKayit", "UtsKesinlestirmeKayitGirisDVO")).toContain(
       "\"utsKesinlestirmeKayitMalzemeDVO\" => ['required', 'array'],",
     );
-    expect(rules("FaturaKayit", "UtsKesinlestirmeKayitMalzemeDVO")).toContain(
+    // The row's class name keeps the caption's capital UTS (see above).
+    expect(rules("FaturaKayit", "UTSKesinlestirmeKayitMalzemeDVO")).toContain(
       "\"hizmetSunucuRefNo\" => ['required', 'string'],",
     );
     expect(rules("FaturaKayit", "UtsKesinlestirmeSorguGirisDVO")).toContain(
