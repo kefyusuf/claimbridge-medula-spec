@@ -115,37 +115,48 @@ describe("generation (Group 6)", () => {
     expect(diagrams["service-map.mmd"]).toContain("hizmet-kayit");
   });
 
-  it("keeps the committed outputs fresh — the check command passes", () => {
-    // The check regenerates every output in memory (the PHP package
-    // included) and never writes, so parallel suites can read the committed
-    // outputs while it runs. An earlier version ran `pnpm generate` here
-    // against the repository itself: it rewrote the outputs under the
-    // readers and stamped a fresh generatedAt into every local test run.
-    const stdout = execSync("pnpm check", {
-      cwd: root,
-      stdio: "pipe",
-    }).toString();
-    expect(stdout).toContain("check: OK");
-  });
+  // Both checks spawn pnpm and tsx; under the full parallel run the child
+  // processes are starved, so the budget is generous (tools.test.ts agrees).
+  it(
+    "keeps the committed outputs fresh — the check command passes",
+    { timeout: 60_000 },
+    () => {
+      // The check regenerates every output in memory (the PHP package
+      // included) and never writes, so parallel suites can read the
+      // committed outputs while it runs. An earlier version ran
+      // `pnpm generate` here against the repository itself: it rewrote the
+      // outputs under the readers and stamped a fresh generatedAt into
+      // every local test run.
+      const stdout = execSync("pnpm check", {
+        cwd: root,
+        stdio: "pipe",
+      }).toString();
+      expect(stdout).toContain("check: OK");
+    },
+  );
 
-  it("detects stale generated outputs and exits non-zero", () => {
-    const minPath = resolve(root, "dist", "claimbridge-medula-spec.min.json");
-    const original = readFileSync(minPath, "utf8");
-    try {
-      const mutated = original.replace("0000", "9999");
-      expect(mutated).not.toBe(original);
-      writeFileSync(minPath, mutated);
-      let failed = false;
+  it(
+    "detects stale generated outputs and exits non-zero",
+    { timeout: 60_000 },
+    () => {
+      const minPath = resolve(root, "dist", "claimbridge-medula-spec.min.json");
+      const original = readFileSync(minPath, "utf8");
       try {
-        execSync("pnpm check", { cwd: root, stdio: "pipe" });
-      } catch (error) {
-        failed = true;
-        const status = (error as { status?: number }).status;
-        expect(status).not.toBe(0);
+        const mutated = original.replace("0000", "9999");
+        expect(mutated).not.toBe(original);
+        writeFileSync(minPath, mutated);
+        let failed = false;
+        try {
+          execSync("pnpm check", { cwd: root, stdio: "pipe" });
+        } catch (error) {
+          failed = true;
+          const status = (error as { status?: number }).status;
+          expect(status).not.toBe(0);
+        }
+        expect(failed, "check must fail on stale output").toBe(true);
+      } finally {
+        writeFileSync(minPath, original);
       }
-      expect(failed, "check must fail on stale output").toBe(true);
-    } finally {
-      writeFileSync(minPath, original);
-    }
-  });
+    },
+  );
 });

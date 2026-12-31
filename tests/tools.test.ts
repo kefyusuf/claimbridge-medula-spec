@@ -103,11 +103,18 @@ describe("tools (Group 5)", () => {
     }
   });
 
-  it("exits zero when the validate command runs on the committed repository", () => {
-    const stdout = execSync("pnpm validate", {
-      cwd: root,
-      stdio: "pipe",
-    }).toString();
-    expect(stdout).toContain("validate: OK");
-  });
+  // The command spawns pnpm and tsx. Under the full parallel run those
+  // child processes are starved, so the budget is generous while the
+  // assertion stays exact.
+  it(
+    "exits zero when the validate command runs on the committed repository",
+    { timeout: 60_000 },
+    () => {
+      const stdout = execSync("pnpm validate", {
+        cwd: root,
+        stdio: "pipe",
+      }).toString();
+      expect(stdout).toContain("validate: OK");
+    },
+  );
 });
