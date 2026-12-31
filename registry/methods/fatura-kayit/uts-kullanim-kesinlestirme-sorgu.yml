@@ -1,0 +1,52 @@
+id: medula.hastane.fatura-kayit.uts-kullanim-kesinlestirme-sorgu
+service: medula.hastane.fatura-kayit
+names:
+  documentationHeading: utsKullanimKesinlestirmeSorgu
+  operationName: utsKullanimKesinlestirmeSorgu
+  aliases:
+    - utsKullanimKesinlestirmeSorgu
+    - UtsKullanimKesinlestirmeSorgu
+contract:
+  inputDvo: UtsKesinlestirmeSorguGirisDVO
+  outputDvo: UtsKesinlestirmeSorguCevapDVO
+sourceRefs:
+  - id: medula-hastane-guide-3-1-1-2026-10-19
+    sourceType: official-guide
+    guideVersion: "3.1.1"
+    fetchedAt: "2026-11-15"
+    page: 247
+    section: "4.3.3 utsKullanimKesinlestirmeSorgu Metodu"
+    confidence: extracted
+    notes: >-
+      Registered in 0.20.0 (Group 70) against edition 3.1.1. The heading
+      number 4.3.3 is also the number of FaturaOku; the table is numbered
+      4.2.5. The method table prints the name with a capital U, the heading
+      and the prose print lowerCamel (see the confirm method).
+  - id: medula-hastane-guide-3-1-1-2026-10-19
+    sourceType: official-guide
+    guideVersion: "3.1.1"
+    fetchedAt: "2026-11-15"
+    page: 48
+    section: Changed-sections history (v3.1.0 note, 21/05/2018)
+    confidence: extracted
+    notes: >-
+      Guide verbatim: "Herhangi bir takip içine gönderilmiş tekil takip
+      bilgilerini sorgulamak ve kesinleştirme durumlarını incelemek için
+      utsKullanimKesinlestirmeSorgu metodunu kullanabilirsiniz." The request
+      carries a citizen identity number only, so the method reads no
+      precondition of the episode: a patient without unit-tracked materials
+      is an empty list, not an error.
+stateEffects:
+  creates: []
+  reads: []
+  updates: []
+  deletes: []
+  generates: []
+success:
+  resultCodeField: sonucKodu
+  successCode: "0000"
+  messageField: sonucMesaji
+sandbox:
+  supported: true
+  defaultScenario: null
+status: reviewed

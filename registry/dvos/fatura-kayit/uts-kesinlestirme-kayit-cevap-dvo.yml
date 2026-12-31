@@ -1,0 +1,79 @@
+id: UtsKesinlestirmeKayitCevapDVO
+domain: fatura-kayit
+direction: output
+sourceRefs:
+  - id: medula-hastane-guide-3-1-1-2026-10-19
+    sourceType: official-guide
+    guideVersion: "3.1.1"
+    fetchedAt: "2026-11-15"
+    page: 247
+    section: Tablo 4.2.4.c - UtsKesinlestirmeKayitCevapDVO
+    confidence: extracted
+    notes: >-
+      Registered in 0.20.0 (Group 70) against edition 3.1.1. The guide
+      documents result code 0964 for this method (s.44): the usage
+      notification was reported to ÜTS with different data - cancel it
+      first. Whether the response is a success result carrying failed rows
+      or a non-success result is not stated.
+fields:
+  - name: sonucKodu
+    displayName: Sonuc Kodu
+    type: string
+    enumRef: null
+    required: true
+    length: 4
+    description: Result code; 0000 means success, any other value is an error (s.247).
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 247
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.20.0"
+    deprecatedIn: null
+
+  - name: sonucMesaji
+    displayName: Sonuc Mesaji
+    type: string
+    enumRef: null
+    required: true
+    length: null
+    description: Result explanation; on error the reason is given here (s.247).
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 247
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.20.0"
+    deprecatedIn: null
+
+  - name: hataliIslemBilgisiDVO
+    displayName: Hatali Islem Listesi
+    type: array
+    enumRef: null
+    required: false
+    length: null
+    description: >-
+      The materials that could not be confirmed, HataliIslemBilgisiDVO rows
+      (Tablo 4.2.1.n, s.235 - the failed-service row table of the
+      service-registration response, registered under hizmet-kayit). The
+      guide prints no length for this column.
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 247
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.20.0"
+    deprecatedIn: null
+status: reviewed

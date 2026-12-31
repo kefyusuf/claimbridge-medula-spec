@@ -1814,6 +1814,9 @@ Domain: `hizmet-kayit` · Direction: `input` · Status: `reviewed` · Source ref
 | `ihaleKesinlesmeTarihi` | date |  | — |  | Mandatory for public institutions for uncoded materials used on or after 01.10.2014 (s.226) |
 | `ikNoAlimNo` | string |  | — |  | Mandatory for public institutions for uncoded materials used on or after 01.10.2014 (s.226) |
 | `bayiNo` | string |  | — |  | Vendor identifier of the material supplier (mandatory since 02.07.2018) (s.226) |
+| `seriNo` | string |  | — |  | Serial number of a unit-tracked material, sent at hizmet kayit exactly as it was reported to ÜTS. The guide's material table (Tablo 4.2.1.h, s.224-226) does not print this column: its changed-sections history (s.48) lists it among the four fields added to MalzemeBilgisiDVO - "bayiNo", "seriNo", "lotNo", "kullanimBildirimID" - and requires the values to be resent unchanged. No type or length is printed for it there; the ÜTS query row (Tablo 4.2.5.c, s.248) prints String with no length. |
+| `lotNo` | string |  | — |  | Lot number of a unit-tracked material, sent at hizmet kayit exactly as it was reported to ÜTS. The guide's material table (Tablo 4.2.1.h, s.224-226) does not print this column: its changed-sections history (s.48) lists it among the four fields added to MalzemeBilgisiDVO and requires the values to be resent unchanged. No type or length is printed for it there; the ÜTS query row (Tablo 4.2.5.c, s.248) prints String with no length. |
+| `kullanimBildirimID` | string |  | — |  | Usage notification number ÜTS returned when the unit-tracked material was reported, sent at hizmet kayit exactly as reported; the confirmation methods key on it. The guide's material table (Tablo 4.2.1.h, s.224-226) does not print this column: its changed-sections history (s.48) lists it among the four fields added to MalzemeBilgisiDVO, and the troubleshooting list makes it mandatory for unit-tracked materials bought after 02.07.2018 (result code 0965, s.44). String(36) as the ÜTS tables print it (Tablo 4.2.5.c and 4.2.6.a, s.248-249). Guide-verbatim parameter name with a capital ID. |
 | `raporTakipNo` | string |  | — |  | Report tracking number (s.226) |
 | `sagSol` | string |  | — |  | R (Sag) / L (Sol) side code (s.226) |
 | `birlikteYapilanIslemSUTKodu` | string |  | — |  | SUT code of the concurrently performed operation (s.226) |
@@ -2903,6 +2906,86 @@ Domain: `rapor` · Direction: `input` · Status: `reviewed` · Source refs: medu
 | --- | --- | --- | --- | --- | --- |
 | `tupBebekRaporTuru` | enum |  | tup-bebek-turu |  | Disease-treatment vs other IVF procedures (s.276). |
 | `butKodu` | string |  | — |  | SUT procedure code (s.276). |
+
+## `UTSKesinlestirmeKayitDVO`
+
+Domain: `fatura-kayit` · Direction: `output` · Status: `reviewed` · Source refs: medula-hastane-guide-3-1-1-2026-10-19
+
+| Field | Type | Required | Enum ref | Sensitive | Description |
+| --- | --- | --- | --- | --- | --- |
+| `kullanimBildirimID` | string |  | — |  | Usage notification number the material was reported with to the ÜTS system (s.248). Guide-verbatim parameter name with a capital ID. |
+| `saglikTesisKodu` | integer |  | — |  | Code the GSS assigned to the healthcare facility (s.248). |
+| `TCKimlikNo` | string |  | — |  | T.C. identity number of the patient (s.248). A citizen identity column: examples must use synthetic placeholders only. Guide-verbatim column name - the table prints "TCKimlikNo" with a capital T, while the query's request (Tablo 4.2.5.a, s.247) prints "tckNo" for the same concept. The plain-language cell is a copy-paste slip: it repeats the stock sonucMesaji text. |
+| `seriNo` | string |  | — |  | Serial number entered in the usage notification (s.248). The guide's plain-language cells of seriNo and lotNo are swapped - this row reads "lot numarası" and lotNo "seri numarası"; the parameter names are authoritative. No length is printed. |
+| `lotNo` | string |  | — |  | Lot number entered in the usage notification (s.248). The guide's plain-language cells of seriNo and lotNo are swapped - this row reads "seri numarası" and seriNo "lot numarası"; the parameter names are authoritative. No length is printed. |
+| `hizmetSunucuReferansNo` | string |  | — |  | Provider reference number of the material's service line (s.248). Guide-verbatim parameter name: the guide prints no plain-language cell and no length for this row. The confirm request names the same concept hizmetSunucuRefNo (Tablo 4.2.4.b, s.246); the process note on s.48 prints hizmetSunucuReferansNo. |
+| `takipNo` | string |  | — |  | Tracking number the GSS produced at provisioning (s.248) - the takip the material was registered under. |
+| `durum` | enum |  | uts-kesinlestirme-durum |  | Confirmation state of the product (s.248): E - kesinleştirilmiş ürün (confirmed), H - kesinleştirilmemiş ürün (not confirmed). Bound to the registry enum these two printed values match. |
+
+## `UTSKesinlestirmeKayitMalzemeDVO`
+
+Domain: `fatura-kayit` · Direction: `input` · Status: `reviewed` · Source refs: medula-hastane-guide-3-1-1-2026-10-19, medula-hastane-guide-3-1-1-2026-10-19
+
+| Field | Type | Required | Enum ref | Sensitive | Description |
+| --- | --- | --- | --- | --- | --- |
+| `hizmetSunucuRefNo` | string |  | — |  | Provider reference number of the material service record to confirm (s.246) - the hizmetSunucuRefNo the material line was registered with at hizmet kayit (Tablo 4.2.1.h). The guide prints no length for this column; the material line's own column is String 20. |
+| `takipNo` | string |  | — |  | Tracking number the GSS produced at provisioning (s.247) - the takip the material was registered under. |
+
+## `UtsKesinlestirmeIptalCevapDVO`
+
+Domain: `fatura-kayit` · Direction: `output` · Status: `reviewed` · Source refs: medula-hastane-guide-3-1-1-2026-10-19
+
+| Field | Type | Required | Enum ref | Sensitive | Description |
+| --- | --- | --- | --- | --- | --- |
+| `sonucKodu` | string |  | — |  | Result code; 0000 means success, any other value is an error (s.249). |
+| `sonucMesaji` | string |  | — |  | Result explanation; on error the reason is given here (s.249). |
+
+## `UtsKesinlestirmeIptalGirisDVO`
+
+Domain: `fatura-kayit` · Direction: `input` · Status: `reviewed` · Source refs: medula-hastane-guide-3-1-1-2026-10-19, medula-hastane-guide-3-1-1-2026-10-19
+
+| Field | Type | Required | Enum ref | Sensitive | Description |
+| --- | --- | --- | --- | --- | --- |
+| `saglikTesisKodu` | integer |  | — |  | Code the GSS assigned to the healthcare facility (s.249). |
+| `kullanimBildirimID` | string |  | — |  | Usage notification number the material was reported with to the ÜTS system (s.249) - the confirmation to cancel. Guide-verbatim parameter name with a capital ID. The guide documents result code 0966 for this method (s.44). |
+
+## `UtsKesinlestirmeKayitCevapDVO`
+
+Domain: `fatura-kayit` · Direction: `output` · Status: `reviewed` · Source refs: medula-hastane-guide-3-1-1-2026-10-19
+
+| Field | Type | Required | Enum ref | Sensitive | Description |
+| --- | --- | --- | --- | --- | --- |
+| `sonucKodu` | string |  | — |  | Result code; 0000 means success, any other value is an error (s.247). |
+| `sonucMesaji` | string |  | — |  | Result explanation; on error the reason is given here (s.247). |
+| `hataliIslemBilgisiDVO` | array |  | — |  | The materials that could not be confirmed, HataliIslemBilgisiDVO rows (Tablo 4.2.1.n, s.235 - the failed-service row table of the service-registration response, registered under hizmet-kayit). The guide prints no length for this column. |
+
+## `UtsKesinlestirmeKayitGirisDVO`
+
+Domain: `fatura-kayit` · Direction: `input` · Status: `reviewed` · Source refs: medula-hastane-guide-3-1-1-2026-10-19
+
+| Field | Type | Required | Enum ref | Sensitive | Description |
+| --- | --- | --- | --- | --- | --- |
+| `saglikTesisKodu` | integer |  | — |  | Code the GSS assigned to the healthcare facility (s.246). |
+| `utsKesinlestirmeKayitMalzemeDVO` | array |  | — |  | The unit-tracked materials to confirm, UTSKesinlestirmeKayitMalzemeDVO rows (Tablo 4.2.4.b, s.246-247), one row per material; several materials are confirmed in one call (s.48). Guide-verbatim parameter name: lowercase "uts" and "Kayit", while the row table's caption is UTSKesinlestirmeKayitMalzemeDVO. The plain-language cell says "Takip Numarası" - a guide slip, the column is the list of materials; the tracking number is a column of each row. |
+
+## `UtsKesinlestirmeSorguCevapDVO`
+
+Domain: `fatura-kayit` · Direction: `output` · Status: `reviewed` · Source refs: medula-hastane-guide-3-1-1-2026-10-19, medula-hastane-guide-3-1-1-2026-10-19
+
+| Field | Type | Required | Enum ref | Sensitive | Description |
+| --- | --- | --- | --- | --- | --- |
+| `sonucKodu` | string |  | — |  | Result code; 0000 means success, any other value is an error (s.247). |
+| `sonucMesaji` | string |  | — |  | Result explanation; on error the reason is given here (s.247). |
+| `utsKesinlestirmeKayitDVO` | array |  | — |  | The unit-tracked materials sent under the patient's takips, confirmed and unconfirmed alike, UTSKesinlestirmeKayitDVO rows (Tablo 4.2.5.c, s.248). Guide-verbatim parameter name: lowercase "uts", while the row table's caption is UTSKesinlestirmeKayitDVO. |
+
+## `UtsKesinlestirmeSorguGirisDVO`
+
+Domain: `fatura-kayit` · Direction: `input` · Status: `reviewed` · Source refs: medula-hastane-guide-3-1-1-2026-10-19
+
+| Field | Type | Required | Enum ref | Sensitive | Description |
+| --- | --- | --- | --- | --- | --- |
+| `saglikTesisKodu` | integer |  | — |  | Code the GSS assigned to the healthcare facility (s.247). |
+| `tckNo` | string |  | — |  | T.C. identity number of the patient whose unit-tracked materials are queried (s.247). A citizen identity column: examples must use synthetic placeholders only. The response row prints the same concept as "TCKimlikNo" (Tablo 4.2.5.c). |
 
 ## `YeniDoganBilgiDVO`
 

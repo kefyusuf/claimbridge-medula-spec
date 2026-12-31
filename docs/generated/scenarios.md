@@ -119,3 +119,55 @@
 | Status | draft |
 | Source refs | medula-hastane-guide-3-1-1-2026-10-19, sandbox-design-v0.1 |
 
+## A takip holding an unconfirmed unit-tracked material is invoiced (`uts-kesinlestirme-before-invoice`)
+
+| Field | Value |
+| --- | --- |
+| Method | `medula.hastane.fatura-kayit.fatura-kayit` |
+| Expected sonucKodu | `0963` |
+| Expected sonucMesaji | SYNTHETIC_TAKIPNO_000001 nolu takip içinde SYNTHETIC_MALZEME_REF_000001 hizmet sunucu referans nolu malzeme için kesinleştirme yapılmamıştır. Faturalamadan önce utsKullanimKesinlestirme servisi ile bildirim yapmanız gerekmektedir. |
+| Deterministic |  |
+| HTTP status |  |
+| Latency (ms) |  |
+| Status | draft |
+| Source refs | medula-hastane-guide-3-1-1-2026-10-19, sandbox-design-v0.1 |
+
+## A material is confirmed with data that differ from its ÜTS notification (`uts-kesinlestirme-bildirim-mismatch`)
+
+| Field | Value |
+| --- | --- |
+| Method | `medula.hastane.fatura-kayit.uts-kullanim-kesinlestirme` |
+| Expected sonucKodu | `0964` |
+| Expected sonucMesaji | Göndermiş olduğunuz SYNTHETIC_KULLANIM_BILDIRIM_000001 kullanım bildirim ID'li malzeme daha önce ÜTS'ye farklı veriler ile bildirimi yapıldığından önce utsKullanimKesinlestirmeIptal servisi ile bildirim iptal edilmelidir. |
+| Deterministic |  |
+| HTTP status |  |
+| Latency (ms) |  |
+| Status | draft |
+| Source refs | medula-hastane-guide-3-1-1-2026-10-19, sandbox-design-v0.1 |
+
+## A usage notification that was also sent with another service line is cancelled (`uts-kesinlestirme-iptal-conflict`)
+
+| Field | Value |
+| --- | --- |
+| Method | `medula.hastane.fatura-kayit.uts-kullanim-kesinlestirme-iptal` |
+| Expected sonucKodu | `0966` |
+| Expected sonucMesaji | Göndermiş olduğunuz kullanım bildirimi, hizmet sunucu referans numarası SYNTHETIC_MALZEME_REF_000002 olan işlem ile beraber gönderilmiştir. Önce bu işlemi silmelisiniz. |
+| Deterministic |  |
+| HTTP status |  |
+| Latency (ms) |  |
+| Status | draft |
+| Source refs | medula-hastane-guide-3-1-1-2026-10-19, sandbox-design-v0.1 |
+
+## A unit-tracked material is registered without its usage notification number (`uts-kullanim-bildirim-id-required`)
+
+| Field | Value |
+| --- | --- |
+| Method | `medula.hastane.hizmet-kayit.hizmet-kayit` |
+| Expected sonucKodu | `0965` |
+| Expected sonucMesaji | 2 Temmuz 2018'den sonra satın alınan tekil takipli malzemeler için Kullanım Bildirim ID bilgisi gönderilmesi zorunludur. |
+| Deterministic |  |
+| HTTP status |  |
+| Latency (ms) |  |
+| Status | draft |
+| Source refs | medula-hastane-guide-3-1-1-2026-10-19, sandbox-design-v0.1 |
+

@@ -1,0 +1,65 @@
+id: UtsKesinlestirmeIptalGirisDVO
+domain: fatura-kayit
+direction: input
+sourceRefs:
+  - id: medula-hastane-guide-3-1-1-2026-10-19
+    sourceType: official-guide
+    guideVersion: "3.1.1"
+    fetchedAt: "2026-11-15"
+    page: 248
+    section: Tablo 4.2.6.a - UtsKesinlestirmeIptalGirisDVO (caption)
+    confidence: extracted
+    notes: >-
+      Registered in 0.20.0 (Group 70) against edition 3.1.1. The caption
+      stands at the foot of s.248 and the rows are printed on s.249.
+  - id: medula-hastane-guide-3-1-1-2026-10-19
+    sourceType: official-guide
+    guideVersion: "3.1.1"
+    fetchedAt: "2026-11-15"
+    page: 249
+    section: Tablo 4.2.6.a - UtsKesinlestirmeIptalGirisDVO (rows)
+    confidence: extracted
+fields:
+  - name: saglikTesisKodu
+    displayName: Tesis Kodu
+    type: integer
+    enumRef: null
+    required: true
+    length: null
+    description: >-
+      Code the GSS assigned to the healthcare facility (s.249).
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 249
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.20.0"
+    deprecatedIn: null
+
+  - name: kullanimBildirimID
+    displayName: Kullanim Bildirimi
+    type: string
+    enumRef: null
+    required: true
+    length: 36
+    description: >-
+      Usage notification number the material was reported with to the ÜTS
+      system (s.249) - the confirmation to cancel. Guide-verbatim parameter
+      name with a capital ID. The guide documents result code 0966 for this
+      method (s.44).
+    sensitive: false
+    syntheticOnlyRecommended: true
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 249
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.20.0"
+    deprecatedIn: null
+status: reviewed

@@ -14,12 +14,12 @@ describe("tools (Group 5)", () => {
   it("loads the full v0.1 registry", () => {
     const reg = loadRegistry(root);
     expect(reg.services).toHaveLength(9);
-    expect(reg.methods).toHaveLength(77);
-    expect(reg.dvos).toHaveLength(227);
-    expect(reg.enums).toHaveLength(81);
-    expect(reg.rules).toHaveLength(7);
-    expect(reg.workflows).toHaveLength(4);
-    expect(reg.scenarios).toHaveLength(9);
+    expect(reg.methods).toHaveLength(80);
+    expect(reg.dvos).toHaveLength(235);
+    expect(reg.enums).toHaveLength(82);
+    expect(reg.rules).toHaveLength(8);
+    expect(reg.workflows).toHaveLength(5);
+    expect(reg.scenarios).toHaveLength(13);
     expect(reg.sourceIds.has("medula-hastane-guide-2026-06-17")).toBe(true);
     expect(reg.wsdlIds.size).toBe(18);
   });
@@ -103,11 +103,18 @@ describe("tools (Group 5)", () => {
     }
   });
 
-  it("exits zero when the validate command runs on the committed repository", () => {
-    const stdout = execSync("pnpm validate", {
-      cwd: root,
-      stdio: "pipe",
-    }).toString();
-    expect(stdout).toContain("validate: OK");
-  });
+  // The command spawns pnpm and tsx. Under the full parallel run those
+  // child processes are starved, so the budget is generous while the
+  // assertion stays exact.
+  it(
+    "exits zero when the validate command runs on the committed repository",
+    { timeout: 60_000 },
+    () => {
+      const stdout = execSync("pnpm validate", {
+        cwd: root,
+        stdio: "pipe",
+      }).toString();
+      expect(stdout).toContain("validate: OK");
+    },
+  );
 });

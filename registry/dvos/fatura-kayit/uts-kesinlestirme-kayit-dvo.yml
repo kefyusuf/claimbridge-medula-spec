@@ -1,0 +1,199 @@
+id: UTSKesinlestirmeKayitDVO
+domain: fatura-kayit
+direction: output
+sourceRefs:
+  - id: medula-hastane-guide-3-1-1-2026-10-19
+    sourceType: official-guide
+    guideVersion: "3.1.1"
+    fetchedAt: "2026-11-15"
+    page: 248
+    section: Tablo 4.2.5.c - UTSKesinlestirmeKayitDVO
+    confidence: extracted
+    notes: >-
+      Registered in 0.20.0 (Group 70) against edition 3.1.1. A row of
+      UtsKesinlestirmeSorguCevapDVO.utsKesinlestirmeKayitDVO. The table has
+      three guide slips, annotated on their columns: the TCKimlikNo
+      plain-language cell repeats the stock sonucMesaji text, seriNo and
+      lotNo carry each other's plain-language cell, and
+      hizmetSunucuReferansNo has no plain-language cell.
+fields:
+  - name: kullanimBildirimID
+    displayName: Kullanim Bildirim No
+    type: string
+    enumRef: null
+    required: false
+    length: 36
+    description: >-
+      Usage notification number the material was reported with to the ÜTS
+      system (s.248). Guide-verbatim parameter name with a capital ID.
+    sensitive: false
+    syntheticOnlyRecommended: true
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 248
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.20.0"
+    deprecatedIn: null
+
+  - name: saglikTesisKodu
+    displayName: Tesis Kodu
+    type: integer
+    enumRef: null
+    required: false
+    length: null
+    description: >-
+      Code the GSS assigned to the healthcare facility (s.248).
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 248
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.20.0"
+    deprecatedIn: null
+
+  - name: TCKimlikNo
+    displayName: TC Kimlik Numarasi
+    type: string
+    enumRef: null
+    required: false
+    length: null
+    description: >-
+      T.C. identity number of the patient (s.248). A citizen identity
+      column: examples must use synthetic placeholders only. Guide-verbatim
+      column name - the table prints "TCKimlikNo" with a capital T, while
+      the query's request (Tablo 4.2.5.a, s.247) prints "tckNo" for the same
+      concept. The plain-language cell is a copy-paste slip: it repeats the
+      stock sonucMesaji text.
+    sensitive: true
+    syntheticOnlyRecommended: true
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 248
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.20.0"
+    deprecatedIn: null
+
+  - name: seriNo
+    displayName: Seri Numarasi
+    type: string
+    enumRef: null
+    required: false
+    length: null
+    description: >-
+      Serial number entered in the usage notification (s.248). The guide's
+      plain-language cells of seriNo and lotNo are swapped - this row reads
+      "lot numarası" and lotNo "seri numarası"; the parameter names are
+      authoritative. No length is printed.
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 248
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.20.0"
+    deprecatedIn: null
+
+  - name: lotNo
+    displayName: Lot Numarasi
+    type: string
+    enumRef: null
+    required: false
+    length: null
+    description: >-
+      Lot number entered in the usage notification (s.248). The guide's
+      plain-language cells of seriNo and lotNo are swapped - this row reads
+      "seri numarası" and seriNo "lot numarası"; the parameter names are
+      authoritative. No length is printed.
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 248
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.20.0"
+    deprecatedIn: null
+
+  - name: hizmetSunucuReferansNo
+    displayName: Hizmet Sunucu Referans Numarasi
+    type: string
+    enumRef: null
+    required: false
+    length: null
+    description: >-
+      Provider reference number of the material's service line (s.248).
+      Guide-verbatim parameter name: the guide prints no plain-language
+      cell and no length for this row. The confirm request names the same
+      concept hizmetSunucuRefNo (Tablo 4.2.4.b, s.246); the process note on
+      s.48 prints hizmetSunucuReferansNo.
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 248
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.20.0"
+    deprecatedIn: null
+
+  - name: takipNo
+    displayName: Takip Numarasi
+    type: string
+    enumRef: null
+    required: false
+    length: null
+    description: >-
+      Tracking number the GSS produced at provisioning (s.248) - the takip
+      the material was registered under.
+    sensitive: false
+    syntheticOnlyRecommended: true
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 248
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.20.0"
+    deprecatedIn: null
+
+  - name: durum
+    displayName: Urun Kesinlestirme Bilgisi
+    type: enum
+    enumRef: uts-kesinlestirme-durum
+    codeSystem: null
+    required: false
+    length: 1
+    description: >-
+      Confirmation state of the product (s.248): E - kesinleştirilmiş
+      ürün (confirmed), H - kesinleştirilmemiş ürün (not confirmed). Bound
+      to the registry enum these two printed values match.
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 248
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.20.0"
+    deprecatedIn: null
+status: reviewed

@@ -1,0 +1,178 @@
+rules:
+  - id: uts-kesinlestirme-before-invoice
+    type: invoice-rule
+    appliesTo:
+      service: medula.hastane.fatura-kayit
+      method: medula.hastane.fatura-kayit.fatura-kayit
+      dvo: null
+      field: null
+    condition: >-
+      a service line of the takip is a unit-tracked material (a
+      MalzemeBilgisiDVO carrying a kullanimBildirimID) whose usage
+      notification was not confirmed with utsKullanimKesinlestirme
+    assertion: >-
+      invoicing such a takip must return result code 0963 and create no
+      invoice state. Guide verbatim: "0963 - {0} nolu takip içinde {1}
+      hizmet sunucu referans nolu malzeme için kesinleştirme yapılmamıştır.
+      Faturalamadan önce utsKullanimKesinlestirme servisi ile bildirim
+      yapmanız gerekmektedir." - {0} the tracking number, {1} the provider
+      reference number of the material line.
+    severity: error
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        fetchedAt: "2026-11-15"
+        page: 43
+        section: Changed-sections history - ÜTS troubleshooting, item 3 (0963)
+        confidence: extracted
+        notes: >-
+          Guide verbatim: "Faturalama aşamasında takip altında kayıtlı ve
+          tekil takipli malzeme işlemleri için ÜTS Kullanım Kesinleştirme
+          yaptığınızdan emin olunuz. Bu hata mesajıyla hangi işlem için ÜTS
+          Kullanım Kesinleştirme yapmanız gerektiği bildirilmiştir."
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        fetchedAt: "2026-11-15"
+        page: 48
+        section: Changed-sections history (v3.1.0 note, 21/05/2018)
+        confidence: extracted
+        notes: >-
+          Guide verbatim: "Bu aşama yapılmaz ise faturalamaya izin
+          verilmemektedir."
+      - id: sandbox-design-v0.1
+        sourceType: sandbox-design
+        confidence: unknown
+        notes: >-
+          The sandbox returns the message with its placeholders filled from
+          the episode. Whether Medula repeats the code at the head of
+          sonucMesaji is not stated; the sandbox returns the message alone.
+    status: draft
+
+  - id: uts-kesinlestirme-bildirim-mismatch
+    type: state-transition
+    appliesTo:
+      service: medula.hastane.fatura-kayit
+      method: medula.hastane.fatura-kayit.uts-kullanim-kesinlestirme
+      dvo: null
+      field: null
+    condition: >-
+      the data sent for the material does not match what was reported to
+      ÜTS under the same usage notification number
+    assertion: >-
+      the confirmation must return result code 0964 and confirm nothing; the
+      notification is cancelled with utsKullanimKesinlestirmeIptal first.
+      Guide verbatim: "0964 - Göndermiş olduğunuz {0} kullanım bildirim
+      ID'li malzeme daha önce ÜTS'ye farklı veriler ile bildirimi
+      yapıldığından önce utsKullanimKesinlestirmeIptal servisi ile bildirim
+      iptal edilmelidir." - {0} the usage notification number.
+    severity: error
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        fetchedAt: "2026-11-15"
+        page: 44
+        section: Changed-sections history - ÜTS troubleshooting, item 4 (0964)
+        confidence: extracted
+        notes: >-
+          Guide verbatim: "Hizmet Kayıt aşamasında gönderilen bilgiler ile
+          ÜTS'ye kaydedilen malzemeyle ilgili bilgiler örtüşmemesi durumunda
+          yukarıdaki hatayı alırsınız."
+      - id: sandbox-design-v0.1
+        sourceType: sandbox-design
+        confidence: unknown
+        notes: >-
+          The sandbox has no ÜTS side to compare against, so the code is
+          reachable by scenario replay only.
+    status: draft
+
+  - id: uts-kullanim-bildirim-id-required
+    type: conditional-required-field
+    appliesTo:
+      service: medula.hastane.hizmet-kayit
+      method: medula.hastane.hizmet-kayit.hizmet-kayit
+      dvo: MalzemeBilgisiDVO
+      field: kullanimBildirimID
+    condition: >-
+      the material is unit-tracked and was bought after 02.07.2018; which
+      materials are unit-tracked is decided by ÜTS, not by Medula (s.48)
+    assertion: >-
+      the material line must carry kullanimBildirimID, else the service
+      registration returns result code 0965. Guide verbatim: "0965 - 2
+      Temmuz 2018'den sonra satın alınan tekil takipli malzemeler için
+      Kullanım Bildirim ID bilgisi gönderilmesi zorunludur."
+    severity: error
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        fetchedAt: "2026-11-15"
+        page: 44
+        section: Changed-sections history - ÜTS troubleshooting, item 5 (0965)
+        confidence: extracted
+        notes: >-
+          Guide verbatim: "MEDULA hizmet kayıtları da buna göre
+          yapılacaktır." The guide names no method for the code; the
+          appliesTo method is inferred from that sentence.
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        fetchedAt: "2026-11-15"
+        page: 48
+        section: Changed-sections history (v3.1.0 note, 21/05/2018)
+        confidence: inferred
+        notes: >-
+          Guide verbatim: "Hangi malzemelerin tekil olarak takip edildiği
+          bilgisi tarihçeli olarak ÜTS sisteminden alınmaktadır. Medula
+          sistemi tekil olarak takip edilecek malzemelere karar vermemektedir."
+      - id: sandbox-design-v0.1
+        sourceType: sandbox-design
+        confidence: unknown
+        notes: >-
+          The sandbox cannot ask ÜTS which materials are unit-tracked; it
+          reads a material line as unit-tracked when it carries a seriNo or
+          a lotNo.
+    status: draft
+
+  - id: uts-kesinlestirme-iptal-conflict
+    type: state-transition
+    appliesTo:
+      service: medula.hastane.fatura-kayit
+      method: medula.hastane.fatura-kayit.uts-kullanim-kesinlestirme-iptal
+      dvo: UtsKesinlestirmeIptalGirisDVO
+      field: kullanimBildirimID
+    condition: >-
+      the usage notification was also sent with another service line, the
+      one whose provider reference number the message names
+    assertion: >-
+      the cancellation must return result code 0966 and cancel nothing until
+      that service line is deleted. Guide verbatim: "0966 - Göndermiş
+      olduğunuz kullanım bildirimi, hizmet sunucu referans numarası {0} olan
+      işlem ile beraber gönderilmiştir. Önce bu işlemi silmelisiniz." - {0}
+      the provider reference number of the other service line.
+    severity: error
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        fetchedAt: "2026-11-15"
+        page: 44
+        section: Changed-sections history - ÜTS troubleshooting, item 6 (0966)
+        confidence: extracted
+        notes: >-
+          Guide verbatim: "ÜTS Kullanım Kesinleştirme İptali aşamasında
+          gönderdiğiniz kullanım bildirim ID ile MEDULA kayıtlarında bulunan
+          işlem çakışmaktadır. MEDULA'daki işlem kaydını silmeden ÜTS
+          Kullanım Kesinleştirme İptali gerçekleştirilemez." The condition
+          above reads "beraber gönderilmiştir" as the same notification
+          number on a second service line; the guide does not state the
+          trigger more precisely.
+      - id: sandbox-design-v0.1
+        sourceType: sandbox-design
+        confidence: unknown
+        notes: >-
+          The sandbox raises the code when the notification number is on more
+          than one registered material line.
+    status: draft

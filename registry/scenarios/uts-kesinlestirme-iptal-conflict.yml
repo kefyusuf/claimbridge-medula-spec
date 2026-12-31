@@ -1,0 +1,39 @@
+id: uts-kesinlestirme-iptal-conflict
+title: A usage notification that was also sent with another service line is cancelled
+method: medula.hastane.fatura-kayit.uts-kullanim-kesinlestirme-iptal
+given:
+  facility: SYNTHETIC_FACILITY_001
+  hasServiceRecord: true
+  hasUnitTrackedMaterial: true
+  kullanimBildirimID: SYNTHETIC_KULLANIM_BILDIRIM_000001
+  bildirimOnSecondServiceLine: SYNTHETIC_MALZEME_REF_000002
+request:
+  saglikTesisKodu: 1
+  kullanimBildirimID: SYNTHETIC_KULLANIM_BILDIRIM_000001
+expected:
+  result:
+    sonucKodu: "0966"
+    sonucMesaji: >-
+      Göndermiş olduğunuz kullanım bildirimi, hizmet sunucu referans
+      numarası SYNTHETIC_MALZEME_REF_000002 olan işlem ile beraber
+      gönderilmiştir. Önce bu işlemi silmelisiniz.
+  stateChanges:
+    note: Nothing is cancelled - the service line the message names is deleted first (s.44).
+sandbox:
+  deterministic: true
+  httpStatus: 200
+  latencyMs: null
+sourceRefs:
+  - id: medula-hastane-guide-3-1-1-2026-10-19
+    sourceType: official-guide
+    guideVersion: "3.1.1"
+    page: 44
+    confidence: extracted
+    notes: >-
+      Guide verbatim: "0966 - Göndermiş olduğunuz kullanım bildirimi, hizmet
+      sunucu referans numarası {0} olan işlem ile beraber gönderilmiştir.
+      Önce bu işlemi silmelisiniz." The synthetic value stands in for {0}.
+  - id: sandbox-design-v0.1
+    sourceType: sandbox-design
+    confidence: unknown
+status: draft

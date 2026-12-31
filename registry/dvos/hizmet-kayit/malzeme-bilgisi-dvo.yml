@@ -449,6 +449,132 @@ fields:
     introducedIn: "0.2.0"
     deprecatedIn: null
 
+  - name: seriNo
+    displayName: Seri Numarasi
+    type: string
+    enumRef: null
+    required: false
+    length: null
+    description: >-
+      Serial number of a unit-tracked material, sent at hizmet kayit
+      exactly as it was reported to ÜTS. The guide's material table (Tablo
+      4.2.1.h, s.224-226) does not print this column: its changed-sections
+      history (s.48) lists it among the four fields added to
+      MalzemeBilgisiDVO - "bayiNo", "seriNo", "lotNo", "kullanimBildirimID"
+      - and requires the values to be resent unchanged. No type or length is
+      printed for it there; the ÜTS query row (Tablo 4.2.5.c, s.248) prints
+      String with no length.
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 48
+        confidence: inferred
+        notes: >-
+          Guide verbatim (v3.1.0, 21/05/2018): "Hizmet kayıt işlemleri web
+          servisinde hali hazırdaki hizmetKayit metodu içinde
+          MalzemeBilgisiDVO nesnesi içine 4 adet yeni alan eklenmiş("bayiNo",
+          "seriNo", "lotNo", "kullanimBildirimID")". Stated in prose, not
+          printed in the table.
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 248
+        confidence: inferred
+    conditionalRequired: []
+    introducedIn: "0.20.0"
+    deprecatedIn: null
+
+  - name: lotNo
+    displayName: Lot Numarasi
+    type: string
+    enumRef: null
+    required: false
+    length: null
+    description: >-
+      Lot number of a unit-tracked material, sent at hizmet kayit exactly
+      as it was reported to ÜTS. The guide's material table (Tablo 4.2.1.h,
+      s.224-226) does not print this column: its changed-sections history
+      (s.48) lists it among the four fields added to MalzemeBilgisiDVO and
+      requires the values to be resent unchanged. No type or length is
+      printed for it there; the ÜTS query row (Tablo 4.2.5.c, s.248) prints
+      String with no length.
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 48
+        confidence: inferred
+        notes: >-
+          Guide verbatim (v3.1.0, 21/05/2018): "Hizmet kayıt işlemleri web
+          servisinde hali hazırdaki hizmetKayit metodu içinde
+          MalzemeBilgisiDVO nesnesi içine 4 adet yeni alan eklenmiş("bayiNo",
+          "seriNo", "lotNo", "kullanimBildirimID")". Stated in prose, not
+          printed in the table.
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 248
+        confidence: inferred
+    conditionalRequired: []
+    introducedIn: "0.20.0"
+    deprecatedIn: null
+
+  - name: kullanimBildirimID
+    displayName: Kullanim Bildirim No
+    type: string
+    enumRef: null
+    required: false
+    length: 36
+    description: >-
+      Usage notification number ÜTS returned when the unit-tracked material
+      was reported, sent at hizmet kayit exactly as reported; the
+      confirmation methods key on it. The guide's material table (Tablo
+      4.2.1.h, s.224-226) does not print this column: its changed-sections
+      history (s.48) lists it among the four fields added to
+      MalzemeBilgisiDVO, and the troubleshooting list makes it mandatory for
+      unit-tracked materials bought after 02.07.2018 (result code 0965,
+      s.44). String(36) as the ÜTS tables print it (Tablo 4.2.5.c and
+      4.2.6.a, s.248-249). Guide-verbatim parameter name with a capital ID.
+    sensitive: false
+    syntheticOnlyRecommended: true
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 48
+        confidence: inferred
+        notes: >-
+          Guide verbatim (v3.1.0, 21/05/2018): "Malulaya bu malzemenin
+          hizmet kaydı yapılırken MalzemeBilgisiDVO nesnesi içine birinci
+          maddede gönderdiği "seriNo", "lotNo" ve "kullanimBildirimID"
+          verileri aynen göndermesi gerekmektedir." Stated in prose, not
+          printed in the table.
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 44
+        confidence: inferred
+        notes: >-
+          Guide verbatim (item 5): "0965 - 2 Temmuz 2018'den sonra satın
+          alınan tekil takipli malzemeler için Kullanım Bildirim ID bilgisi
+          gönderilmesi zorunludur." The guide names no method for the code;
+          it places the duty at the hizmet kayit.
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 249
+        confidence: inferred
+    conditionalRequired:
+      - condition: unit-tracked material bought after 02.07.2018
+        note: "guide: result code 0965 - the Kullanım Bildirim ID must be sent (s.44)"
+    introducedIn: "0.20.0"
+    deprecatedIn: null
+
   - name: raporTakipNo
     displayName: Rapor Takip Numarasi
     type: string

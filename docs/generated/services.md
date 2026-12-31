@@ -20,6 +20,9 @@ Invoice registration process that invoices previously registered service records
 - `medula.hastane.fatura-kayit.fatura-oku`
 - `medula.hastane.fatura-kayit.fatura-iptal`
 - `medula.hastane.fatura-kayit.fatura-tutar-oku`
+- `medula.hastane.fatura-kayit.uts-kullanim-kesinlestirme`
+- `medula.hastane.fatura-kayit.uts-kullanim-kesinlestirme-sorgu`
+- `medula.hastane.fatura-kayit.uts-kullanim-kesinlestirme-iptal`
 
 ## Hasta Kabul (`medula.hastane.hasta-kabul`)
 

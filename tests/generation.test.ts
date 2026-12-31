@@ -28,12 +28,12 @@ describe("generation (Group 6)", () => {
     expect(bundle.generatedAt).toBe(PINNED);
     expect(bundle.sources.length).toBeGreaterThanOrEqual(1);
     expect(bundle.services).toHaveLength(9);
-    expect(bundle.methods).toHaveLength(77);
-    expect(bundle.dvos).toHaveLength(227);
-    expect(bundle.enums).toHaveLength(81);
-    expect(bundle.rules).toHaveLength(7);
-    expect(bundle.workflows).toHaveLength(4);
-    expect(bundle.scenarios).toHaveLength(9);
+    expect(bundle.methods).toHaveLength(80);
+    expect(bundle.dvos).toHaveLength(235);
+    expect(bundle.enums).toHaveLength(82);
+    expect(bundle.rules).toHaveLength(8);
+    expect(bundle.workflows).toHaveLength(5);
+    expect(bundle.scenarios).toHaveLength(13);
   });
 
   it("reports PRD 18.1 counts and sha256 checksums", () => {
@@ -43,12 +43,12 @@ describe("generation (Group 6)", () => {
     const manifest = buildManifest(bundle, pretty, minified, PINNED);
     expect(manifest.counts).toEqual({
       services: 9,
-      methods: 77,
-      dvos: 227,
-      enums: 81,
-      rules: 7,
-      workflows: 4,
-      scenarios: 9,
+      methods: 80,
+      dvos: 235,
+      enums: 82,
+      rules: 8,
+      workflows: 5,
+      scenarios: 13,
     });
     for (const value of Object.values(manifest.checksums)) {
       expect(value).toMatch(/^sha256:[0-9a-f]{64}$/);
@@ -115,37 +115,48 @@ describe("generation (Group 6)", () => {
     expect(diagrams["service-map.mmd"]).toContain("hizmet-kayit");
   });
 
-  it("keeps the committed outputs fresh — the check command passes", () => {
-    // The check regenerates every output in memory (the PHP package
-    // included) and never writes, so parallel suites can read the committed
-    // outputs while it runs. An earlier version ran `pnpm generate` here
-    // against the repository itself: it rewrote the outputs under the
-    // readers and stamped a fresh generatedAt into every local test run.
-    const stdout = execSync("pnpm check", {
-      cwd: root,
-      stdio: "pipe",
-    }).toString();
-    expect(stdout).toContain("check: OK");
-  });
+  // Both checks spawn pnpm and tsx; under the full parallel run the child
+  // processes are starved, so the budget is generous (tools.test.ts agrees).
+  it(
+    "keeps the committed outputs fresh — the check command passes",
+    { timeout: 60_000 },
+    () => {
+      // The check regenerates every output in memory (the PHP package
+      // included) and never writes, so parallel suites can read the
+      // committed outputs while it runs. An earlier version ran
+      // `pnpm generate` here against the repository itself: it rewrote the
+      // outputs under the readers and stamped a fresh generatedAt into
+      // every local test run.
+      const stdout = execSync("pnpm check", {
+        cwd: root,
+        stdio: "pipe",
+      }).toString();
+      expect(stdout).toContain("check: OK");
+    },
+  );
 
-  it("detects stale generated outputs and exits non-zero", () => {
-    const minPath = resolve(root, "dist", "claimbridge-medula-spec.min.json");
-    const original = readFileSync(minPath, "utf8");
-    try {
-      const mutated = original.replace("0000", "9999");
-      expect(mutated).not.toBe(original);
-      writeFileSync(minPath, mutated);
-      let failed = false;
+  it(
+    "detects stale generated outputs and exits non-zero",
+    { timeout: 60_000 },
+    () => {
+      const minPath = resolve(root, "dist", "claimbridge-medula-spec.min.json");
+      const original = readFileSync(minPath, "utf8");
       try {
-        execSync("pnpm check", { cwd: root, stdio: "pipe" });
-      } catch (error) {
-        failed = true;
-        const status = (error as { status?: number }).status;
-        expect(status).not.toBe(0);
+        const mutated = original.replace("0000", "9999");
+        expect(mutated).not.toBe(original);
+        writeFileSync(minPath, mutated);
+        let failed = false;
+        try {
+          execSync("pnpm check", { cwd: root, stdio: "pipe" });
+        } catch (error) {
+          failed = true;
+          const status = (error as { status?: number }).status;
+          expect(status).not.toBe(0);
+        }
+        expect(failed, "check must fail on stale output").toBe(true);
+      } finally {
+        writeFileSync(minPath, original);
       }
-      expect(failed, "check must fail on stale output").toBe(true);
-    } finally {
-      writeFileSync(minPath, original);
-    }
-  });
+    },
+  );
 });

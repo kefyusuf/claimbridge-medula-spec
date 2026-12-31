@@ -1818,6 +1818,25 @@ No real patient/credential data exists.
         SemVer: no contract changes. v0.19.1 RELEASED. Registry: 9
         services, 77 methods, 227 DVOs, 81 enums, 7 rule files, 9
         scenarios, 538/538 tests (82 suites). -->
+   <!-- G70 + RELEASE (2027-01-01): THE ÜTS KESINLESTIRME METHODS — the
+        three methods the guide details outside its §3 process list on the
+        invoice service: utsKullanimKesinlestirme,
+        utsKullanimKesinlestirmeSorgu and utsKullanimKesinlestirmeIptal
+        (Tablo 4.2.4-4.2.6, s.246-249; service fatura-kayit per the
+        guide's changelog, s.33) with eight DVOs, the enum
+        uts-kesinlestirme-durum (E/H) and the workflow
+        uts-confirmation-flow. The guide's only per-method error catalog
+        (s.43-44) has four codes, not the three the page map listed:
+        0963-0966 are cataloged on sonuc-kodu, stated as rules and
+        published as replayable scenarios. Research found a guide defect
+        the column audits cannot see — Tablo 4.2.1.h prints bayiNo but not
+        the three other columns the guide's own history (s.48) says were
+        added to MalzemeBilgisiDVO (seriNo, lotNo, kullanimBildirimID); they
+        are registered with page-48 provenance, confidence inferred. The
+        attribute audit learned the row whose name and type cells are cut
+        mid-word over two lines. v0.20.0 RELEASED. Registry: 9 services, 80
+        methods, 235 DVOs, 82 enums, 8 rule files, 13 scenarios, 5
+        workflows, 573/573 tests (84 suites). -->
 5. Add codegen prototype for TypeScript types.
 
 ### v0.4

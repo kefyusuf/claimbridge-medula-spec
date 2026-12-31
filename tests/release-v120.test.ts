@@ -4,17 +4,17 @@ import { describe, expect, it } from "vitest";
 
 const root = resolve(import.meta.dirname, "..");
 
-describe("release v0.12.0 (Group 57, superseded by v0.19.1)", () => {
-  it("keeps the pre-0.19.1 version history coherent (release superseded)", () => {
+describe("release v0.12.0 (Group 57, superseded by v0.20.0)", () => {
+  it("keeps the pre-0.20.0 version history coherent (release superseded)", () => {
     const specVersion = readFileSync(
       resolve(root, "SPEC_VERSION"),
       "utf8",
     ).trim();
-    expect(specVersion).toBe("0.19.1");
+    expect(specVersion).toBe("0.20.0");
     const pkg = JSON.parse(
       readFileSync(resolve(root, "package.json"), "utf8"),
     ) as { version: string };
-    expect(pkg.version).toBe("0.19.1");
+    expect(pkg.version).toBe("0.20.0");
   });
 
   it("records the 0.12.0 release in the changelog", () => {
@@ -30,12 +30,12 @@ describe("release v0.12.0 (Group 57, superseded by v0.19.1)", () => {
         "utf8",
       ),
     ) as { specVersion: string; methods: unknown[]; dvos: unknown[] };
-    expect(bundle.specVersion).toBe("0.19.1");
-    expect(bundle.methods).toHaveLength(77);
-    expect(bundle.dvos).toHaveLength(227);
+    expect(bundle.specVersion).toBe("0.20.0");
+    expect(bundle.methods).toHaveLength(80);
+    expect(bundle.dvos).toHaveLength(235);
   });
 
-  it("ships the generated PHP package for 227 DVOs and 129 rules", () => {
+  it("ships the generated PHP package for 235 DVOs and 133 rules", () => {
     const enumDir = resolve(root, "dist", "php", "src", "Dto");
     const dtoFiles: string[] = [];
     for (const d of readdirSync(enumDir, { withFileTypes: true })) {
@@ -46,7 +46,7 @@ describe("release v0.12.0 (Group 57, superseded by v0.19.1)", () => {
         ),
       );
     }
-    expect(dtoFiles.length).toBe(227);
+    expect(dtoFiles.length).toBe(235);
 
     const rulesDir = resolve(root, "dist", "php", "src", "Rules");
     const ruleFiles: string[] = [];
@@ -58,6 +58,6 @@ describe("release v0.12.0 (Group 57, superseded by v0.19.1)", () => {
         ),
       );
     }
-    expect(ruleFiles.length).toBe(129);
+    expect(ruleFiles.length).toBe(133);
   });
 });

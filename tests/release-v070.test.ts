@@ -4,17 +4,17 @@ import { describe, expect, it } from "vitest";
 
 const root = resolve(import.meta.dirname, "..");
 
-describe("release v0.7.0 (Group 47, superseded by v0.19.1)", () => {
+describe("release v0.7.0 (Group 47, superseded by v0.20.0)", () => {
   it("keeps the pre-0.9.0 version history coherent (release superseded)", () => {
     const specVersion = readFileSync(
       resolve(root, "SPEC_VERSION"),
       "utf8",
     ).trim();
-    expect(specVersion).toBe("0.19.1");
+    expect(specVersion).toBe("0.20.0");
     const pkg = JSON.parse(
       readFileSync(resolve(root, "package.json"), "utf8"),
     ) as { version: string };
-    expect(pkg.version).toBe("0.19.1");
+    expect(pkg.version).toBe("0.20.0");
   });
 
   it("records the 0.7.0 release in the changelog", () => {
@@ -30,7 +30,7 @@ describe("release v0.7.0 (Group 47, superseded by v0.19.1)", () => {
         "utf8",
       ),
     ) as { specVersion: string };
-    expect(bundle.specVersion).toBe("0.19.1");
+    expect(bundle.specVersion).toBe("0.20.0");
   });
 
   it("ships the generated PHP DTO package in the distribution", () => {
@@ -42,7 +42,7 @@ describe("release v0.7.0 (Group 47, superseded by v0.19.1)", () => {
     const enumDir = resolve(root, "dist", "php", "src", "Enum");
     const dtoDir = resolve(root, "dist", "php", "src", "Dto");
     expect(readdirSync(enumDir).filter((f) => f.endsWith(".php"))).toHaveLength(
-      81,
+      82,
     );
     const dtoFiles = readdirSync(dtoDir, { withFileTypes: true }).flatMap(
       (d) =>
@@ -50,6 +50,6 @@ describe("release v0.7.0 (Group 47, superseded by v0.19.1)", () => {
           ? readdirSync(resolve(dtoDir, d.name)).map((f) => `${d.name}/${f}`)
           : [f.name],
     );
-    expect(dtoFiles.filter((f) => f.endsWith(".php"))).toHaveLength(227);
+    expect(dtoFiles.filter((f) => f.endsWith(".php"))).toHaveLength(235);
   });
 });

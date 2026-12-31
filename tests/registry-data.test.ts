@@ -106,6 +106,14 @@ const EXPECTED_DVO_FILES = [
   "fatura-kayit/fatura-oku-giris-dvo.yml",
   "fatura-kayit/hizmet-detay-dvo.yml",
   "fatura-kayit/islem-detay-dvo.yml",
+  "fatura-kayit/uts-kesinlestirme-kayit-giris-dvo.yml",
+  "fatura-kayit/uts-kesinlestirme-kayit-malzeme-dvo.yml",
+  "fatura-kayit/uts-kesinlestirme-kayit-cevap-dvo.yml",
+  "fatura-kayit/uts-kesinlestirme-sorgu-giris-dvo.yml",
+  "fatura-kayit/uts-kesinlestirme-sorgu-cevap-dvo.yml",
+  "fatura-kayit/uts-kesinlestirme-kayit-dvo.yml",
+  "fatura-kayit/uts-kesinlestirme-iptal-giris-dvo.yml",
+  "fatura-kayit/uts-kesinlestirme-iptal-cevap-dvo.yml",
   "rapor/rapor-cevap-dvo.yml",
   "rapor/rapor-cevap-tc-kimlik-nodan-dvo.yml",
   "rapor/rapor-oku-dvo.yml",
@@ -332,6 +340,7 @@ const EXPECTED_ENUM_IDS = [
   "bagimlilik-durumu",
   "istek-nedeni",
   "tani-neden",
+  "uts-kesinlestirme-durum",
 ];
 
 const EXPECTED_RULE_FILES = [
@@ -341,6 +350,7 @@ const EXPECTED_RULE_FILES = [
   "rules/required-fields.yml",
   "rules/state-transition-rules.yml",
   "rules/taahhut-rules.yml",
+  "rules/uts-rules.yml",
   "rules/yardimci-rules.yml",
 ];
 
@@ -477,7 +487,7 @@ describe("registry-data (Group 3)", () => {
     );
   });
 
-  it("has exactly the 7 rule files from PRD section 11", () => {
+  it("has exactly the 8 rule files from PRD section 11", () => {
     expect(rules.map((r) => r.file).sort()).toEqual(EXPECTED_RULE_FILES);
   });
 

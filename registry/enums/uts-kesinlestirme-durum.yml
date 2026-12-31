@@ -1,0 +1,26 @@
+id: uts-kesinlestirme-durum
+displayName: Urun Kesinlestirme Bilgisi
+values:
+  - code: "E"
+    label: Kesinlestirilmis urun
+    description: >-
+      The usage notification of the unit-tracked material was confirmed
+      with utsKullanimKesinlestirme (kesinleştirilmiş ürün).
+  - code: "H"
+    label: Kesinlestirilmemis urun
+    description: >-
+      The usage notification of the unit-tracked material was not confirmed
+      (kesinleştirilmemiş ürün) - the takip cannot be invoiced until it is
+      (result code 0963, s.43).
+sourceRefs:
+  - id: medula-hastane-guide-3-1-1-2026-10-19
+    sourceType: official-guide
+    guideVersion: "3.1.1"
+    fetchedAt: "2026-11-15"
+    page: 248
+    section: Tablo 4.2.5.c - UTSKesinlestirmeKayitDVO (durum)
+    confidence: extracted
+    notes: >-
+      Registered in 0.20.0 (Group 70). Guide verbatim: "E - Kesinleştirilmiş
+      ürün / H - Kesinleştirilmemiş ürün", printed as String(1).
+status: reviewed

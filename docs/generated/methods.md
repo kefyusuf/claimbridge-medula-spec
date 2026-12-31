@@ -98,6 +98,78 @@
 | deletes | — |
 | generates | — |
 
+## `medula.hastane.fatura-kayit.uts-kullanim-kesinlestirme`
+
+| Field | Value |
+| --- | --- |
+| Service | medula.hastane.fatura-kayit |
+| Documentation heading | utsKullanimKesinlestirme |
+| Operation name | utsKullanimKesinlestirme |
+| Input DVO | UtsKesinlestirmeKayitGirisDVO |
+| Output DVO | UtsKesinlestirmeKayitCevapDVO |
+| Success | sonucKodu = 0000 (sonucMesaji) |
+| Sandbox supported |  |
+| Status | reviewed |
+| Source refs | medula-hastane-guide-3-1-1-2026-10-19, medula-hastane-guide-3-1-1-2026-10-19, medula-hastane-guide-3-1-1-2026-10-19 |
+
+**State effects**
+
+| Effect | Targets |
+| --- | --- |
+| creates | `utsKesinlestirme` |
+| reads | `takip`, `serviceRecord` |
+| updates | — |
+| deletes | — |
+| generates | — |
+
+## `medula.hastane.fatura-kayit.uts-kullanim-kesinlestirme-iptal`
+
+| Field | Value |
+| --- | --- |
+| Service | medula.hastane.fatura-kayit |
+| Documentation heading | utsKullanimKesinlestirmeIptal |
+| Operation name | utsKullanimKesinlestirmeIptal |
+| Input DVO | UtsKesinlestirmeIptalGirisDVO |
+| Output DVO | UtsKesinlestirmeIptalCevapDVO |
+| Success | sonucKodu = 0000 (sonucMesaji) |
+| Sandbox supported |  |
+| Status | reviewed |
+| Source refs | medula-hastane-guide-3-1-1-2026-10-19, medula-hastane-guide-3-1-1-2026-10-19, medula-hastane-guide-3-1-1-2026-10-19 |
+
+**State effects**
+
+| Effect | Targets |
+| --- | --- |
+| creates | — |
+| reads | `utsKesinlestirme` |
+| updates | — |
+| deletes | `utsKesinlestirme` |
+| generates | — |
+
+## `medula.hastane.fatura-kayit.uts-kullanim-kesinlestirme-sorgu`
+
+| Field | Value |
+| --- | --- |
+| Service | medula.hastane.fatura-kayit |
+| Documentation heading | utsKullanimKesinlestirmeSorgu |
+| Operation name | utsKullanimKesinlestirmeSorgu |
+| Input DVO | UtsKesinlestirmeSorguGirisDVO |
+| Output DVO | UtsKesinlestirmeSorguCevapDVO |
+| Success | sonucKodu = 0000 (sonucMesaji) |
+| Sandbox supported |  |
+| Status | reviewed |
+| Source refs | medula-hastane-guide-3-1-1-2026-10-19, medula-hastane-guide-3-1-1-2026-10-19 |
+
+**State effects**
+
+| Effect | Targets |
+| --- | --- |
+| creates | — |
+| reads | — |
+| updates | — |
+| deletes | — |
+| generates | — |
+
 ## `medula.hastane.hasta-kabul.basvuru-altindaki-takipleri-oku`
 
 | Field | Value |

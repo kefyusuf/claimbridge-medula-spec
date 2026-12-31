@@ -64,18 +64,11 @@ const KNOWN_GUIDE_ALIASES: Record<string, string> = {
 
 // Guide tables (caption index) that have no registry DVO yet. Like the list
 // above, every entry is backlog: a group that extracts the table removes it
-// here. Fifteen of them belong to five whole methods the guide details
-// outside the s.149 process list (UTS x3, ITS ilac islemi, Majistral tutar).
+// here. Seven of them belong to two whole methods the guide details outside
+// the s.149 process list (ITS ilac islemi, Majistral tutar); the eight tables
+// of the three ÜTS methods left it in Group 70.
 const TRACKED_MISSING_TABLES: Record<string, string> = {
   TetkikveRadyolojiBilgisiDVO: "4.2.1.l",
-  UtsKesinlestirmeKayitGirisDVO: "4.2.4.a",
-  UTSKesinlestirmeKayitMalzemeDVO: "4.2.4.b",
-  UtsKesinlestirmeKayitCevapDVO: "4.2.4.c",
-  UtsKesinlestirmeSorguGirisDVO: "4.2.5.a",
-  UtsKesinlestirmeSorguCevapDVO: "4.2.5.b",
-  UTSKesinlestirmeKayitDVO: "4.2.5.c",
-  UtsKesinlestirmeIptalGirisDVO: "4.2.6.a",
-  UtsKesinlestirmeIptalCevapDVO: "4.2.6.b",
   ITSIslemGirisDVO: "4.3.5.a",
   ITSIslemCevapDVO: "4.3.5.b",
   TakipIlacBilgisiDVO: "4.3.5.c",
@@ -235,10 +228,10 @@ describe("v0.13 EKDS belge gereken takip satir DVO (Group 62)", () => {
     expect(cevap).toContain("4.1.23.b");
   });
 
-  it("grows the registry counts to 77 methods and 227 DVOs", () => {
-    expect(reg.methods).toHaveLength(77);
-    expect(reg.dvos).toHaveLength(227);
-    expect(reg.enums).toHaveLength(81);
+  it("grows the registry counts to 80 methods and 235 DVOs", () => {
+    expect(reg.methods).toHaveLength(80);
+    expect(reg.dvos).toHaveLength(235);
+    expect(reg.enums).toHaveLength(82);
   });
 
   it("keeps every composite named in a description resolvable, except the tracked backlog", () => {

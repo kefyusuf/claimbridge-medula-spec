@@ -1,0 +1,47 @@
+id: uts-kesinlestirme-before-invoice
+title: A takip holding an unconfirmed unit-tracked material is invoiced
+method: medula.hastane.fatura-kayit.fatura-kayit
+given:
+  facility: SYNTHETIC_FACILITY_001
+  hastaBasvuruNo: SYNTHETIC_BASVURU_000001
+  hasServiceRecord: true
+  hasInvoiceRecord: false
+  hasUnitTrackedMaterial: true
+  utsKullanimKesinlestirmeDone: false
+request:
+  saglikTesisKodu: 1
+  faturaTarihi: "2027-01-01"
+  hastaBasvuruNo: SYNTHETIC_BASVURU_000001
+  faturaRefNo: SYNTHETIC_FATURA_000003
+  hizmetDetaylari: []
+expected:
+  result:
+    sonucKodu: "0963"
+    sonucMesaji: >-
+      SYNTHETIC_TAKIPNO_000001 nolu takip içinde
+      SYNTHETIC_MALZEME_REF_000001 hizmet sunucu referans nolu malzeme için
+      kesinleştirme yapılmamıştır. Faturalamadan önce
+      utsKullanimKesinlestirme servisi ile bildirim yapmanız gerekmektedir.
+  stateChanges:
+    note: The invoice is rejected and no invoice state is created - confirm the material with utsKullanimKesinlestirme first (s.43, s.48).
+sandbox:
+  deterministic: true
+  httpStatus: 200
+  latencyMs: null
+sourceRefs:
+  - id: medula-hastane-guide-3-1-1-2026-10-19
+    sourceType: official-guide
+    guideVersion: "3.1.1"
+    page: 43
+    confidence: extracted
+    notes: >-
+      Guide verbatim: "0963 - {0} nolu takip içinde {1} hizmet sunucu
+      referans nolu malzeme için kesinleştirme yapılmamıştır. Faturalamadan
+      önce utsKullanimKesinlestirme servisi ile bildirim yapmanız
+      gerekmektedir." The synthetic values stand in for {0} and {1}; the
+      sandbox also raises the code from the episode's own state (rule
+      uts-kesinlestirme-before-invoice).
+  - id: sandbox-design-v0.1
+    sourceType: sandbox-design
+    confidence: unknown
+status: draft

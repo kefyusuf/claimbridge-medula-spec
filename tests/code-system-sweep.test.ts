@@ -65,14 +65,14 @@ describe("code-system sweep (Group 42)", () => {
   });
 
   it("sweeps every DVO in the registry", () => {
-    expect(reg.dvos).toHaveLength(227);
+    expect(reg.dvos).toHaveLength(235);
   });
 
   it("keeps the manifest counts stable", () => {
     const manifest = JSON.parse(
       readFileSync(resolve(root, "dist", "manifest.json"), "utf8"),
     ) as { counts: Record<string, number> };
-    expect(manifest.counts.enums).toBe(81);
-    expect(manifest.counts.dvos).toBe(227);
+    expect(manifest.counts.enums).toBe(82);
+    expect(manifest.counts.dvos).toBe(235);
   });
 });

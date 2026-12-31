@@ -30,7 +30,9 @@ describe("ci pipeline (Group 7)", () => {
     ]);
   });
 
-  it("passes format:check over the repository", { timeout: 20000 }, () => {
+  // The budget is generous because prettier is starved under the full
+  // parallel run; the assertion (exit zero) stays exact.
+  it("passes format:check over the repository", { timeout: 60_000 }, () => {
     execSync("pnpm format:check", { cwd: root, stdio: "pipe" });
   });
 });

@@ -4,17 +4,17 @@ import { describe, expect, it } from "vitest";
 
 const root = resolve(import.meta.dirname, "..");
 
-describe("release v0.17.0 (Group 66, superseded by v0.19.1)", () => {
-  it("keeps the pre-0.19.1 version history coherent (release superseded)", () => {
+describe("release v0.17.0 (Group 66, superseded by v0.20.0)", () => {
+  it("keeps the pre-0.20.0 version history coherent (release superseded)", () => {
     const specVersion = readFileSync(
       resolve(root, "SPEC_VERSION"),
       "utf8",
     ).trim();
-    expect(specVersion).toBe("0.19.1");
+    expect(specVersion).toBe("0.20.0");
     const pkg = JSON.parse(
       readFileSync(resolve(root, "package.json"), "utf8"),
     ) as { version: string };
-    expect(pkg.version).toBe("0.19.1");
+    expect(pkg.version).toBe("0.20.0");
   });
 
   it("keeps the 0.17.0 release date in the changelog", () => {
@@ -37,13 +37,13 @@ describe("release v0.17.0 (Group 66, superseded by v0.19.1)", () => {
         "utf8",
       ),
     ) as { specVersion: string; methods: unknown[]; dvos: unknown[] };
-    expect(bundle.specVersion).toBe("0.19.1");
-    expect(bundle.methods).toHaveLength(77);
+    expect(bundle.specVersion).toBe("0.20.0");
+    expect(bundle.methods).toHaveLength(80);
     // An audit changes attributes, not the number of DVOs.
-    expect(bundle.dvos).toHaveLength(227);
+    expect(bundle.dvos).toHaveLength(235);
   });
 
-  it("ships the generated PHP package for 227 DVOs and 129 rules", () => {
+  it("ships the generated PHP package for 235 DVOs and 133 rules", () => {
     const php = (dir: string) => {
       const files: string[] = [];
       for (const d of readdirSync(resolve(root, "dist", "php", "src", dir), {
@@ -58,8 +58,8 @@ describe("release v0.17.0 (Group 66, superseded by v0.19.1)", () => {
       }
       return files;
     };
-    expect(php("Dto").length).toBe(227);
-    expect(php("Rules").length).toBe(129);
+    expect(php("Dto").length).toBe(235);
+    expect(php("Rules").length).toBe(133);
     expect(existsSync(resolve(root, "dist", "php", "src", "Enum"))).toBe(true);
   });
 });

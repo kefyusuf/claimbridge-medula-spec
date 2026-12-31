@@ -44,3 +44,14 @@ Sub-flow covering only the service registration step of the core claim flow.
 
 Status: `draft` · Source refs: medula-hastane-guide-2026-06-17
 
+## UTS Confirmation Flow (`uts-confirmation-flow`)
+
+Unit-tracked material flow - the usage notification is confirmed after the service registration and before the invoice; without the confirmation the invoice is rejected (result code 0963).
+
+| Step | Method | Requires | Creates | Updates | Deletes | Next |
+| --- | --- | --- | --- | --- | --- | --- |
+| `uts-kullanim-kesinlestirme` | `medula.hastane.fatura-kayit.uts-kullanim-kesinlestirme` | `takipNo`, `serviceRecord` | `utsKesinlestirme` | — | — | `invoice-registration` |
+| `invoice-registration` | `medula.hastane.fatura-kayit.fatura-kayit` | `hastaBasvuruNo`, `serviceRecord`, `utsKesinlestirme` | `invoiceRecord`, `faturaTeslimNo` | `takip` | — | — |
+
+Status: `draft` · Source refs: medula-hastane-guide-3-1-1-2026-10-19
+

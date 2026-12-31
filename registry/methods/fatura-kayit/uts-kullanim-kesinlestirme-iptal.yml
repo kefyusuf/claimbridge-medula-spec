@@ -1,0 +1,64 @@
+id: medula.hastane.fatura-kayit.uts-kullanim-kesinlestirme-iptal
+service: medula.hastane.fatura-kayit
+names:
+  documentationHeading: utsKullanimKesinlestirmeIptal
+  operationName: utsKullanimKesinlestirmeIptal
+  aliases:
+    - utsKullanimKesinlestirmeIptal
+    - UtsKullanimKesinlestirmeIptal
+contract:
+  inputDvo: UtsKesinlestirmeIptalGirisDVO
+  outputDvo: UtsKesinlestirmeIptalCevapDVO
+sourceRefs:
+  - id: medula-hastane-guide-3-1-1-2026-10-19
+    sourceType: official-guide
+    guideVersion: "3.1.1"
+    fetchedAt: "2026-11-15"
+    page: 248
+    section: "4.3.4 utsKullanimKesinlestirmeIptal Metodu"
+    confidence: extracted
+    notes: >-
+      Registered in 0.20.0 (Group 70) against edition 3.1.1. The heading
+      number 4.3.4 is also the number of FaturaTutarOku; the table is
+      numbered 4.2.6. The method table prints the name with a capital U,
+      the heading and the prose print lowerCamel (see the confirm method).
+  - id: medula-hastane-guide-3-1-1-2026-10-19
+    sourceType: official-guide
+    guideVersion: "3.1.1"
+    fetchedAt: "2026-11-15"
+    page: 48
+    section: Changed-sections history (v3.1.0 note, 21/05/2018)
+    confidence: extracted
+    notes: >-
+      Guide verbatim: "Faturanızı iptal edip tekil takipli bir malzeme
+      hizmetini silmek isterseniz, eğer malzeme bildirim bilgilerinde
+      değişiklik olduysa önce utsKullanimKesinlestirmeIptal metodunu
+      çağırarak malzemenin kesinleştirmesini iptal etmek durumundasınız."
+      The troubleshooting list adds that a notification locked by the SGK
+      cannot be cancelled (s.43, item 2).
+  - id: medula-hastane-guide-3-1-1-2026-10-19
+    sourceType: official-guide
+    guideVersion: "3.1.1"
+    fetchedAt: "2026-11-15"
+    page: 44
+    section: Changed-sections history - ÜTS troubleshooting, item 6 (0966)
+    confidence: extracted
+    notes: >-
+      The guide documents result code 0966 for this method (rule and
+      scenario uts-kesinlestirme-iptal-conflict).
+stateEffects:
+  creates: []
+  reads:
+    - utsKesinlestirme
+  updates: []
+  deletes:
+    - utsKesinlestirme
+  generates: []
+success:
+  resultCodeField: sonucKodu
+  successCode: "0000"
+  messageField: sonucMesaji
+sandbox:
+  supported: true
+  defaultScenario: null
+status: reviewed
