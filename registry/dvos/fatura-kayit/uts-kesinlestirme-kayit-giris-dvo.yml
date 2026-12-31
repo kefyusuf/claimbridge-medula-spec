@@ -1,0 +1,64 @@
+id: UtsKesinlestirmeKayitGirisDVO
+domain: fatura-kayit
+direction: input
+sourceRefs:
+  - id: medula-hastane-guide-3-1-1-2026-10-19
+    sourceType: official-guide
+    guideVersion: "3.1.1"
+    fetchedAt: "2026-11-15"
+    page: 246
+    section: Tablo 4.2.4.a - UtsKesinlestirmeKayitGirisDVO
+    confidence: extracted
+    notes: >-
+      Registered in 0.20.0 (Group 70) against edition 3.1.1. The guide
+      numbers the method 4.3.2 and its tables 4.2.4: the headings reuse the
+      numbers of the fatura methods because the three ÜTS methods were
+      moved from HizmetKayitIslemleriService to FaturaKayitIslemleri
+      (s.33) and kept their 4.2.x table numbers.
+fields:
+  - name: saglikTesisKodu
+    displayName: Tesis Kodu
+    type: integer
+    enumRef: null
+    required: true
+    length: null
+    description: >-
+      Code the GSS assigned to the healthcare facility (s.246).
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 246
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.20.0"
+    deprecatedIn: null
+
+  - name: utsKesinlestirmeKayitMalzemeDVO
+    displayName: Takip Numarasi
+    type: array
+    enumRef: null
+    required: true
+    length: null
+    description: >-
+      The unit-tracked materials to confirm, UTSKesinlestirmeKayitMalzemeDVO
+      rows (Tablo 4.2.4.b, s.246-247), one row per material; several
+      materials are confirmed in one call (s.48). Guide-verbatim parameter
+      name: lowercase "uts" and "Kayit", while the row table's caption is
+      UTSKesinlestirmeKayitMalzemeDVO. The plain-language cell says "Takip
+      Numarası" - a guide slip, the column is the list of materials; the
+      tracking number is a column of each row.
+    sensitive: false
+    syntheticOnlyRecommended: false
+    sourceRefs:
+      - id: medula-hastane-guide-3-1-1-2026-10-19
+        sourceType: official-guide
+        guideVersion: "3.1.1"
+        page: 246
+        confidence: extracted
+    conditionalRequired: []
+    introducedIn: "0.20.0"
+    deprecatedIn: null
+status: reviewed

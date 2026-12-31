@@ -303,11 +303,11 @@ describe("v0.16 fatura contract completion (Group 65)", () => {
   });
 
   it("moves the registry counts to 227 DVOs", () => {
-    expect(reg.methods).toHaveLength(77);
+    expect(reg.methods).toHaveLength(80);
     // Three row DVOs registered, one placeholder dropped.
-    expect(reg.dvos).toHaveLength(227);
-    expect(reg.enums).toHaveLength(81);
-    expect(reg.rules).toHaveLength(7);
+    expect(reg.dvos).toHaveLength(235);
+    expect(reg.enums).toHaveLength(82);
+    expect(reg.rules).toHaveLength(8);
   });
 
   it("records the completion in the page map", () => {

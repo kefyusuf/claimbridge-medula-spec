@@ -28,12 +28,12 @@ describe("generation (Group 6)", () => {
     expect(bundle.generatedAt).toBe(PINNED);
     expect(bundle.sources.length).toBeGreaterThanOrEqual(1);
     expect(bundle.services).toHaveLength(9);
-    expect(bundle.methods).toHaveLength(77);
-    expect(bundle.dvos).toHaveLength(227);
-    expect(bundle.enums).toHaveLength(81);
-    expect(bundle.rules).toHaveLength(7);
-    expect(bundle.workflows).toHaveLength(4);
-    expect(bundle.scenarios).toHaveLength(9);
+    expect(bundle.methods).toHaveLength(80);
+    expect(bundle.dvos).toHaveLength(235);
+    expect(bundle.enums).toHaveLength(82);
+    expect(bundle.rules).toHaveLength(8);
+    expect(bundle.workflows).toHaveLength(5);
+    expect(bundle.scenarios).toHaveLength(13);
   });
 
   it("reports PRD 18.1 counts and sha256 checksums", () => {
@@ -43,12 +43,12 @@ describe("generation (Group 6)", () => {
     const manifest = buildManifest(bundle, pretty, minified, PINNED);
     expect(manifest.counts).toEqual({
       services: 9,
-      methods: 77,
-      dvos: 227,
-      enums: 81,
-      rules: 7,
-      workflows: 4,
-      scenarios: 9,
+      methods: 80,
+      dvos: 235,
+      enums: 82,
+      rules: 8,
+      workflows: 5,
+      scenarios: 13,
     });
     for (const value of Object.values(manifest.checksums)) {
       expect(value).toMatch(/^sha256:[0-9a-f]{64}$/);

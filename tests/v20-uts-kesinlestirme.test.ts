@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { loadRegistry } from "../tools/src/loadRegistry.js";
+import { tableAttributes } from "../tools/extract/lib/table-rows.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 
@@ -496,5 +497,66 @@ describe("v0.20 ÜTS kesinleştirme methods (Group 70)", () => {
     expect(pageMap).toContain("0966");
     expect(pageMap).toContain("80 methods");
     expect(pageMap).toContain("kullanimBildirimID");
+  });
+});
+
+// Tablo 4.2.4.a (s.246) prints its list column over two lines: the name
+// cell and the type cell are each split inside a word, and both tails open
+// the second line.
+const SPLIT_TABLE = {
+  table: "4.2.4.a",
+  dvo: "UtsKesinlestirmeKayitGirisDVO",
+  page: 246,
+  header: ["Parametre Adı Açık Adı Tipi Uzunluk Gerekli mi?", "Açıklama"],
+  rows: [
+    {
+      text: "saglikTesisKodu Tesis kodu Integer Evet Sağlık tesisinin GSS tarafından verilmiş kodu",
+      page: 246,
+    },
+    {
+      text: "utsKesinlestirmeKayitMalze Takip Numarası UTSKesinlestirmeKayitMalzeme N/A Evet (bkz. Tablo 4.2.4.b)",
+      page: 246,
+    },
+    { text: "meDVO DVO[]", page: 246 },
+    {
+      text: "hizmetSunucuRefNo Hizmet sunucu referans numarası String Evet Kesinleştirilmek istenen malzeme kaydına ait",
+      page: 246,
+    },
+  ],
+};
+
+describe("attribute audit reads a row whose cells are split mid-word (Group 70)", () => {
+  const fields = [
+    "saglikTesisKodu",
+    "utsKesinlestirmeKayitMalzemeDVO",
+    "hizmetSunucuRefNo",
+  ];
+
+  it("rejoins the name cell and completes the type cell of the list column", () => {
+    const { rows, rewrapped } = tableAttributes(SPLIT_TABLE, fields);
+    expect(rewrapped).toBe(1);
+    const list = rows.find((r) => r.name === "utsKesinlestirmeKayitMalzemeDVO");
+    expect(list, "the split row must be read").toBeTruthy();
+    // The type cell reads as the DVO array it prints, once "DVO[]" joins
+    // its cut head; the length and the flag that follow are the row's own.
+    expect(list?.family).toBe("array");
+    expect(list?.type).toBe("UTSKesinlestirmeKayitMalzemeDVO");
+    expect(list?.length).toBeNull();
+    expect(list?.required).toBe(true);
+  });
+
+  it("consumes the tail line once and reads the next row on its own", () => {
+    const { rows } = tableAttributes(SPLIT_TABLE, fields);
+    expect(rows.map((r) => r.name)).toEqual([
+      "saglikTesisKodu",
+      "utsKesinlestirmeKayitMalzemeDVO",
+      "hizmetSunucuRefNo",
+    ]);
+    const head = rows.find((r) => r.name === "saglikTesisKodu");
+    expect(head?.family).toBe("integer");
+    expect(head?.required).toBe(true);
+    const ref = rows.find((r) => r.name === "hizmetSunucuRefNo");
+    expect(ref?.family).toBe("string");
+    expect(ref?.required).toBe(true);
   });
 });

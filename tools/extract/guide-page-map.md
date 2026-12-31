@@ -25,13 +25,16 @@ Since G62 the page map is backed by two machine checks (v0.13 suite):
   not a row ("… islemler array olarak", Tablo 4.5.7.b, s.294); `--all`
   lists the lines it sets aside.
 - `node tools/extract/audit-attributes.mjs` (G66) — reads the name, type,
-  length and required cells of every guide table row (37 unit tests on the
+  length and required cells of every guide table row (39 unit tests on the
   row parser, `tools/extract/lib/table-rows.mjs`) and compares them with
   the registry, field by field across every table a DVO is printed in. A
   re-run reports only what is new: the 20 hits reviewed in G66 are listed
   with their reasons in the script's `REVIEWED` table. It also reads 99% of
-  the registered fields (1,382 of 1,389); the rest are listed under "not
-  read" with `--all`.
+  the registered fields (1,406 of 1,416); the rest are listed under "not
+  read" with `--all`. G70 taught it the row whose name and type cells are
+  both cut inside a word over two lines ("utsKesinlestirmeKayitMalze" /
+  "meDVO DVO[]", Tablo 4.2.4.a, s.246): the bare "DVO[]" tail completes the
+  one cut type head of the row line.
 
 ## Hasta Kabul (section 4.1)
 
@@ -60,9 +63,9 @@ Since G62 the page map is backed by two machine checks (v0.13 suite):
 | Tablo 4.2.2.a HizmetOkuGirisDVO | 236-237 | hizmet-kaydi-oku input |
 | Tablo 4.2.2.b/c HizmetOkuCevapDVO + HizmetDVO | 237-238 | hizmet-kaydi-oku response (composite) |
 | Tablo 4.2.3.a/b HizmetIptalGiris/CevapDVO | 239 | hizmet-kaydi-iptal contract |
-| Tablo 4.2.4.a-c UTS kesinleştirme kayıt | 246-247 | NOT registered — whole method `UtsKullanimKesinlestirme` (tracked gap) |
-| Tablo 4.2.5.a-c UTS kesinleştirme sorgu | 247-248 | NOT registered — whole method `UtsKullanimKesinlestirmeSorgu` (tracked gap) |
-| Tablo 4.2.6.a/b UTS kesinleştirme iptal | 248-249 | NOT registered — whole method `UtsKullanimKesinlestirmeIptal` (tracked gap) |
+| Tablo 4.2.4.a-c UTS kesinleştirme kayıt | 246-247 | registered in G70 — `utsKullanimKesinlestirme` on `fatura-kayit` (the heading says 4.3.2): UtsKesinlestirmeKayitGirisDVO, UTSKesinlestirmeKayitMalzemeDVO (input row), UtsKesinlestirmeKayitCevapDVO |
+| Tablo 4.2.5.a-c UTS kesinleştirme sorgu | 247-248 | registered in G70 — `utsKullanimKesinlestirmeSorgu` (heading 4.3.3): UtsKesinlestirmeSorguGirisDVO, UtsKesinlestirmeSorguCevapDVO, UTSKesinlestirmeKayitDVO (row; `durum` bound to the enum `uts-kesinlestirme-durum`) |
+| Tablo 4.2.6.a/b UTS kesinleştirme iptal | 248-249 | registered in G70 — `utsKullanimKesinlestirmeIptal` (heading 4.3.4): UtsKesinlestirmeIptalGirisDVO, UtsKesinlestirmeIptalCevapDVO |
 
 ## Fatura Kayıt (section 4.3)
 
@@ -134,7 +137,7 @@ and the §4.9 E-İmzalı Rapor branch types listed below.
 | 4.9.1.c-j Maluliyet/Engellilik/TibbiGereklilik chains | 330-336 | G45c-b composites |
 | 4.9.2-4.9.12 workflow methods | 336-349 | G45c-a imzali-rapor service |
 | G49 scenario/rules | 286, 323, 326 | takip-ara-window-limit + taahhut annex-7 restriction / ilçe–il uyuşmazlığı rule files (SANDBOX_4001/4002) |
-| G50 result-code catalog resolution | 103, 143, 165-168 | RESOLVED: the guide has no per-method error catalog — every response table states only "0000 = success, anything else = error, reason in sonucMesaji" (s.165/168); the one documented extra code is 9000 = success-with-warning, NOT an error (s.103), with the under-18 provision branch carrying a verbatim warning message (s.143) → sonuc-kodu enum values 0000 + 9000, scenario provizyon-under18-warning. Exception found at G63: the ÜTS flow publishes MEDULA error codes on s.43-44 (see section A) |
+| G50 result-code catalog resolution | 103, 143, 165-168 | RESOLVED: the guide has no per-method error catalog — every response table states only "0000 = success, anything else = error, reason in sonucMesaji" (s.165/168); the one documented extra code is 9000 = success-with-warning, NOT an error (s.103), with the under-18 provision branch carrying a verbatim warning message (s.143) → sonuc-kodu enum values 0000 + 9000, scenario provizyon-under18-warning. Exception found at G63: the ÜTS flow publishes MEDULA error codes on s.43-44 — cataloged in G70 |
 | G54 code-list visual pass | 154-158 | RESOLVED: the s.154-156 devredilenKurum list is numeric-only (31 codes, 1…149); the s.158 letter rows I/M/B/V close the istisnaiHal list — the earlier column-flow inference had misattributed the letter codes to devredilenKurum. istisnai-hal now 13 values (1-9 + I/M/B/V), devredilen-kurum 31 values |
 | G57 final 4.1 methods | 176-180 | RESOLVED: getYesilKartliSevkliHasta (4.1.12) + UpdateTedaviTuru (4.1.13) + UpdateTakipTipi (4.1.14) + getMustehaklikKapsamKodu (4.1.15); 9 new DVOs; hastaBasvuruNo "String 4" guide anomaly annotated (s.178/179) — the §4.1 METHOD list is complete at 22 |
 | G62 EKDS belge satır DVO + caption audit | 186-188 | RESOLVED: Tablo 4.1.22.c EKDSBelgeGerekenTakipDVO registered (13 columns, per-row sonucKodu/sonucMesaji); the "TCKimlikNo" casing against Tablo 4.1.21.c and the "4.1.23.b" caption typo (s.186) annotated. The first full caption audit (261 guide tables) replaced the stale backlog below: 24 tables were never registered, 15 of them belonging to 5 whole methods |
@@ -145,13 +148,14 @@ and the §4.9 E-İmzalı Rapor branch types listed below.
 | G67 hizmet-kayit column completion | 193-195, 199, 227-231, 234 | RESOLVED for Tablo 4.2.1.e, 4.2.1.f.1, 4.2.1.j, 4.2.1.j.1 and 4.2.1.o: twelve of the seventeen candidates the field audit reported, and a thirteenth column the audit had skipped. DisBilgisiDVO carried 21 of its 25 columns (ozelDurum, disTaahhutNo, cokluOzelDurum and raporTakipNo recovered; ayniFarkliKesi is bound to the enum its five printed values match — the list had been cut in extraction); MajistralIlacDVO +preparatAdet; HastaYatisBilgisiDVO +yatakKodu. TahlilBilgisiDVO carried the five result columns of Tablo 4.2.1.j.1 on the wrong DVO and lacked tahlilSonuclari and the quantity column the guide prints as "Adet": the five moved to TahlilSonucDVO, which is a row of tahlilSonuclari and is now an input composite, and the two were recovered. The field audit learned the capitalized plain-word name that hid "Adet". 5 candidates remain in 3 tables |
 | G68 the last candidate columns | 183-184, 294, 333-334 | RESOLVED — the field audit's candidate list is closed. Tablo 4.1.19.b KemikIligiIslemDuzeltmeCevapDVO carried 6 of its 7 columns (islemKodu, the old SUT code, recovered; the response now follows the guide's column order and its result pair cites s.184). Tablo 4.9.1.g EngellilikRaporDVO carried 27 of 30 (muracaatTarihi, raporTarihi and raporBitisTarihi recovered, between takipNo and raporNo). The fifth candidate was an artifact: Tablo 4.5.7.b prints the row type KatilimPayiDVO in the parameter name cell, and "islemler" is the wrapped tail of its plain-language cell — no column was added. The field audit learned not to read such a line as a row. 0 candidates remain |
 | G69 sensitive fields recommend synthetic-only values | registry-wide | RESOLVED: a registry rule, not a guide finding. 33 of the 67 fields flagged `sensitive: true` carried `syntheticOnlyRecommended: false` against the domain model and PRD 17 — every sensitive field of the rapor, imzali-rapor, yardimci-islemler, ortodonti, takip-formu and taahhut groups, because the eleven G43–G45 generator scripts defaulted the flag to false. All 33 now say true and the validator rejects the reverse. Two guide slips met at the G68 closing are annotated where they occur: Tablo 4.5.8.b repeats the first two rows of Tablo 4.5.8.a (section E), and Tablo 4.1.20.b says "Bkz. Tablo 4.1.19.b" for `KemikIligiOkuCevapDVO[]`, whose table is Tablo 4.1.18.b |
+| G70 ÜTS kesinleştirme methods | 43-44, 48, 246-249 | RESOLVED: the three ÜTS methods are registered on `fatura-kayit` — `utsKullanimKesinlestirme`, `utsKullanimKesinlestirmeSorgu`, `utsKullanimKesinlestirmeIptal` — with their eight DVOs (Tablo 4.2.4-4.2.6), the enum `uts-kesinlestirme-durum` (E / H) and the workflow `uts-confirmation-flow`. The guide's only per-method error catalog (s.43-44) has FOUR codes, not the three this map listed: 0963, 0964, 0965 and 0966 (the last is specific to the cancel). Each is cataloged on `sonuc-kodu`, stated as a rule and published as a replayable scenario (`uts-kesinlestirme-before-invoice`, `uts-kesinlestirme-bildirim-mismatch`, `uts-kullanim-bildirim-id-required`, `uts-kesinlestirme-iptal-conflict`). Research found a guide defect the column audits cannot see: the material table (Tablo 4.2.1.h, s.224-226) prints `bayiNo` but not the three other columns the guide's own changed-sections history (s.48) says were added to MalzemeBilgisiDVO and must be resent "aynen" — `seriNo`, `lotNo`, `kullanimBildirimID` — and 0965 makes the last mandatory for unit-tracked materials bought after 02.07.2018. They are registered after `bayiNo` with page-48 provenance and confidence inferred. Guide slips annotated on their columns: Tablo 4.2.4.a's plain-language cell says "Takip Numarası" for the material list; Tablo 4.2.5.c repeats the stock sonucMesaji text on `TCKimlikNo`, swaps the cells of `seriNo` and `lotNo`, and prints none for `hizmetSunucuReferansNo`; the headings 4.3.2-4.3.4 reuse the numbers of the fatura methods; the method tables capitalize the U of names the headings and the prose print lowerCamel. The attribute audit reads all eight tables with no finding |
 
 **Guide method-catalogue status as of v0.13.0: every method of the §3
-process list (s.149) is registered — 77 methods across §4.1-4.9.** The
-guide details five further methods outside that list which are NOT
-registered yet: `UtsKullanimKesinlestirme`, `UtsKullanimKesinlestirmeSorgu`,
-`UtsKullanimKesinlestirmeIptal` (TOC 4.3.2-4.3.4, tables numbered 4.2.4-4.2.6),
-`itsIlacIslem` (4.3.5) and `majistralIlacTutariHesapla` (4.3.6).
+process list (s.149) is registered.** As of v0.20.0 the three ÜTS
+kesinleştirme methods are registered too — 80 methods across §4.1-4.9 and
+the three the guide details outside that list on the fatura service. The
+guide details two further methods outside the list which are NOT registered
+yet: `itsIlacIslem` (4.3.5) and `majistralIlacTutariHesapla` (4.3.6).
 
 **Column status as of v0.14.0: the caption audit cannot see columns that are
 missing from a REGISTERED table.** The field-level audit (G63) found 76
@@ -174,10 +178,11 @@ length and required cells have been compared with the registry** (G66). The
 audit re-runs clean: no finding outside the 20 reviewed hits, three fields
 the registry models as conditional, and twelve rows whose Gerekli cell the
 guide leaves blank while the registry says required (informational — the
-guide leaves that cell blank even for `takipNo`, Tablo 4.2.1.a). Decisions
+guide leaves that cell blank even for `takipNo`, Tablo 4.2.1.a). The
+eight ÜTS tables registered in G70 pass the same comparison. Decisions
 the audit cannot make are in section E.
 
-## Not yet extracted (triaged at G62, updated at G68)
+## Not yet extracted (triaged at G62, updated at G70)
 
 The rows this list carried before G62 were stale: the nested entry
 composites, the remaining uzman rapor tabloları (G43d), the E-İmzalı Rapor
@@ -185,42 +190,23 @@ group (12 methods) and the Yardımcı Web Servis group (19 methods) had all
 been registered. The list below is kept honest by the two machine checks
 above.
 
-### A. Guide tables without a registry DVO (`TRACKED_MISSING_TABLES`, 18)
+### A. Guide tables without a registry DVO (`TRACKED_MISSING_TABLES`, 10)
 
-**Whole methods (15 tables, 5 methods):**
+**Whole methods (7 tables, 2 methods):**
 
-- UtsKullanimKesinlestirme — UtsKesinlestirmeKayitGirisDVO (4.2.4.a),
-  UTSKesinlestirmeKayitMalzemeDVO (4.2.4.b), UtsKesinlestirmeKayitCevapDVO
-  (4.2.4.c), s.246-247.
-- UtsKullanimKesinlestirmeSorgu — UtsKesinlestirmeSorguGirisDVO (4.2.5.a),
-  UtsKesinlestirmeSorguCevapDVO (4.2.5.b), UTSKesinlestirmeKayitDVO (4.2.5.c),
-  s.247-248.
-- UtsKullanimKesinlestirmeIptal — UtsKesinlestirmeIptalGirisDVO (4.2.6.a),
-  UtsKesinlestirmeIptalCevapDVO (4.2.6.b), s.248-249.
 - itsIlacIslem — ITSIslemGirisDVO (4.3.5.a), ITSIslemCevapDVO (4.3.5.b),
   TakipIlacBilgisiDVO (4.3.5.c), ITSIlacBilgisiDVO (4.3.5.d), s.249-250.
 - majistralIlacTutariHesapla — MajistralIlacTutariSorguGirisDVO (4.3.6.a),
   MajistralIlacTutariCevapDVO (4.3.6.b), MajistralIlacTutariBilgiDVO
   (4.3.6.b.1), s.251.
 
-The guide numbers the UTS methods 4.3.2-4.3.4 in its table of contents but
-their tables 4.2.4-4.2.6. **Service assignment resolved (G63 research, not
-yet extracted): `fatura-kayit`** — guide s.33 (changelog, version 3.1.0)
-states the ÜTS methods "were moved from HizmetKayitIslemleriService to the
-FaturaKayitIslemleri service" and that `itsIlacIslem` "was added to the
-FaturaKayitIslemleri service"; the tables kept their old 4.2.x numbering.
+Service assignment for both (G63 research): `fatura-kayit` — guide s.33
+(changelog, version 3.1.0) states that `itsIlacIslem` "was added to the
+FaturaKayitIslemleri service", as the ÜTS methods were before it.
 
-Process notes for the extraction (guide s.48): the facility reports the
-unit-tracked item to ÜTS and receives a Kullanım Bildirim ID (a step outside
-MEDULA), echoes it in MalzemeBilgisiDVO at hizmet kayit, then calls
-`utsKullanimKesinlestirme` with takipNo + hizmetSunucuRefNo — "without this
-step invoicing is not allowed". The guide publishes MEDULA error codes for
-this flow on s.43-44 (the one place with a per-method error catalog): 0963
-(confirmation not done for a material before invoicing), 0964 (the kullanım
-bildirim ID was reported to ÜTS with different data — cancel first), 0965
-(Kullanım Bildirim ID is mandatory for unit-tracked materials bought after
-2 July 2018). ÜTS-H215 is a ÜTS-side error. The `durum` column of Tablo
-4.2.5.c publishes E (kesinleştirilmiş) / H (kesinleştirilmemiş).
+The eight ÜTS tables that stood here were registered in G70; its process
+notes, its four result codes and the three material columns the guide
+states in prose are recorded in the G70 row above.
 
 **Composites of registered methods (3 tables):**
 
@@ -307,16 +293,26 @@ MeslekHastaligiRaporDVO.isKazasiTarihi, IlacListDVO.ilacIndirimDVO, and six
 of the seven TaniBilgisiDVO columns in the rapor table (Tablo 4.4.1.u
 prints only taniKodu — the registry reuses the hizmet-kayit composite).
 TahlilSonucDVO's five result columns left this list in G67: the registry had
-them on TahlilBilgisiDVO, the DVO of the parent table.
+them on TahlilBilgisiDVO, the DVO of the parent table. Three entered it in
+G70 with their provenance stated: MalzemeBilgisiDVO.seriNo, .lotNo and
+.kullanimBildirimID — the guide lists them for this DVO in its
+changed-sections history (s.48) and 0965 makes the last mandatory (s.44),
+but Tablo 4.2.1.h prints only `bayiNo` of the four columns that note added;
+they are registered with page-48 provenance and confidence inferred.
 
-Limits of the audits: neither runs in CI (both need the guide text, which
-is never committed), and both read the PDF text layer — a wrapped or
+Limits of the audits: neither runs in CI (both need the guide text, which is
+never committed), and both read the PDF text layer — a wrapped or
 scrambled cell can hide a row, so the attribute audit lists what it could
 not read. It judges only what the guide prints; a blank Gerekli cell is
 reported, never treated as "Hayır", and the guide disagrees with itself
 between sibling tables (uyariMesaji is Evet in Tablo 4.9.5.b and blank in
 4.9.7.b). The reverse direction — registry fields without a guide column —
-is only listed, not resolved.
+is only listed, not resolved. Both audits compare the registry with what the
+guide prints in its TABLES: a column the guide documents only in prose is
+invisible to them. The three MalzemeBilgisiDVO columns of G70 were found by
+reading the changed-sections history beside the method that keys on them,
+not by an audit — the closed candidate list of the field audit is a closed
+list of printed columns.
 
 ### E. Decisions the audits leave to a WSDL or to the maintainer
 

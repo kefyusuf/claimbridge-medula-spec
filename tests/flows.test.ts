@@ -33,6 +33,7 @@ const EXPECTED_WORKFLOW_FILES = [
   "invoice-registration-flow.yml",
   "patient-admission-flow.yml",
   "service-registration-flow.yml",
+  "uts-confirmation-flow.yml",
 ].sort();
 
 const EXPECTED_SCENARIO_IDS = [
@@ -45,6 +46,10 @@ const EXPECTED_SCENARIO_IDS = [
   "service-timeout",
   "taahhut-dis-annex7-restriction",
   "takip-ara-window-limit",
+  "uts-kesinlestirme-before-invoice",
+  "uts-kesinlestirme-bildirim-mismatch",
+  "uts-kesinlestirme-iptal-conflict",
+  "uts-kullanim-bildirim-id-required",
 ];
 
 const EXAMPLE_DOMAINS = ["fatura-kayit", "hasta-kabul", "hizmet-kayit"];
@@ -103,7 +108,7 @@ function schemaValidate(
 }
 
 describe("flows (Group 4)", () => {
-  it("has exactly the 4 workflow files from PRD section 11", () => {
+  it("has exactly the 5 workflow files from PRD section 11", () => {
     expect(
       readdirSync(resolve(registryDir, "workflows"))
         .filter((f) => f.endsWith(".yml"))
@@ -111,7 +116,7 @@ describe("flows (Group 4)", () => {
     ).toEqual(EXPECTED_WORKFLOW_FILES);
   });
 
-  it("has exactly the 9 scenarios from PRD section 15", () => {
+  it("has exactly the 13 scenarios from PRD section 15", () => {
     expect(scenarios.map((s) => s.data.id).sort()).toEqual(
       EXPECTED_SCENARIO_IDS,
     );

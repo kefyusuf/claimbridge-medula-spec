@@ -36,8 +36,8 @@ describe("release v0.11.0 (Group 54, superseded by v0.19.1)", () => {
       scenarios: unknown[];
     };
     expect(bundle.specVersion).toBe("0.19.1");
-    expect(bundle.dvos).toHaveLength(227);
-    expect(bundle.scenarios).toHaveLength(9);
+    expect(bundle.dvos).toHaveLength(235);
+    expect(bundle.scenarios).toHaveLength(13);
     const istisnai = bundle.enums.find((e) => e.id === "istisnai-hal");
     expect(istisnai?.values.map((v) => v.code)).toEqual([
       "1",

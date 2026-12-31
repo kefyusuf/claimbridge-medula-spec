@@ -49,13 +49,13 @@ describe("php dto codegen (Group 47)", () => {
   });
 
   it("generates one backed enum per registry enum", () => {
-    expect(listPhp(resolve(phpDir, "src", "Enum"))).toHaveLength(81);
+    expect(listPhp(resolve(phpDir, "src", "Enum"))).toHaveLength(82);
     expect(listPhp(resolve(phpDir, "src", "Enum"))).toContain("TakipTipi.php");
     expect(listPhp(resolve(phpDir, "src", "Enum"))).toContain("RaporTuru.php");
   });
 
   it("generates one readonly DTO class per registry DVO", () => {
-    expect(dvoFiles().length).toBe(227);
+    expect(dvoFiles().length).toBe(235);
     expect(dvoFiles()).toContain("HastaKabul/ProvizyonGirisDVO.php");
     expect(dvoFiles()).toContain("ImzaliRapor/MaluliyetRaporDVO.php");
     expect(dvoFiles()).toContain("YardimciIslemler/IlacListDVO.php");
@@ -139,8 +139,8 @@ describe("php package pruning (Group 65)", () => {
 
   it("builds the package as a pure path -> content map", () => {
     const files = buildPhp(loadRegistry(root));
-    // 81 enums + 227 DTOs + 129 rule classes (input DVOs only) + composer + README.
-    expect(files.size).toBe(81 + 227 + 129 + 2);
+    // 82 enums + 235 DTOs + 133 rule classes (input DVOs only) + composer + README.
+    expect(files.size).toBe(82 + 235 + 133 + 2);
     expect(files.has("src/Dto/FaturaKayit/FaturaHizmetDetayDVO.php")).toBe(
       false,
     );

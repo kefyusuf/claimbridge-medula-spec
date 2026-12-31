@@ -106,12 +106,15 @@ describe("reference-validation (Group 2)", () => {
     ]);
   });
 
-  it("has exactly 77 method registry files in 9 domains", () => {
+  it("has exactly 80 method registry files in 9 domains", () => {
     expect(methods.map((m) => m.file).sort()).toEqual([
       "fatura-kayit/fatura-iptal.yml",
       "fatura-kayit/fatura-kayit.yml",
       "fatura-kayit/fatura-oku.yml",
       "fatura-kayit/fatura-tutar-oku.yml",
+      "fatura-kayit/uts-kullanim-kesinlestirme-iptal.yml",
+      "fatura-kayit/uts-kullanim-kesinlestirme-sorgu.yml",
+      "fatura-kayit/uts-kullanim-kesinlestirme.yml",
       "hasta-kabul/basvuru-altindaki-takipleri-oku.yml",
       "hasta-kabul/ekds-belge-gereken-takip-sorgu.yml",
       "hasta-kabul/ekds-kisi-dogrulama-sorgu.yml",

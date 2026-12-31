@@ -13,12 +13,14 @@ beforeAll(() => {
 });
 
 describe("v0.2 catalog (Group 12)", () => {
-  it("keeps sonuc-kodu to the guide-verified codes (0000 success; 9000 warning; EKDS codes stay out)", () => {
+  it("keeps sonuc-kodu to the guide-verified codes (0000 success; 9000 warning; the four ÜTS codes; EKDS codes stay out)", () => {
     const e = reg.enums.find((x) => x.data["id"] === "sonuc-kodu");
     const codes = (e?.data["values"] as Array<{ code: string }>).map(
       (v) => v.code,
     );
-    expect(codes).toEqual(["0000", "9000"]);
+    // 0963-0966 are the ÜTS troubleshooting codes the guide documents on
+    // s.43-44 (Group 70).
+    expect(codes).toEqual(["0000", "9000", "0963", "0964", "0965", "0966"]);
     expect(JSON.stringify(e?.data["sourceRefs"])).toContain(GUIDE_ID);
     expect(JSON.stringify(e?.data["sourceRefs"])).toContain("no global");
   });
@@ -98,7 +100,7 @@ describe("v0.2 catalog (Group 12)", () => {
     const manifest = JSON.parse(
       readFileSync(resolve(root, "dist", "manifest.json"), "utf8"),
     ) as { counts: Record<string, number> };
-    expect(manifest.counts.enums).toBe(81);
-    expect(manifest.counts.dvos).toBe(227);
+    expect(manifest.counts.enums).toBe(82);
+    expect(manifest.counts.dvos).toBe(235);
   });
 });

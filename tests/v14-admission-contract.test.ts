@@ -106,6 +106,10 @@ const NEW_INPUT_COLUMNS: Array<
   ["vakaIlce", "integer", null, false, false],
 ];
 
+// Columns the guide states in prose only (changed-sections history, s.48):
+// registered in 0.20.0 (Group 70) after bayiNo, which the same note lists.
+const PROSE_MATERIAL_COLUMNS = ["seriNo", "lotNo", "kullanimBildirimID"];
+
 // Tablo 4.2.1.h (s.224-226), guide order — every column of the table.
 const GUIDE_MATERIAL_COLUMNS = [
   "kodsuzMalzemeAdi",
@@ -299,7 +303,16 @@ describe("v0.14 hasta kabul contract completion (Group 63)", () => {
   });
 
   it("carries every column of Tablo 4.2.1.h in guide order", () => {
-    expect(names("MalzemeBilgisiDVO")).toEqual(GUIDE_MATERIAL_COLUMNS);
+    // G70 added three unit-tracking columns the guide states in prose
+    // (s.48) and does not print in the table; they sit right after bayiNo.
+    expect(
+      names("MalzemeBilgisiDVO").filter(
+        (n) => !PROSE_MATERIAL_COLUMNS.includes(n),
+      ),
+    ).toEqual(GUIDE_MATERIAL_COLUMNS);
+    const all = names("MalzemeBilgisiDVO");
+    const at = all.indexOf("bayiNo");
+    expect(all.slice(at + 1, at + 4)).toEqual(PROSE_MATERIAL_COLUMNS);
   });
 
   it("makes kdv required per the guide's required column", () => {
@@ -324,9 +337,9 @@ describe("v0.14 hasta kabul contract completion (Group 63)", () => {
   });
 
   it("keeps the registry counts in lockstep", () => {
-    expect(reg.methods).toHaveLength(77);
-    expect(reg.dvos).toHaveLength(227);
-    expect(reg.enums).toHaveLength(81);
+    expect(reg.methods).toHaveLength(80);
+    expect(reg.dvos).toHaveLength(235);
+    expect(reg.enums).toHaveLength(82);
   });
 
   it("records the field-level audit in the page map", () => {

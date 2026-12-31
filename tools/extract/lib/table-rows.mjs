@@ -372,6 +372,41 @@ const TAIL = /^[\p{Lu}\p{Ll}]{1,16}[\[\]]*$/u;
 // the semicolon one print carries after the name ("devammi;").
 const NAME_CELL = /^\p{L}[\p{L}\p{N}_[\]]*[;,.:]?$/u;
 const SPACED_NAME = /^[A-Z][a-zçğıöşü]+$/;
+// The tail of a type cell the PDF cut before its DVO suffix and printed
+// after the wrapped name's tail ("UTSKesinlestirmeKayitMalzeme" on the row
+// line, "DVO[]" on the next: Tablo 4.2.4.a, s.246): a bare DVO token.
+const TYPE_TAIL = /^DVO[\[\]()]*$/;
+// A cell such a tail completes: a long ASCII word with inner capitals - a
+// plain-language word ("Takip Numarası") is not.
+const CUT_TYPE_HEAD = /^[A-Z][A-Za-z0-9]{13,}$/;
+const innerCapitals = (token) => (token.slice(1).match(/[A-Z]/g) ?? []).length;
+
+/**
+ * Completes the type cell of a row whose name was wrapped onto the next
+ * line: when that line goes on with a bare DVO tail and the row line
+ * carries exactly one cell the tail turns into a DVO name, the two are
+ * joined. The row's tokens are returned unchanged otherwise.
+ */
+const completeTypeTail = (tokens, cellsFrom, leftover) => {
+  if (leftover.length === 0 || !TYPE_TAIL.test(leftover[0])) return tokens;
+  const heads = [];
+  for (let k = cellsFrom; k < tokens.length; k++) {
+    if (
+      CUT_TYPE_HEAD.test(tokens[k]) &&
+      innerCapitals(tokens[k]) >= 2 &&
+      !tokens[k].endsWith("DVO")
+    ) {
+      heads.push(k);
+    }
+  }
+  if (heads.length !== 1) return tokens;
+  const at = heads[0];
+  return [
+    ...tokens.slice(0, at),
+    `${tokens[at]}${leftover[0]}`,
+    ...tokens.slice(at + 1),
+  ];
+};
 // A cell that can only be a type ("TakipBilgisiListDVO[]").
 const DVO_CELL = /^[A-Z][A-Za-z0-9]*DVO[\[\]]*$/;
 const NEAR_MIN_LENGTH = 8;
@@ -498,7 +533,15 @@ export function resolveRowName(lines, i, matcher) {
       const three = rest[1] && TAIL.test(rest[1]) ? `${two}${rest[1]}` : null;
       const joined = [two, three].find((c) => c !== null && matcher.match(c));
       hit = joined ? matcher.match(joined) : null;
-      if (hit) wrapped = 1;
+      if (hit) {
+        wrapped = 1;
+        // The tail line can go on with the rest of the type cell.
+        tokens = completeTypeTail(
+          tokens,
+          cellsFrom,
+          rest.slice(joined === three ? 2 : 1),
+        );
+      }
     }
     if (!hit) hit = matcher.near(first);
   }

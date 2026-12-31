@@ -139,10 +139,10 @@ describe("v0.12 update/sorgu metotlari (Group 57)", () => {
     expect(kapsam?.["enumRef"]).toBeNull();
   });
 
-  it("grows the method catalogue to 77 (DVOs track the current registry size)", () => {
-    expect(reg.methods).toHaveLength(77);
-    expect(reg.dvos).toHaveLength(227);
-    expect(reg.enums).toHaveLength(81);
+  it("grows the method catalogue to 80 (DVOs track the current registry size)", () => {
+    expect(reg.methods).toHaveLength(80);
+    expect(reg.dvos).toHaveLength(235);
+    expect(reg.enums).toHaveLength(82);
   });
 
   it("resolves the HastaKabul backlog item in the page map", () => {

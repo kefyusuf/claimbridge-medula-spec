@@ -56,13 +56,13 @@ describe("release v0.19.1 (Group 69)", () => {
     ) as { specVersion: string; methods: unknown[]; dvos: unknown[] };
     expect(bundle.specVersion).toBe("0.19.1");
     // A metadata patch: no method or DVO is added or removed.
-    expect(bundle.methods).toHaveLength(77);
-    expect(bundle.dvos).toHaveLength(227);
+    expect(bundle.methods).toHaveLength(80);
+    expect(bundle.dvos).toHaveLength(235);
   });
 
-  it("keeps the PHP package's shape: 227 DVOs and 129 rule classes", () => {
-    expect(php("Dto").length).toBe(227);
-    expect(php("Rules").length).toBe(129);
+  it("keeps the PHP package's shape: 235 DVOs and 133 rule classes", () => {
+    expect(php("Dto").length).toBe(235);
+    expect(php("Rules").length).toBe(133);
     expect(existsSync(resolve(root, "dist", "php", "src", "Enum"))).toBe(true);
   });
 
@@ -80,7 +80,7 @@ describe("release v0.19.1 (Group 69)", () => {
     );
   });
 
-  it("recommends synthetic-only values on all 67 sensitive fields", () => {
+  it("recommends synthetic-only values on all 69 sensitive fields", () => {
     const bundle = JSON.parse(
       readFileSync(
         resolve(root, "dist", "claimbridge-medula-spec.json"),
@@ -89,13 +89,14 @@ describe("release v0.19.1 (Group 69)", () => {
     ) as { dvos: Array<{ id: string; fields: Field[] }> };
     const fields = bundle.dvos.flatMap((d) => d.fields);
     const sensitive = fields.filter((f) => f["sensitive"] === true);
-    expect(sensitive).toHaveLength(67);
+    // 67 at v0.19.1; the ÜTS query and its row add two citizen-ID columns.
+    expect(sensitive).toHaveLength(69);
     expect(
       sensitive.filter((f) => f["syntheticOnlyRecommended"] === true),
-    ).toHaveLength(67);
-    // 147 before: the 33 corrected flags, and nothing else, move.
+    ).toHaveLength(69);
+    // 147 before the fix, 180 after it; the ÜTS group adds seven keys.
     expect(
       fields.filter((f) => f["syntheticOnlyRecommended"] === true),
-    ).toHaveLength(180);
+    ).toHaveLength(187);
   });
 });

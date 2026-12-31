@@ -209,9 +209,9 @@ describe("v0.17.0 attribute audit (Group 66)", () => {
   });
 
   it("keeps the registry counts and records the audit in the page map", () => {
-    expect(reg.methods).toHaveLength(77);
-    expect(reg.dvos).toHaveLength(227);
-    expect(reg.enums).toHaveLength(81);
+    expect(reg.methods).toHaveLength(80);
+    expect(reg.dvos).toHaveLength(235);
+    expect(reg.enums).toHaveLength(82);
     const pageMap = readFileSync(
       resolve(root, "tools", "extract", "guide-page-map.md"),
       "utf8",

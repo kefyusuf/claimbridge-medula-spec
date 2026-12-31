@@ -105,8 +105,8 @@ describe("v0.2 contracts (Group 11)", () => {
     const manifest = JSON.parse(
       readFileSync(resolve(root, "dist", "manifest.json"), "utf8"),
     ) as { counts: Record<string, number> };
-    expect(manifest.counts.dvos).toBe(227);
-    expect(manifest.counts.methods).toBe(77);
+    expect(manifest.counts.dvos).toBe(235);
+    expect(manifest.counts.methods).toBe(80);
   });
 
   it("ships the non-authoritative extraction workspace (PRD 25.4)", () => {

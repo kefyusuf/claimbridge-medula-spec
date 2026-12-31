@@ -34,7 +34,7 @@ describe("release v0.8.0 (Group 48, superseded by v0.19.1)", () => {
           .map((f) => `${d.name}/${f}`),
       );
     }
-    expect(files).toHaveLength(129);
+    expect(files).toHaveLength(133);
     expect(files).toContain("HastaKabul/ProvizyonGirisDVORules.php");
   });
 
@@ -46,7 +46,7 @@ describe("release v0.8.0 (Group 48, superseded by v0.19.1)", () => {
       ),
     ) as { specVersion: string; dvos: unknown[]; enums: unknown[] };
     expect(bundle.specVersion).toBe("0.19.1");
-    expect(bundle.dvos).toHaveLength(227);
-    expect(bundle.enums).toHaveLength(81);
+    expect(bundle.dvos).toHaveLength(235);
+    expect(bundle.enums).toHaveLength(82);
   });
 });

@@ -1,0 +1,70 @@
+id: medula.hastane.fatura-kayit.uts-kullanim-kesinlestirme
+service: medula.hastane.fatura-kayit
+names:
+  documentationHeading: utsKullanimKesinlestirme
+  operationName: utsKullanimKesinlestirme
+  aliases:
+    - utsKullanimKesinlestirme
+    - UtsKullanimKesinlestirme
+contract:
+  inputDvo: UtsKesinlestirmeKayitGirisDVO
+  outputDvo: UtsKesinlestirmeKayitCevapDVO
+sourceRefs:
+  - id: medula-hastane-guide-3-1-1-2026-10-19
+    sourceType: official-guide
+    guideVersion: "3.1.1"
+    fetchedAt: "2026-11-15"
+    page: 246
+    section: "4.3.2 utsKullanimKesinlestirme Metodu"
+    confidence: extracted
+    notes: >-
+      Registered in 0.20.0 (Group 70) against edition 3.1.1. Service
+      assignment per the guide's changelog (s.33): the three ÜTS methods
+      were moved from HizmetKayitIslemleriService to FaturaKayitIslemleri;
+      the headings keep the numbers 4.3.2-4.3.4, which also number the
+      fatura methods, and the tables are numbered 4.2.4-4.2.6. The method
+      table prints the name UtsKullanimKesinlestirme with a capital U while
+      the heading, the changelog and the process notes (s.48) print
+      lowerCamel; the capital form is recorded as an alias pending WSDL
+      confirmation.
+  - id: medula-hastane-guide-3-1-1-2026-10-19
+    sourceType: official-guide
+    guideVersion: "3.1.1"
+    fetchedAt: "2026-11-15"
+    page: 48
+    section: Changed-sections history (v3.1.0 note, 21/05/2018)
+    confidence: extracted
+    notes: >-
+      Guide verbatim: "Hizmet kayıt yapıldıktan sonra yeni eklenen
+      utsKullanimKesinlestirme metodu çağrılarak malzemenin kullanım
+      bildiriminin teyit edilmesi gerekmektedir. Bu aşamada 2. Maddede
+      gönderdiğiniz takipNo ve hizmetSunucuReferansNo ile birden fazla
+      malzemeyi tek seferde kesinleştirebilirsiniz. Bu aşama yapılmaz ise
+      faturalamaya izin verilmemektedir."
+  - id: medula-hastane-guide-3-1-1-2026-10-19
+    sourceType: official-guide
+    guideVersion: "3.1.1"
+    fetchedAt: "2026-11-15"
+    page: 44
+    section: Changed-sections history - ÜTS troubleshooting, item 4 (0964)
+    confidence: extracted
+    notes: >-
+      The guide documents result code 0964 for this method (rule and
+      scenario uts-kesinlestirme-bildirim-mismatch).
+stateEffects:
+  creates:
+    - utsKesinlestirme
+  reads:
+    - takip
+    - serviceRecord
+  updates: []
+  deletes: []
+  generates: []
+success:
+  resultCodeField: sonucKodu
+  successCode: "0000"
+  messageField: sonucMesaji
+sandbox:
+  supported: true
+  defaultScenario: null
+status: reviewed

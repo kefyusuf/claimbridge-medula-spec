@@ -40,10 +40,10 @@ describe("release v0.9.0 (Group 49, superseded by v0.19.1)", () => {
       enums: unknown[];
     };
     expect(bundle.specVersion).toBe("0.19.1");
-    expect(bundle.rules).toHaveLength(7);
-    expect(bundle.scenarios).toHaveLength(9);
-    expect(bundle.dvos).toHaveLength(227);
-    expect(bundle.enums).toHaveLength(81);
+    expect(bundle.rules).toHaveLength(8);
+    expect(bundle.scenarios).toHaveLength(13);
+    expect(bundle.dvos).toHaveLength(235);
+    expect(bundle.enums).toHaveLength(82);
   });
 
   it("registers the two new-group rules with their sandbox-only codes", () => {

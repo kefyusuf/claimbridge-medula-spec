@@ -43,7 +43,7 @@ describe("release v0.5.0 (Group 44)", () => {
     );
     expect(raporMethods).toHaveLength(7);
     expect(raporMethods.every((m) => m.status === "reviewed")).toBe(true);
-    expect(bundle.dvos).toHaveLength(227);
-    expect(bundle.enums).toHaveLength(81);
+    expect(bundle.dvos).toHaveLength(235);
+    expect(bundle.enums).toHaveLength(82);
   });
 });

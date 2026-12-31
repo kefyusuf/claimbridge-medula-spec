@@ -15,6 +15,43 @@ values:
       Documented verbatim for under-18 provision requests (s.143): the
       provision succeeds and takipNo is still returned; the message must
       be displayed as a warning and the patient directed as stated.
+  - code: "0963"
+    label: UTS Kesinlestirmesi Yapilmamis Malzeme
+    description: >-
+      ÜTS flow, surfacing on fatura-kayit: a unit-tracked material of the
+      takip was not confirmed with utsKullanimKesinlestirme before
+      invoicing. Guide verbatim (s.43): "{0} nolu takip içinde {1} hizmet
+      sunucu referans nolu malzeme için kesinleştirme yapılmamıştır.
+      Faturalamadan önce utsKullanimKesinlestirme servisi ile bildirim
+      yapmanız gerekmektedir." - {0} the tracking number, {1} the provider
+      reference number of the material line.
+  - code: "0964"
+    label: UTS Bildirimi ile Veriler Uyusmuyor
+    description: >-
+      ÜTS flow, surfacing on uts-kullanim-kesinlestirme: the material was
+      reported to ÜTS under the same usage notification number with
+      different data. Guide verbatim (s.44): "Göndermiş olduğunuz {0}
+      kullanım bildirim ID'li malzeme daha önce ÜTS'ye farklı veriler ile
+      bildirimi yapıldığından önce utsKullanimKesinlestirmeIptal servisi
+      ile bildirim iptal edilmelidir." - {0} the usage notification number.
+  - code: "0965"
+    label: Kullanim Bildirim ID Zorunlu
+    description: >-
+      ÜTS flow, placed at the service registration (hizmet-kayit; the
+      guide names no method): a unit-tracked material bought after
+      02.07.2018 was registered without its usage notification number.
+      Guide verbatim (s.44): "2 Temmuz 2018'den sonra satın alınan tekil
+      takipli malzemeler için Kullanım Bildirim ID bilgisi gönderilmesi
+      zorunludur."
+  - code: "0966"
+    label: Kullanim Bildirimi Baska Islemle Gonderilmis
+    description: >-
+      ÜTS flow, surfacing on uts-kullanim-kesinlestirme-iptal: the usage
+      notification was also sent with another service line. Guide verbatim
+      (s.44): "Göndermiş olduğunuz kullanım bildirimi, hizmet sunucu
+      referans numarası {0} olan işlem ile beraber gönderilmiştir. Önce bu
+      işlemi silmelisiniz." - {0} the provider reference number of the
+      other service line.
 sourceRefs:
   - id: medula-hastane-guide-3-1-1-2026-10-19
     sourceType: official-guide
@@ -33,6 +70,9 @@ sourceRefs:
       documents one more result code beyond 0000 — 9000 is a
       success-with-warning code, not an error (s.103), with the under-18
       provision branch carrying the verbatim warning message (s.143).
+      Group 70: the guide's troubleshooting list for the ÜTS flow
+      (s.43-44) documents four more codes - 0963, 0964, 0965 and 0966 -
+      each with its verbatim message and the method it surfaces on.
   - id: medula-hastane-guide-3-1-1-2026-10-19
     sourceType: official-guide
     guideVersion: "3.1.1"
@@ -59,5 +99,19 @@ sourceRefs:
       yada babasına ait TC kimlik numarası adı, soyadı, ve ikametgah
       adresi bilgileri ile GSS tescili için mahalinizdeki SGK İl/Merkez
       Müdürlüğüne başvurması için yönlendiriniz!' ... 9000 hata kodu hata
-      olarak değerlendirilmemelidir."
+        olarak değerlendirilmemelidir."
+  - id: medula-hastane-guide-3-1-1-2026-10-19
+    sourceType: official-guide
+    guideVersion: "3.1.1"
+    fetchedAt: "2026-11-15"
+    page: 43
+    section: Changed-sections history (v3.1.0 note) - ÜTS troubleshooting, items 3 (0963)
+    confidence: extracted
+  - id: medula-hastane-guide-3-1-1-2026-10-19
+    sourceType: official-guide
+    guideVersion: "3.1.1"
+    fetchedAt: "2026-11-15"
+    page: 44
+    section: Changed-sections history (v3.1.0 notes) - ÜTS troubleshooting, items 4-6 (0964, 0965, 0966)
+    confidence: extracted
 status: reviewed

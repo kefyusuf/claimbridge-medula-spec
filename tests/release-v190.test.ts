@@ -59,14 +59,14 @@ describe("release v0.19.0 (Group 68, superseded by v0.19.1)", () => {
       ),
     ) as { specVersion: string; methods: unknown[]; dvos: unknown[] };
     expect(bundle.specVersion).toBe("0.19.1");
-    expect(bundle.methods).toHaveLength(77);
+    expect(bundle.methods).toHaveLength(80);
     // Four columns recovered, no DVO added or removed.
-    expect(bundle.dvos).toHaveLength(227);
+    expect(bundle.dvos).toHaveLength(235);
   });
 
-  it("ships the generated PHP package for 227 DVOs and 129 rules", () => {
-    expect(php("Dto").length).toBe(227);
-    expect(php("Rules").length).toBe(129);
+  it("ships the generated PHP package for 235 DVOs and 133 rules", () => {
+    expect(php("Dto").length).toBe(235);
+    expect(php("Rules").length).toBe(133);
     expect(existsSync(resolve(root, "dist", "php", "src", "Enum"))).toBe(true);
   });
 

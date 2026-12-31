@@ -36,9 +36,9 @@ describe("release v0.10.0 (Group 50, superseded by v0.19.1)", () => {
       enums: unknown[];
     };
     expect(bundle.specVersion).toBe("0.19.1");
-    expect(bundle.scenarios).toHaveLength(9);
-    expect(bundle.dvos).toHaveLength(227);
-    expect(bundle.enums).toHaveLength(81);
+    expect(bundle.scenarios).toHaveLength(13);
+    expect(bundle.dvos).toHaveLength(235);
+    expect(bundle.enums).toHaveLength(82);
   });
 
   it("ships the 9000 warning case in the generated PHP enum", () => {

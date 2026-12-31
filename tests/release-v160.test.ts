@@ -39,12 +39,12 @@ describe("release v0.16.0 (Group 65, superseded by v0.19.1)", () => {
       ),
     ) as { specVersion: string; methods: unknown[]; dvos: unknown[] };
     expect(bundle.specVersion).toBe("0.19.1");
-    expect(bundle.methods).toHaveLength(77);
+    expect(bundle.methods).toHaveLength(80);
     // Three invoice row DVOs registered, one placeholder dropped.
-    expect(bundle.dvos).toHaveLength(227);
+    expect(bundle.dvos).toHaveLength(235);
   });
 
-  it("ships the generated PHP package for 227 DVOs and 129 rules", () => {
+  it("ships the generated PHP package for 235 DVOs and 133 rules", () => {
     const dtoDir = resolve(root, "dist", "php", "src", "Dto");
     const dtoFiles: string[] = [];
     for (const d of readdirSync(dtoDir, { withFileTypes: true })) {
@@ -55,7 +55,7 @@ describe("release v0.16.0 (Group 65, superseded by v0.19.1)", () => {
         ),
       );
     }
-    expect(dtoFiles.length).toBe(227);
+    expect(dtoFiles.length).toBe(235);
     for (const name of [
       "FaturaHataDVO",
       "FaturaDetayDVO",
@@ -80,6 +80,6 @@ describe("release v0.16.0 (Group 65, superseded by v0.19.1)", () => {
     }
     // The row DVOs are output rows and the dropped DVO was shared: the
     // rule-class count stays.
-    expect(ruleFiles.length).toBe(129);
+    expect(ruleFiles.length).toBe(133);
   });
 });

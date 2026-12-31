@@ -1,0 +1,47 @@
+id: uts-confirmation-flow
+name: UTS Confirmation Flow
+description: Unit-tracked material flow - the usage notification is confirmed after the service registration and before the invoice; without the confirmation the invoice is rejected (result code 0963).
+steps:
+  - id: uts-kullanim-kesinlestirme
+    method: medula.hastane.fatura-kayit.uts-kullanim-kesinlestirme
+    requires:
+      - takipNo
+      - serviceRecord
+    creates:
+      - utsKesinlestirme
+    updates: []
+    deletes: []
+    next:
+      - invoice-registration
+
+  - id: invoice-registration
+    method: medula.hastane.fatura-kayit.fatura-kayit
+    requires:
+      - hastaBasvuruNo
+      - serviceRecord
+      - utsKesinlestirme
+    creates:
+      - invoiceRecord
+      - faturaTeslimNo
+    updates:
+      - takip
+    deletes: []
+    next: []
+sourceRefs:
+  - id: medula-hastane-guide-3-1-1-2026-10-19
+    sourceType: official-guide
+    guideVersion: "3.1.1"
+    fetchedAt: "2026-11-15"
+    page: 48
+    section: Changed-sections history (v3.1.0 note, 21/05/2018)
+    confidence: extracted
+    notes: >-
+      Guide verbatim: "Hizmet kayıt yapıldıktan sonra yeni eklenen
+      utsKullanimKesinlestirme metodu çağrılarak malzemenin kullanım
+      bildiriminin teyit edilmesi gerekmektedir. ... Bu aşama yapılmaz ise
+      faturalamaya izin verilmemektedir." and "Üçüncü maddedeki bilgiler ile
+      başarılı bir şekilde kesinleştirme yapılır ise faturalama
+      yapılabilecektir." The flow starts where the core claim flow has
+      registered the services (core-claim-flow, steps patient-admission and
+      service-registration).
+status: draft

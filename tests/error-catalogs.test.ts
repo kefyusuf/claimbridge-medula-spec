@@ -22,12 +22,23 @@ describe("error catalogs (Group 50)", () => {
         label: string;
         description?: string;
       }>) ?? [];
-    expect(values.map((v) => v.code)).toEqual(["0000", "9000"]);
+    // 0000 and 9000 from the response tables and the changed-sections
+    // history; 0963-0966 from the ÜTS troubleshooting list (Group 70).
+    expect(values.map((v) => v.code)).toEqual([
+      "0000",
+      "9000",
+      "0963",
+      "0964",
+      "0965",
+      "0966",
+    ]);
     const warn = values.find((v) => v.code === "9000");
     expect(warn?.label.toLowerCase()).toContain("uyari");
     const refs = JSON.stringify(e?.data["sourceRefs"]);
     expect(refs).toContain('"page":103');
     expect(refs).toContain('"page":143');
+    expect(refs).toContain('"page":43');
+    expect(refs).toContain('"page":44');
     // the 9000 semantics: not an error; show the message as a warning.
     const warnDesc = (warn?.description ?? "").toLowerCase();
     expect(warnDesc).toContain("not an error");

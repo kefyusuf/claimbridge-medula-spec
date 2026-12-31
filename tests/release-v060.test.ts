@@ -66,7 +66,7 @@ describe("release v0.6.0 (Group 46, superseded by v0.19.1)", () => {
     );
     expect(imzali).toHaveLength(12);
     expect(imzali.every((m) => m.status === "reviewed")).toBe(true);
-    expect(bundle.dvos).toHaveLength(227);
-    expect(bundle.enums).toHaveLength(81);
+    expect(bundle.dvos).toHaveLength(235);
+    expect(bundle.enums).toHaveLength(82);
   });
 });

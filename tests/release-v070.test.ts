@@ -42,7 +42,7 @@ describe("release v0.7.0 (Group 47, superseded by v0.19.1)", () => {
     const enumDir = resolve(root, "dist", "php", "src", "Enum");
     const dtoDir = resolve(root, "dist", "php", "src", "Dto");
     expect(readdirSync(enumDir).filter((f) => f.endsWith(".php"))).toHaveLength(
-      81,
+      82,
     );
     const dtoFiles = readdirSync(dtoDir, { withFileTypes: true }).flatMap(
       (d) =>
@@ -50,6 +50,6 @@ describe("release v0.7.0 (Group 47, superseded by v0.19.1)", () => {
           ? readdirSync(resolve(dtoDir, d.name)).map((f) => `${d.name}/${f}`)
           : [f.name],
     );
-    expect(dtoFiles.filter((f) => f.endsWith(".php"))).toHaveLength(227);
+    expect(dtoFiles.filter((f) => f.endsWith(".php"))).toHaveLength(235);
   });
 });

@@ -8,14 +8,16 @@ type Field = Record<string, unknown>;
 
 const php = (dir: string): string[] => {
   const files: string[] = [];
-  for (const d of readdirSync(resolve(root, "dist", "php", "src", dir), {
-    withFileTypes: true,
-  })) {
+  const base = resolve(root, "dist", "php", "src", dir);
+  for (const d of readdirSync(base, { withFileTypes: true })) {
+    // Enum holds its classes directly; Dto and Rules sort them by domain.
+    if (d.isFile()) {
+      if (d.name.endsWith(".php")) files.push(d.name);
+      continue;
+    }
     if (!d.isDirectory()) continue;
     files.push(
-      ...readdirSync(resolve(root, "dist", "php", "src", dir, d.name)).filter(
-        (f) => f.endsWith(".php"),
-      ),
+      ...readdirSync(resolve(base, d.name)).filter((f) => f.endsWith(".php")),
     );
   }
   return files;
@@ -87,7 +89,8 @@ describe("release v0.20.0 (Group 70)", () => {
     expect(php("Enum").length).toBe(82);
     // Four input DVOs: three requests and the material row.
     expect(php("Rules").length).toBe(133);
-    expect(php("Rules")).toContain("UtsKesinlestirmeKayitMalzemeDVORules.php");
+    // The class carries the row table's caption, capital UTS included.
+    expect(php("Rules")).toContain("UTSKesinlestirmeKayitMalzemeDVORules.php");
     expect(
       existsSync(
         resolve(

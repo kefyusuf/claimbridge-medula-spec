@@ -1,0 +1,46 @@
+id: uts-kesinlestirme-bildirim-mismatch
+title: A material is confirmed with data that differ from its ÜTS notification
+method: medula.hastane.fatura-kayit.uts-kullanim-kesinlestirme
+given:
+  facility: SYNTHETIC_FACILITY_001
+  hasServiceRecord: true
+  hasUnitTrackedMaterial: true
+  kullanimBildirimID: SYNTHETIC_KULLANIM_BILDIRIM_000001
+  utsDataMatches: false
+request:
+  saglikTesisKodu: 1
+  utsKesinlestirmeKayitMalzemeDVO:
+    - takipNo: SYNTHETIC_TAKIPNO_000001
+      hizmetSunucuRefNo: SYNTHETIC_MALZEME_REF_000001
+expected:
+  result:
+    sonucKodu: "0964"
+    sonucMesaji: >-
+      Göndermiş olduğunuz SYNTHETIC_KULLANIM_BILDIRIM_000001 kullanım bildirim
+      ID'li malzeme daha önce ÜTS'ye farklı veriler ile bildirimi
+      yapıldığından önce utsKullanimKesinlestirmeIptal servisi ile bildirim
+      iptal edilmelidir.
+  stateChanges:
+    note: Nothing is confirmed - the notification is cancelled with utsKullanimKesinlestirmeIptal first, then reported and confirmed again (s.44).
+sandbox:
+  deterministic: true
+  httpStatus: 200
+  latencyMs: null
+sourceRefs:
+  - id: medula-hastane-guide-3-1-1-2026-10-19
+    sourceType: official-guide
+    guideVersion: "3.1.1"
+    page: 44
+    confidence: extracted
+    notes: >-
+      Guide verbatim: "0964 - Göndermiş olduğunuz {0} kullanım bildirim
+      ID'li malzeme daha önce ÜTS'ye farklı veriler ile bildirimi
+      yapıldığından önce utsKullanimKesinlestirmeIptal servisi ile bildirim
+      iptal edilmelidir." The synthetic value stands in for {0}.
+  - id: sandbox-design-v0.1
+    sourceType: sandbox-design
+    confidence: unknown
+    notes: >-
+      The sandbox has no ÜTS side to compare against, so this contract is
+      reachable by scenario replay only.
+status: draft

@@ -1,0 +1,50 @@
+id: uts-kullanim-bildirim-id-required
+title: A unit-tracked material is registered without its usage notification number
+method: medula.hastane.hizmet-kayit.hizmet-kayit
+given:
+  facility: SYNTHETIC_FACILITY_001
+  hasTakip: true
+  hasUnitTrackedMaterial: true
+  malzemeSatinAlisTarihi: "03.07.2018"
+  kullanimBildirimIDSent: false
+request:
+  saglikTesisKodu: 1
+  takipNo: SYNTHETIC_TAKIPNO_000001
+  hastaBasvuruNo: SYNTHETIC_BASVURU_000001
+  ktsHbysKodu: SYNTHETIC_HBYS_001
+  tanilar:
+    - taniKodu: SYNTHETIC_TANI_000001
+  malzemeBilgileri:
+    - hizmetSunucuRefNo: SYNTHETIC_MALZEME_REF_000001
+      malzemeSatinAlisTarihi: "03.07.2018"
+      seriNo: SYNTHETIC_SERI_000001
+      lotNo: SYNTHETIC_LOT_000001
+expected:
+  result:
+    sonucKodu: "0965"
+    sonucMesaji: >-
+      2 Temmuz 2018'den sonra satın alınan tekil takipli malzemeler için
+      Kullanım Bildirim ID bilgisi gönderilmesi zorunludur.
+  stateChanges:
+    note: The service registration is rejected; the material line must carry kullanimBildirimID exactly as reported to ÜTS (s.44, s.48).
+sandbox:
+  deterministic: true
+  httpStatus: 200
+  latencyMs: null
+sourceRefs:
+  - id: medula-hastane-guide-3-1-1-2026-10-19
+    sourceType: official-guide
+    guideVersion: "3.1.1"
+    page: 44
+    confidence: extracted
+    notes: >-
+      Guide verbatim: "0965 - 2 Temmuz 2018'den sonra satın alınan tekil
+      takipli malzemeler için Kullanım Bildirim ID bilgisi gönderilmesi
+      zorunludur." The guide names no method for the code.
+  - id: sandbox-design-v0.1
+    sourceType: sandbox-design
+    confidence: unknown
+    notes: >-
+      Which materials are unit-tracked is decided by ÜTS; the sandbox reads a
+      material line as unit-tracked when it carries a seriNo or a lotNo.
+status: draft

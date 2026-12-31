@@ -38,12 +38,12 @@ describe("release v0.17.0 (Group 66, superseded by v0.19.1)", () => {
       ),
     ) as { specVersion: string; methods: unknown[]; dvos: unknown[] };
     expect(bundle.specVersion).toBe("0.19.1");
-    expect(bundle.methods).toHaveLength(77);
+    expect(bundle.methods).toHaveLength(80);
     // An audit changes attributes, not the number of DVOs.
-    expect(bundle.dvos).toHaveLength(227);
+    expect(bundle.dvos).toHaveLength(235);
   });
 
-  it("ships the generated PHP package for 227 DVOs and 129 rules", () => {
+  it("ships the generated PHP package for 235 DVOs and 133 rules", () => {
     const php = (dir: string) => {
       const files: string[] = [];
       for (const d of readdirSync(resolve(root, "dist", "php", "src", dir), {
@@ -58,8 +58,8 @@ describe("release v0.17.0 (Group 66, superseded by v0.19.1)", () => {
       }
       return files;
     };
-    expect(php("Dto").length).toBe(227);
-    expect(php("Rules").length).toBe(129);
+    expect(php("Dto").length).toBe(235);
+    expect(php("Rules").length).toBe(133);
     expect(existsSync(resolve(root, "dist", "php", "src", "Enum"))).toBe(true);
   });
 });

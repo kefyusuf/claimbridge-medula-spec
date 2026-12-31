@@ -14,12 +14,12 @@ describe("tools (Group 5)", () => {
   it("loads the full v0.1 registry", () => {
     const reg = loadRegistry(root);
     expect(reg.services).toHaveLength(9);
-    expect(reg.methods).toHaveLength(77);
-    expect(reg.dvos).toHaveLength(227);
-    expect(reg.enums).toHaveLength(81);
-    expect(reg.rules).toHaveLength(7);
-    expect(reg.workflows).toHaveLength(4);
-    expect(reg.scenarios).toHaveLength(9);
+    expect(reg.methods).toHaveLength(80);
+    expect(reg.dvos).toHaveLength(235);
+    expect(reg.enums).toHaveLength(82);
+    expect(reg.rules).toHaveLength(8);
+    expect(reg.workflows).toHaveLength(5);
+    expect(reg.scenarios).toHaveLength(13);
     expect(reg.sourceIds.has("medula-hastane-guide-2026-06-17")).toBe(true);
     expect(reg.wsdlIds.size).toBe(18);
   });
