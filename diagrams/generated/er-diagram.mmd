@@ -1158,6 +1158,9 @@ erDiagram
     date ihaleKesinlesmeTarihi
     string ikNoAlimNo
     string bayiNo
+    string seriNo
+    string lotNo
+    string kullanimBildirimID
     string raporTakipNo
     string sagSol
     string birlikteYapilanIslemSUTKodu
@@ -1803,6 +1806,46 @@ erDiagram
     enum tupBebekRaporTuru
     string butKodu
   }
+  UTSKesinlestirmeKayitDVO {
+    string kullanimBildirimID
+    integer saglikTesisKodu
+    string TCKimlikNo
+    string seriNo
+    string lotNo
+    string hizmetSunucuReferansNo
+    string takipNo
+    enum durum
+  }
+  UTSKesinlestirmeKayitMalzemeDVO {
+    string hizmetSunucuRefNo
+    string takipNo
+  }
+  UtsKesinlestirmeIptalCevapDVO {
+    string sonucKodu
+    string sonucMesaji
+  }
+  UtsKesinlestirmeIptalGirisDVO {
+    integer saglikTesisKodu
+    string kullanimBildirimID
+  }
+  UtsKesinlestirmeKayitCevapDVO {
+    string sonucKodu
+    string sonucMesaji
+    array hataliIslemBilgisiDVO
+  }
+  UtsKesinlestirmeKayitGirisDVO {
+    integer saglikTesisKodu
+    array utsKesinlestirmeKayitMalzemeDVO
+  }
+  UtsKesinlestirmeSorguCevapDVO {
+    string sonucKodu
+    string sonucMesaji
+    array utsKesinlestirmeKayitDVO
+  }
+  UtsKesinlestirmeSorguGirisDVO {
+    integer saglikTesisKodu
+    string tckNo
+  }
   YeniDoganBilgiDVO {
     date dogumTarihi
     integer cocukSira
@@ -1852,6 +1895,12 @@ erDiagram
   medula_hastane_fatura_kayit_fatura_oku ||--|| FaturaOkuCevapDVO : outputDvo
   medula_hastane_fatura_kayit_fatura_tutar_oku ||--|| FaturaGirisDVO : inputDvo
   medula_hastane_fatura_kayit_fatura_tutar_oku ||--|| FaturaCevapDVO : outputDvo
+  medula_hastane_fatura_kayit_uts_kullanim_kesinlestirme ||--|| UtsKesinlestirmeKayitGirisDVO : inputDvo
+  medula_hastane_fatura_kayit_uts_kullanim_kesinlestirme ||--|| UtsKesinlestirmeKayitCevapDVO : outputDvo
+  medula_hastane_fatura_kayit_uts_kullanim_kesinlestirme_iptal ||--|| UtsKesinlestirmeIptalGirisDVO : inputDvo
+  medula_hastane_fatura_kayit_uts_kullanim_kesinlestirme_iptal ||--|| UtsKesinlestirmeIptalCevapDVO : outputDvo
+  medula_hastane_fatura_kayit_uts_kullanim_kesinlestirme_sorgu ||--|| UtsKesinlestirmeSorguGirisDVO : inputDvo
+  medula_hastane_fatura_kayit_uts_kullanim_kesinlestirme_sorgu ||--|| UtsKesinlestirmeSorguCevapDVO : outputDvo
   medula_hastane_hasta_kabul_basvuru_altindaki_takipleri_oku ||--|| BasvuruTakipOkuDVO : inputDvo
   medula_hastane_hasta_kabul_basvuru_altindaki_takipleri_oku ||--|| BasvuruTakipOkuCevapDVO : outputDvo
   medula_hastane_hasta_kabul_ekds_belge_gereken_takip_sorgu ||--|| EKDSBelgeGerekenTakipSorguGirisDVO : inputDvo
@@ -2153,3 +2202,4 @@ erDiagram
   TesisYatakBilgiDVO }o--|| yatak_seviyesi : enumRef
   TibbiGereklilikRaporDVO }o--|| istek_nedeni : enumRef
   TupBebekRaporBilgisiDVO }o--|| tup_bebek_turu : enumRef
+  UTSKesinlestirmeKayitDVO }o--|| uts_kesinlestirme_durum : enumRef

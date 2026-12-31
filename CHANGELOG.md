@@ -6,7 +6,73 @@ Format: [Keep a Changelog](https://keepachangelog.com); versioning: SemVer
 
 ## [Unreleased]
 
-_Nothing yet — v0.19.1 scope is complete._
+_Nothing yet — v0.20.0 scope is complete._
+
+## [0.20.0] — 2027-01-01
+
+Twentieth release: **the ÜTS kesinleştirme methods.** The three methods the
+guide details outside its §3 process list on the invoice service —
+`utsKullanimKesinlestirme`, `utsKullanimKesinlestirmeSorgu` and
+`utsKullanimKesinlestirmeIptal` — together with the rule they exist for: a
+unit-tracked material is reported to ÜTS, registered at hizmet kayit with
+its usage notification number, confirmed, and only then may its takip be
+invoiced (s.48).
+
+### Added
+
+- **Three methods on `fatura-kayit`** (Tablo 4.2.4–4.2.6, s.246–249) and
+  their eight DVOs: `UtsKesinlestirmeKayitGirisDVO` with the input row
+  `UTSKesinlestirmeKayitMalzemeDVO` (takipNo + hizmetSunucuRefNo per
+  material), `UtsKesinlestirmeKayitCevapDVO`,
+  `UtsKesinlestirmeSorguGirisDVO`, `UtsKesinlestirmeSorguCevapDVO` with the
+  row `UTSKesinlestirmeKayitDVO`, `UtsKesinlestirmeIptalGirisDVO` and
+  `UtsKesinlestirmeIptalCevapDVO`. The guide's changelog (s.33) moved the
+  methods from HizmetKayitIslemleriService to FaturaKayitIslemleri.
+- **The enum `uts-kesinlestirme-durum`** — E (kesinleştirilmiş ürün) and H
+  (kesinleştirilmemiş ürün), printed as String(1) on Tablo 4.2.5.c; the
+  query row's `durum` is bound to it.
+- **Four result codes on `sonuc-kodu`**, the guide's only per-method error
+  catalog (s.43–44), each with its verbatim message: **0963** (invoicing a
+  takip with an unconfirmed unit-tracked material), **0964** (confirming a
+  material whose data differ from its ÜTS notification — cancel first),
+  **0965** (registering a unit-tracked material bought after 02.07.2018
+  without its Kullanım Bildirim ID) and **0966** (cancelling a
+  notification that was also sent with another service line). The page map
+  had listed three of the four.
+- **Four rules** (`uts-kesinlestirme-before-invoice`,
+  `uts-kesinlestirme-bildirim-mismatch`,
+  `uts-kullanim-bildirim-id-required`,
+  `uts-kesinlestirme-iptal-conflict`) and **four replayable scenarios** of
+  the same ids, each returning its code and the guide's message with
+  synthetic values in place of `{0}` / `{1}`.
+- **The workflow `uts-confirmation-flow`**: service record → confirmation
+  → invoice, with the invoice requiring the confirmation.
+- **Three columns on `MalzemeBilgisiDVO`: `seriNo`, `lotNo` and
+  `kullanimBildirimID`**, inserted after `bayiNo`. The guide's own
+  changed-sections history (s.48) lists these four fields as added to the
+  DVO and requires the last three to be sent at hizmet kayit exactly as
+  reported to ÜTS; 0965 makes `kullanimBildirimID` mandatory for
+  unit-tracked materials bought after 02.07.2018. Tablo 4.2.1.h
+  (s.224–226) prints only `bayiNo` of the four, so the column audits could
+  not see them. They are registered with page-48 provenance and confidence
+  `inferred` (types and lengths from the ÜTS tables).
+
+### Changed
+
+- The attribute audit reads a row whose name and type cells are both cut
+  inside a word over two lines (`utsKesinlestirmeKayitMalze` / `meDVO
+  DVO[]`, Tablo 4.2.4.a): the bare `DVO[]` tail completes the row line's
+  cut type head. It now reads 1,406 of the 1,416 registered fields; all
+  eight ÜTS tables compare clean.
+
+Note for consumers of the generated PHP DTOs: the three material columns
+are inserted after `bayiNo`, so positional constructor arguments of
+`MalzemeBilgisiDVO` shift — use named arguments or `fromArray()`. The ÜTS
+query row's `TCKimlikNo` is guide-verbatim with a capital T, as the input
+prints `tckNo`.
+
+Registry: 9 services, **80 methods**, **235 DVOs**, 82 enums; the
+generated PHP package carries 235 DTO classes and 133 rule classes.
 
 ## [0.19.1] — 2026-12-26
 
