@@ -51,8 +51,10 @@ const notRecommended = (fields: Array<[string, Field]>): string[] =>
 
 describe("v0.19.1 sensitive fields recommend synthetic-only values (Group 69)", () => {
   it("marks every sensitive field syntheticOnlyRecommended in the registry", () => {
-    // 67 at v0.19.1; the ÜTS query and its row add two citizen-ID columns.
-    expect(registryFields().filter(isSensitive)).toHaveLength(69);
+    // 67 at v0.19.1; the ÜTS query and its row add two citizen-ID columns,
+    // and G71 (v0.20.1) flags nineteen identity, name, contact and address
+    // columns the definition covers.
+    expect(registryFields().filter(isSensitive)).toHaveLength(88);
     expect(notRecommended(registryFields())).toEqual([]);
   });
 

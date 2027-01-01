@@ -5,7 +5,7 @@ given:
   facility: SYNTHETIC_FACILITY_001
 request:
   saglikTesisKodu: 1
-  hastaTCK: "10000000001"
+  hastaTCK: SYNTHETIC_TC_000000001
   baslangicTarihi: "01.01.2026"
   bitisTarihi: "01.03.2026"
   sevkDurumu: "E"

@@ -16,7 +16,10 @@ import { resolve } from "node:path";
 import { loadRegistry } from "./loadRegistry.js";
 import { validateSchemas, type ValidationIssue } from "./validateSchemas.js";
 import { validateReferences } from "./validateReferences.js";
-import { checkSyntheticExamples } from "./checkSyntheticExamples.js";
+import {
+  checkSyntheticExamples,
+  checkSyntheticScenarios,
+} from "./checkSyntheticExamples.js";
 import { buildPhp, stalePhpFiles, writePhp } from "./generatePhp.js";
 import {
   buildBundle,
@@ -60,10 +63,12 @@ function runValidation(): void {
   console.log(`validation — ${fileCount} registry files loaded (spec v0.1.0)`);
   report("schemas", validateSchemas(reg));
   report("references", validateReferences(reg));
-  report(
-    "synthetic-examples",
-    checkSyntheticExamples(resolve(repoRoot, "examples")),
-  );
+  // The JSON examples as raw text, then the scenario contracts parsed:
+  // their request blocks are the examples the bundle publishes.
+  report("synthetic-examples", [
+    ...checkSyntheticExamples(resolve(repoRoot, "examples")),
+    ...checkSyntheticScenarios(resolve(repoRoot, "registry", "scenarios")),
+  ]);
   if (process.exitCode === 1) {
     fail("validation failed");
   }

@@ -39,8 +39,9 @@ or `shared`.
 
 A DVO member. Typed by eight allowed types (`string`, `integer`,
 `decimal`, `boolean`, `date`, `array`, `object`, `enum`). Fields flagged
-`sensitive: true` (identity, phone, address) recommend synthetic-only
-values: examples and tests use `SYNTHETIC_*` placeholders for them.
+`sensitive: true` recommend synthetic-only values — identity numbers, names, phone numbers, e-mail and postal addresses
+(the definition covers names and e-mail since v0.20.1): examples and
+tests use `SYNTHETIC_*` placeholders for them.
 Three contracts are enforced by tooling:
 
 - `type: enum` fields **must** declare `enumRef` pointing at a registry
