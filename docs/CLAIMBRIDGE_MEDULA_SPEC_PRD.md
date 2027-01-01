@@ -1837,6 +1837,19 @@ No real patient/credential data exists.
         mid-word over two lines. v0.20.0 RELEASED. Registry: 9 services, 80
         methods, 235 DVOs, 82 enums, 8 rule files, 13 scenarios, 5
         workflows, 573/573 tests (84 suites). -->
+   <!-- G71 + RELEASE (2027-01-01): PRIVACY PLACEHOLDERS — the closing
+        audit of G70 found two scenario contracts carrying values that are
+        not placeholders (a citizen-ID shaped number in both; a person's
+        name, address and phone number in the dental commitment one)
+        although PRD 17.2 allows SYNTHETIC_* placeholders only. The
+        synthetic guard had read the JSON examples alone; it now parses the
+        scenario contracts too. Nineteen identity, name, contact and
+        address columns the domain model's definition covers are flagged
+        sensitive with the recommendation (69 -> 88). Open decisions:
+        adressIlPlaka and the six birth-date columns stay outside the
+        definition. v0.20.1 RELEASED (second patch). Registry: 9 services,
+        80 methods, 235 DVOs, 82 enums, 8 rule files, 13 scenarios, 5
+        workflows, 589/589 tests (86 suites). -->
 5. Add codegen prototype for TypeScript types.
 
 ### v0.4

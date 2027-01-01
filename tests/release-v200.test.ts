@@ -44,7 +44,7 @@ describe("release v0.20.0 (Group 70)", () => {
 
   it("bumps CITATION.cff to 0.20.0", () => {
     const citation = readFileSync(resolve(root, "CITATION.cff"), "utf8");
-    expect(citation).toContain("version: 0.20.0");
+    expect(citation).toContain("version: 0.20.1");
     expect(citation).toContain('date-released: "2027-01-01"');
   });
 

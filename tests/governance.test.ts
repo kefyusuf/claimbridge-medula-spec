@@ -28,7 +28,7 @@ describe("governance (Group 37)", () => {
     const text = readFileSync(p, "utf8");
     expect(text).toContain("cff-version:");
     expect(text).toContain("title:");
-    expect(text).toContain("version: 0.20.0");
+    expect(text).toContain("version: 0.20.1");
   });
 
   it("configures Dependabot for dependency and action updates", () => {
