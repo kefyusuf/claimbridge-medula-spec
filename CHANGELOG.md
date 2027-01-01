@@ -6,7 +6,46 @@ Format: [Keep a Changelog](https://keepachangelog.com); versioning: SemVer
 
 ## [Unreleased]
 
-_Nothing yet — v0.20.0 scope is complete._
+_Nothing yet — v0.20.1 scope is complete._
+
+## [0.20.1] — 2027-01-01
+
+Second patch release (the first was v0.19.1), the same day as v0.20.0,
+after its closing audit: **privacy placeholders.** Two scenario contracts
+carried values that are not placeholders — a citizen-ID shaped number in
+both, and a person's name, address and phone number in the dental
+commitment one — although PRD 17.2 allows `SYNTHETIC_*` placeholders only.
+The values were invented for the scenario, not copied from any record;
+nothing in the file said so, which is what placeholders are for. The same
+audit flags nineteen columns the domain model's definition covers and
+teaches the synthetic guard to read the scenario contracts.
+
+### Fixed
+
+- **`takip-ara-window-limit` and `taahhut-dis-annex7-restriction` carry
+  `SYNTHETIC_*` placeholders only** in their personal columns (`hastaTCK`,
+  `hastaTCKimlikNo`, the commitment holder's address, phone number and
+  name). The province code `adressIlPlaka` stays a number: an
+  administrative code, like a branch code.
+
+### Changed
+
+- **Nineteen columns are flagged `sensitive: true`** and recommend
+  synthetic-only values (69 → 88): the citizen-ID columns
+  `KemikIligiTCIleOkuGirisDVO.tcNo` and
+  `YesilKartliSevkliHastaGirisDVO.hastaTCKNo`; the commitment holder's
+  address, phone number, e-mail and name on `TaahhutDVO`; and the
+  physicians' names `drAdi` / `drSoyadi` on four DVOs. The domain model
+  now states the definition — identity numbers, names, phone numbers,
+  e-mail and postal addresses.
+- **The synthetic-example guard reads the scenario contracts.** It had
+  scanned the JSON examples alone, as raw text, and knew two identity
+  column names. It now parses every YAML scenario contract and fails an
+  11-digit value wherever one sits, and a non-placeholder value under an
+  identity, name, contact or address column; the offending value is named
+  by its column, never echoed into the report.
+
+No contract changes: 9 services, 80 methods, 235 DVOs, 82 enums.
 
 ## [0.20.0] — 2027-01-01
 

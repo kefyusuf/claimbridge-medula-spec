@@ -10,11 +10,11 @@ describe("release v0.6.0 (Group 46, superseded by v0.20.0)", () => {
       resolve(root, "SPEC_VERSION"),
       "utf8",
     ).trim();
-    expect(specVersion).toBe("0.20.0");
+    expect(specVersion).toBe("0.20.1");
     const pkg = JSON.parse(
       readFileSync(resolve(root, "package.json"), "utf8"),
     ) as { version: string };
-    expect(pkg.version).toBe("0.20.0");
+    expect(pkg.version).toBe("0.20.1");
   });
 
   it("records the 0.6.0 release in the changelog", () => {
@@ -30,7 +30,7 @@ describe("release v0.6.0 (Group 46, superseded by v0.20.0)", () => {
         "utf8",
       ),
     ) as { specVersion: string };
-    expect(bundle.specVersion).toBe("0.20.0");
+    expect(bundle.specVersion).toBe("0.20.1");
   });
 
   it("carries every main-section service group in the bundle", () => {
@@ -46,7 +46,7 @@ describe("release v0.6.0 (Group 46, superseded by v0.20.0)", () => {
       dvos: Array<{ id: string }>;
       enums: Array<{ id: string }>;
     };
-    expect(bundle.specVersion).toBe("0.20.0");
+    expect(bundle.specVersion).toBe("0.20.1");
     const serviceIds = bundle.services.map((s) => s.id);
     for (const id of [
       "medula.hastane.hasta-kabul",

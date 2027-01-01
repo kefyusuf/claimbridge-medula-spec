@@ -21,17 +21,17 @@ const php = (dir: string): string[] => {
   return files;
 };
 
-describe("release v0.19.1 (Group 69, superseded by v0.20.0)", () => {
+describe("release v0.19.1 (Group 69, superseded by v0.20.1)", () => {
   it("keeps the pre-0.20.0 version history coherent (release superseded)", () => {
     const specVersion = readFileSync(
       resolve(root, "SPEC_VERSION"),
       "utf8",
     ).trim();
-    expect(specVersion).toBe("0.20.0");
+    expect(specVersion).toBe("0.20.1");
     const pkg = JSON.parse(
       readFileSync(resolve(root, "package.json"), "utf8"),
     ) as { version: string };
-    expect(pkg.version).toBe("0.20.0");
+    expect(pkg.version).toBe("0.20.1");
   });
 
   it("keeps the 0.19.1 release date in the changelog", () => {
@@ -53,7 +53,7 @@ describe("release v0.19.1 (Group 69, superseded by v0.20.0)", () => {
         "utf8",
       ),
     ) as { specVersion: string; methods: unknown[]; dvos: unknown[] };
-    expect(bundle.specVersion).toBe("0.20.0");
+    expect(bundle.specVersion).toBe("0.20.1");
     // A metadata patch: no method or DVO is added or removed.
     expect(bundle.methods).toHaveLength(80);
     expect(bundle.dvos).toHaveLength(235);
@@ -79,7 +79,7 @@ describe("release v0.19.1 (Group 69, superseded by v0.20.0)", () => {
     );
   });
 
-  it("recommends synthetic-only values on all 69 sensitive fields", () => {
+  it("recommends synthetic-only values on all 88 sensitive fields", () => {
     const bundle = JSON.parse(
       readFileSync(
         resolve(root, "dist", "claimbridge-medula-spec.json"),
@@ -88,14 +88,16 @@ describe("release v0.19.1 (Group 69, superseded by v0.20.0)", () => {
     ) as { dvos: Array<{ id: string; fields: Field[] }> };
     const fields = bundle.dvos.flatMap((d) => d.fields);
     const sensitive = fields.filter((f) => f["sensitive"] === true);
-    // 67 at v0.19.1; the ÜTS query and its row add two citizen-ID columns.
-    expect(sensitive).toHaveLength(69);
+    // 67 at v0.19.1; the ÜTS query and its row add two citizen-ID columns,
+    // and G71 flags nineteen identity, name, contact and address columns.
+    expect(sensitive).toHaveLength(88);
     expect(
       sensitive.filter((f) => f["syntheticOnlyRecommended"] === true),
-    ).toHaveLength(69);
-    // 147 before the fix, 180 after it; the ÜTS group adds seven keys.
+    ).toHaveLength(88);
+    // 147 before the fix, 180 after it; the ÜTS group adds seven keys and
+    // G71 eighteen.
     expect(
       fields.filter((f) => f["syntheticOnlyRecommended"] === true),
-    ).toHaveLength(187);
+    ).toHaveLength(205);
   });
 });

@@ -10,11 +10,11 @@ describe("release v0.9.0 (Group 49, superseded by v0.20.0)", () => {
       resolve(root, "SPEC_VERSION"),
       "utf8",
     ).trim();
-    expect(specVersion).toBe("0.20.0");
+    expect(specVersion).toBe("0.20.1");
     const pkg = JSON.parse(
       readFileSync(resolve(root, "package.json"), "utf8"),
     ) as { version: string };
-    expect(pkg.version).toBe("0.20.0");
+    expect(pkg.version).toBe("0.20.1");
   });
 
   it("records the 0.9.0 release in the changelog", () => {
@@ -39,7 +39,7 @@ describe("release v0.9.0 (Group 49, superseded by v0.20.0)", () => {
       dvos: unknown[];
       enums: unknown[];
     };
-    expect(bundle.specVersion).toBe("0.20.0");
+    expect(bundle.specVersion).toBe("0.20.1");
     expect(bundle.rules).toHaveLength(8);
     expect(bundle.scenarios).toHaveLength(13);
     expect(bundle.dvos).toHaveLength(235);

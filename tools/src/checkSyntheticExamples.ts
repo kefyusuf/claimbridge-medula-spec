@@ -1,15 +1,30 @@
 /**
  * Synthetic-example guard (PRD 20.5): a simple, high-signal scanner that
  * fails examples containing likely-real data — 11-digit identity values,
- * non-placeholder credentials, or log files. Deliberately not
- * over-engineered.
+ * personal-looking names, phone numbers and addresses, non-placeholder
+ * credentials, or log files. Deliberately not over-engineered.
+ *
+ * It reads two places: the JSON examples, as raw text, and the YAML
+ * scenario contracts, parsed — their request blocks are the examples the
+ * bundle publishes.
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { resolve } from "node:path";
+import { parse } from "yaml";
 import type { ValidationIssue } from "./validateSchemas.js";
 
+/** Identity columns as the guide names them (4.1.1.a, 4.1.12.a, 4.5.6.a). */
 const REAL_IDENTITY_PATTERN =
-  /"(?:hastaTCKimlikNo|tcKimlikNo)"\s*:\s*"(?!\s*SYNTHETIC_)\d{11}"/;
+  /"(hastaTCKimlikNo|hastaTCK|tcKimlikNo|tckNo)"\s*:\s*"(?!\s*SYNTHETIC_)\d{11}"/g;
+
+/**
+ * Keys of a scenario contract under which a string would identify or
+ * locate a person: identity numbers, names, phone numbers, e-mail and
+ * postal addresses. Matched case-sensitively, so ordinary keys such as
+ * `payload` or `operand` stay out.
+ */
+const PERSONAL_KEY =
+  /TCK|TcKimlik|^tckNo$|^tcNo$|kimlikNo|(Anne|Baba|Alan|Hasta)(Ad|Soyad)$|^ad$|^soyad$|^dr(Adi|Soyadi)$|Telefon|Tel$|Eposta|Email|adress|Adres/;
 
 const CREDENTIAL_KEYS = [
   "password",
@@ -57,11 +72,15 @@ function walk(dir: string, issues: ValidationIssue[]): void {
       continue;
     }
     const text = readFileSync(path, "utf8");
-    if (REAL_IDENTITY_PATTERN.test(text)) {
+    // One finding per identity column; the value itself is never echoed.
+    const reported = new Set<string>();
+    for (const match of text.matchAll(REAL_IDENTITY_PATTERN)) {
+      const column = match[1] ?? "";
+      if (reported.has(column)) continue;
+      reported.add(column);
       issues.push({
         file: path,
-        message:
-          "hastaTCKimlikNo looks like a real 11-digit identity value; use SYNTHETIC_* placeholders",
+        message: `${column} looks like a real 11-digit identity value; use SYNTHETIC_* placeholders`,
       });
     }
     let data: unknown;
@@ -78,6 +97,64 @@ function walk(dir: string, issues: ValidationIssue[]): void {
       }
     }
   }
+}
+
+function walkScenario(
+  node: unknown,
+  path: string[],
+  file: string,
+  issues: ValidationIssue[],
+): void {
+  if (typeof node === "string") {
+    const where = path.join(".");
+    // The offending value is named by its column, never echoed.
+    if (/^\d{11}$/.test(node)) {
+      issues.push({
+        file,
+        message: `"${where}" looks like a real 11-digit identity value; use SYNTHETIC_* placeholders (PRD 17.2)`,
+      });
+    } else if (PERSONAL_KEY.test(path[path.length - 1] ?? "")) {
+      if (!PLACEHOLDER_PATTERN.test(node)) {
+        issues.push({
+          file,
+          message: `"${where}" is a personal column; its value must be a SYNTHETIC_* placeholder (PRD 17.2)`,
+        });
+      }
+    }
+    return;
+  }
+  if (Array.isArray(node)) {
+    node.forEach((child, index) =>
+      walkScenario(child, [...path, String(index)], file, issues),
+    );
+    return;
+  }
+  if (node !== null && typeof node === "object") {
+    for (const [key, value] of Object.entries(node)) {
+      walkScenario(value, [...path, key], file, issues);
+    }
+  }
+}
+
+/** The guard over the YAML scenario contracts of a registry directory. */
+export function checkSyntheticScenarios(dir: string): ValidationIssue[] {
+  const issues: ValidationIssue[] = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (!entry.isFile() || !entry.name.endsWith(".yml")) continue;
+    const path = resolve(dir, entry.name);
+    let doc: unknown;
+    try {
+      doc = parse(readFileSync(path, "utf8"));
+    } catch {
+      issues.push({
+        file: path,
+        message: "scenario contract does not parse as YAML",
+      });
+      continue;
+    }
+    walkScenario(doc, [], path, issues);
+  }
+  return issues;
 }
 
 export function checkSyntheticExamples(dir: string): ValidationIssue[] {

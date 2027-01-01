@@ -17,7 +17,7 @@ fields:
     required: true
     length: null
     description: Patient TCK number (s.176)
-    sensitive: false
+    sensitive: true
     syntheticOnlyRecommended: true
     sourceRefs:
       - id: medula-hastane-guide-3-1-1-2026-10-19
