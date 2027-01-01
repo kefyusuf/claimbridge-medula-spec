@@ -10,11 +10,11 @@ describe("release v0.7.0 (Group 47, superseded by v0.20.0)", () => {
       resolve(root, "SPEC_VERSION"),
       "utf8",
     ).trim();
-    expect(specVersion).toBe("0.20.0");
+    expect(specVersion).toBe("0.20.1");
     const pkg = JSON.parse(
       readFileSync(resolve(root, "package.json"), "utf8"),
     ) as { version: string };
-    expect(pkg.version).toBe("0.20.0");
+    expect(pkg.version).toBe("0.20.1");
   });
 
   it("records the 0.7.0 release in the changelog", () => {
@@ -30,7 +30,7 @@ describe("release v0.7.0 (Group 47, superseded by v0.20.0)", () => {
         "utf8",
       ),
     ) as { specVersion: string };
-    expect(bundle.specVersion).toBe("0.20.0");
+    expect(bundle.specVersion).toBe("0.20.1");
   });
 
   it("ships the generated PHP DTO package in the distribution", () => {

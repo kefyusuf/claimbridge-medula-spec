@@ -43,11 +43,11 @@ describe("governance (Group 37)", () => {
       resolve(root, "SPEC_VERSION"),
       "utf8",
     ).trim();
-    expect(specVersion).toBe("0.20.0");
+    expect(specVersion).toBe("0.20.1");
     const pkg = JSON.parse(
       readFileSync(resolve(root, "package.json"), "utf8"),
     ) as { version: string };
-    expect(pkg.version).toBe("0.20.0");
+    expect(pkg.version).toBe("0.20.1");
   });
 
   it("records the 0.3.0 release in the changelog", () => {

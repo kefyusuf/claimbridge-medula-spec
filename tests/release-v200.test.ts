@@ -35,11 +35,11 @@ describe("release v0.20.0 (Group 70)", () => {
       resolve(root, "SPEC_VERSION"),
       "utf8",
     ).trim();
-    expect(specVersion).toBe("0.20.0");
+    expect(specVersion).toBe("0.20.1");
     const pkg = JSON.parse(
       readFileSync(resolve(root, "package.json"), "utf8"),
     ) as { version: string };
-    expect(pkg.version).toBe("0.20.0");
+    expect(pkg.version).toBe("0.20.1");
   });
 
   it("bumps CITATION.cff to 0.20.0", () => {
@@ -72,7 +72,7 @@ describe("release v0.20.0 (Group 70)", () => {
       workflows: unknown[];
       scenarios: unknown[];
     };
-    expect(bundle.specVersion).toBe("0.20.0");
+    expect(bundle.specVersion).toBe("0.20.1");
     expect(bundle.services).toHaveLength(9);
     // Three methods, eight DVOs, one enum, one rules file, one workflow,
     // four scenarios.

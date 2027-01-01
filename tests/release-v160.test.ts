@@ -10,11 +10,11 @@ describe("release v0.16.0 (Group 65, superseded by v0.20.0)", () => {
       resolve(root, "SPEC_VERSION"),
       "utf8",
     ).trim();
-    expect(specVersion).toBe("0.20.0");
+    expect(specVersion).toBe("0.20.1");
     const pkg = JSON.parse(
       readFileSync(resolve(root, "package.json"), "utf8"),
     ) as { version: string };
-    expect(pkg.version).toBe("0.20.0");
+    expect(pkg.version).toBe("0.20.1");
   });
 
   it("keeps the 0.16.0 release date in CITATION history", () => {
@@ -38,7 +38,7 @@ describe("release v0.16.0 (Group 65, superseded by v0.20.0)", () => {
         "utf8",
       ),
     ) as { specVersion: string; methods: unknown[]; dvos: unknown[] };
-    expect(bundle.specVersion).toBe("0.20.0");
+    expect(bundle.specVersion).toBe("0.20.1");
     expect(bundle.methods).toHaveLength(80);
     // Three invoice row DVOs registered, one placeholder dropped.
     expect(bundle.dvos).toHaveLength(235);
