@@ -1,13 +1,15 @@
 import {
   existsSync,
   mkdirSync,
+  mkdtempSync,
   readFileSync,
   readdirSync,
+  rmSync,
   writeFileSync,
 } from "node:fs";
 import { resolve } from "node:path";
 import { tmpdir } from "node:os";
-import { describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it } from "vitest";
 import { loadRegistry } from "../tools/src/loadRegistry.js";
 import { buildPhp, stalePhpFiles, writePhp } from "../tools/src/generatePhp.js";
 
@@ -93,16 +95,22 @@ describe("php dto codegen (Group 47)", () => {
   });
 
   it("regenerates byte-identical output into a temp directory", () => {
-    const temp = resolve(tmpdir(), `claimbridge-php-${process.pid}`);
-    writePhp(loadRegistry(root), temp);
-    for (const rel of [
-      "src/Enum/TakipTipi.php",
-      "src/Dto/HastaKabul/ProvizyonGirisDVO.php",
-      "composer.json",
-    ]) {
-      expect(readFileSync(resolve(temp, rel), "utf8")).toBe(
-        readFileSync(resolve(phpDir, rel), "utf8"),
-      );
+    // A fresh directory per run, removed afterwards: a full suite used to
+    // leave one copy of the package behind in the OS temp directory.
+    const temp = mkdtempSync(resolve(tmpdir(), "claimbridge-php-"));
+    try {
+      writePhp(loadRegistry(root), temp);
+      for (const rel of [
+        "src/Enum/TakipTipi.php",
+        "src/Dto/HastaKabul/ProvizyonGirisDVO.php",
+        "composer.json",
+      ]) {
+        expect(readFileSync(resolve(temp, rel), "utf8")).toBe(
+          readFileSync(resolve(phpDir, rel), "utf8"),
+        );
+      }
+    } finally {
+      rmSync(temp, { recursive: true, force: true });
     }
   });
 
@@ -119,7 +127,12 @@ describe("php dto codegen (Group 47)", () => {
 // The first DVO removal (G65) left its class behind in an existing
 // checkout: generate never pruned, and check never looked at the package.
 describe("php package pruning (Group 65)", () => {
-  const temp = resolve(tmpdir(), `claimbridge-php-prune-${process.pid}`);
+  // Shared by the tests below and removed once they have run.
+  const temp = mkdtempSync(resolve(tmpdir(), "claimbridge-php-prune-"));
+
+  afterAll(() => {
+    rmSync(temp, { recursive: true, force: true });
+  });
 
   it("mirrors the registry exactly - a DVO that leaves it leaves no class", () => {
     const reg = loadRegistry(root);
